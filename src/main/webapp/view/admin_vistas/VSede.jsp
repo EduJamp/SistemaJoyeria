@@ -19,7 +19,6 @@
       <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
 
         <form action="${pageContext.request.contextPath}/svsede" method="GET" class="input-group search-wrapper" style="max-width: 400px;">
-          <!-- value="${param.criterio}" mantiene el texto escrito después de buscar -->
           <input type="text" name="criterio" class="form-control" placeholder="Buscar sedes..." value="${param.criterio}">
           <button type="submit" class="btn btn-primary-custom px-3">
             <i class="bi bi-search"></i>
@@ -81,7 +80,6 @@
                       <i class="bi bi-pencil-square fs-5"></i>
                     </button>
 
-                    <!-- NUEVO Botón Eliminar: Abre el Modal de confirmación en lugar del alert -->
                     <button type="button" class="btn btn-link text-danger p-0 border-0 bg-transparent" title="Eliminar" data-bs-toggle="modal" data-bs-target="#modalEliminarSede_${s.id}">
                       <i class="bi bi-trash fs-5"></i>
                     </button>
@@ -108,7 +106,7 @@
     </div>
   </div>
 
-  <!-- MODAL: NUEVA SEDE (Se mantiene igual) -->
+  <!-- MODAL: NUEVA SEDE -->
   <div class="modal fade" id="nuevaSedeModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content custom-card border-0">

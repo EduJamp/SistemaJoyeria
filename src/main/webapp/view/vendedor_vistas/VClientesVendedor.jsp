@@ -25,7 +25,7 @@
 
   </div>
 
-  <!-- BUSCADOR (Convertido en formulario para que funcione el Servlet) -->
+  <!-- BUSCADOR -->
   <div class="custom-card card border-0 mb-4 p-3" style="background-color: var(--card-bg); color: var(--text-color);">
     <form action="${pageContext.request.contextPath}/svcliente" method="GET" class="input-group" style="max-width: 400px;">
       <input type="text" name="criterio" id="clientesBuscador" class="form-control" placeholder="Buscar por nombre, DNI/RUC o teléfono..." value="${param.criterio}" style="background-color: transparent; color: var(--text-color); border-color: var(--border-color);">
@@ -131,7 +131,7 @@
     </div>
   </div>
 
-  <!-- MODAL: NUEVO CLIENTE (Conectado con el doPost de SvCliente) -->
+  <!-- MODAL: NUEVO CLIENTE -->
   <div class="modal fade" id="nuevoClienteModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content custom-card border-0" style="background-color: var(--card-bg); color: var(--text-color);">

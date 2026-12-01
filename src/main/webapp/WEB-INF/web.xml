@@ -4,5 +4,53 @@
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
                              https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
          version="5.0">
+
         <display-name>LiamyImport</display-name>
+
+        <!-- Parámetros de configuración de JSF y PrimeFaces -->
+        <context-param>
+                <param-name>jakarta.faces.PROJECT_STAGE</param-name>
+                <param-value>Development</param-value>
+        </context-param>
+        <context-param>
+                <param-name>jakarta.faces.FACELETS_SKIP_COMMENTS</param-name>
+                <param-value>true</param-value>
+        </context-param>
+        <context-param>
+                <param-name>jakarta.faces.DATETIMECONVERTER_DEFAULT_TIMEZONE_IS_SYSTEM_TIMEZONE</param-name>
+                <param-value>true</param-value>
+        </context-param>
+        <context-param>
+                <param-name>primefaces.THEME</param-name>
+                <param-value>saga</param-value>
+        </context-param>
+
+        <!-- Inicializador de CDI (Weld) requerido por Jetty 11 para @Named y @ViewScoped -->
+        <listener>
+                <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
+        </listener>
+
+        <!-- Controlador frontal de JSF -->
+        <servlet>
+                <servlet-name>Faces Servlet</servlet-name>
+                <servlet-class>jakarta.faces.webapp.FacesServlet</servlet-class>
+                <load-on-startup>1</load-on-startup>
+        </servlet>
+
+        <servlet-mapping>
+                <servlet-name>Faces Servlet</servlet-name>
+                <url-pattern>*.xhtml</url-pattern>
+        </servlet-mapping>
+
+        <!-- Duración de sesión en minutos -->
+        <session-config>
+                <session-timeout>30</session-timeout>
+        </session-config>
+
+        <!-- Prioriza vistas JSF (.xhtml) y mantiene respaldo a JSP (.jsp) durante la migración -->
+        <welcome-file-list>
+                <welcome-file>index.xhtml</welcome-file>
+                <welcome-file>index.jsp</welcome-file>
+        </welcome-file-list>
+
 </web-app>

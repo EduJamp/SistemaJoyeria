@@ -109,7 +109,6 @@
               <!-- CONTENIDO CON TEXTOS DINÁMICOS -->
               <div class="card-body p-4 d-flex flex-column">
 
-                <!-- Usamos var(--text-color) con un peso equilibrado -->
                 <p class="mb-4" style="color: var(--text-color); opacity: 0.85; font-size: 0.95rem;">
                   ${p.descripcion()}
                 </p>

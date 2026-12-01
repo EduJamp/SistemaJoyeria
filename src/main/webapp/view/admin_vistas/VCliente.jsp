@@ -64,9 +64,8 @@
       <div class="col-md-4">
         <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">BUSCAR</label>
 
-        <!-- CORRECCIÓN: Convertimos el div en un form para enviar el GET al Servlet -->
+        <!-- Convertimos el div en un form para enviar el GET al Servlet -->
         <form action="${pageContext.request.contextPath}/svcliente" method="GET" class="input-group">
-          <!-- value="${param.criterio}" hace que el texto se quede escrito después de buscar -->
           <input type="text" name="criterio" id="clientesBuscador" class="form-control" placeholder="Nombre, DNI/RUC..." value="${param.criterio}">
           <button type="submit" class="btn btn-primary-custom"><i class="bi bi-search"></i></button>
         </form>
@@ -156,11 +155,11 @@
                     </span>
                   </td>
                   <td class="text-end">
-                    <!-- Botón Ver Detalles (Vinculado por el loop.index) -->
+                    <!-- Botón Ver Detalles -->
                     <button type="button" class="btn btn-link text-primary-custom p-0 me-2" title="Ver detalle" data-bs-toggle="modal" data-bs-target="#clienteModalDetalle_${loop.index}">
                       <i class="bi bi-eye fs-5"></i>
                     </button>
-                    <!-- Botón Editar (Vinculado al modal dinámico de edición) -->
+                    <!-- Botón Editar -->
                     <button type="button" class="btn btn-link text-muted p-0" title="Editar" data-bs-toggle="modal" data-bs-target="#clienteModalEdit_${loop.index}">
                       <i class="bi bi-pencil fs-5"></i>
                     </button>
@@ -187,7 +186,7 @@
     </div>
   </div>
 
-  <!-- MODAL: NUEVO CLIENTE (Alineado a tu Servlet) -->
+  <!-- MODAL: NUEVO CLIENTE  -->
   <div class="modal fade" id="nuevoClienteModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content custom-card border-0">
@@ -338,7 +337,7 @@
             </div>
 
             <div class="modal-footer border-0 pt-0 d-flex">
-              <!-- CORRECCIÓN: Botón "Desactivar" encapsulado en un formulario para conectarlo al método delete del Servlet -->
+              <!-- Botón "Desactivar" encapsulado en un formulario para conectarlo al método delete del Servlet -->
               <form action="${pageContext.request.contextPath}/svcliente" method="POST" class="me-auto m-0 p-0">
                 <input type="hidden" name="accion" value="eliminar">
                 <input type="hidden" name="id" value="${c.id_cliente}">
@@ -353,7 +352,7 @@
         </div>
       </div>
 
-      <!-- MODAL 2: EDITAR CLIENTE (Clonado del Nuevo Cliente para que funcione el lápiz) -->
+      <!-- MODAL 2: EDITAR CLIENTE  -->
       <div class="modal fade" id="clienteModalEdit_${loop.index}" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
           <div class="modal-content custom-card border-0">

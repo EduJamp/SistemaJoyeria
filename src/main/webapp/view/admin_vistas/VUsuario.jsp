@@ -187,7 +187,6 @@
           <div class="modal-body p-4">
             <div class="mb-3">
               <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">EMPLEADO ASOCIADO</label>
-              <!-- Selector actualizado usando EmpleadoDTO -->
               <select name="idEmpleado" class="form-select" required>
                 <option value="" selected disabled>Selecciona un empleado...</option>
                 <c:choose>

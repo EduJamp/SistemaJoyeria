@@ -63,7 +63,6 @@
 
   <!-- BUSCADOR -->
   <div class="custom-card card border-0 mb-4 p-3">
-    <!-- Formulario adaptado para buscar mediante el servlet -->
     <form action="${pageContext.request.contextPath}/svempleado" method="GET" class="input-group" style="max-width: 400px;">
       <input type="text" name="criterio" class="form-control" placeholder="Buscar empleado por nombre o documento..." value="${param.criterio}">
       <button type="submit" class="btn btn-primary-custom">
@@ -112,7 +111,6 @@
                   <td>${not empty emp.fechaInicio ? emp.fechaInicio : '-'}</td>
                   <td>${not empty emp.fechaFin ? emp.fechaFin : '-'}</td>
                   <td class="text-end">
-                    <!-- Nótese el uso de emp.idEmpleado para referenciar modales y operaciones -->
                     <button type="button" class="btn btn-link text-primary-custom p-0 me-2" title="Editar" data-bs-toggle="modal" data-bs-target="#editarEmpleadoModal_${emp.idEmpleado}">
                       <i class="bi bi-pencil-square fs-5"></i>
                     </button>

@@ -71,9 +71,7 @@
                 <c:set var="isActivo" value="${mp.estado().name() == 'activo' or mp.estado().name() == 'ACTIVO'}" />
 
                 <tr>
-                  <!-- Usando id_metodo_pago() según tu record -->
                   <td class="text-muted fw-semibold">#${mp.id_metodo_pago()}</td>
-                  <!-- CORREGIDO: Se quitó text-dark y se agregó style="color: var(--text-color);" -->
                   <td class="fw-bold" style="color: var(--text-color);">
                     <i class="bi bi-credit-card-2-front me-2 text-primary-custom"></i>
                     ${mp.nombre()}

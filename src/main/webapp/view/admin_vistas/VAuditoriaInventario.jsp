@@ -17,7 +17,7 @@
     </p>
   </div>
 
-  <!-- FILTROS (Apunta correctamente a /svauditoriainventario) -->
+  <!-- FILTROS -->
   <div class="custom-card card border-0 mb-4 p-3">
     <form action="${pageContext.request.contextPath}/svauditoriainventario" method="GET" class="row g-3 align-items-end">
       <div class="col-md-9">
