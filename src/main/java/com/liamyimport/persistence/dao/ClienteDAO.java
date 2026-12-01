@@ -24,14 +24,14 @@ public class ClienteDAO implements IClienteDAO {
               PreparedStatement ps = connection.prepareStatement( sql, Statement.RETURN_GENERATED_KEYS ) ) {
             ps.setString( 1, cliente.getNombre() );
             ps.setString( 2, cliente.getApellido() );
-            ps.setString( 3, cliente.getTipoDocumento().name() );
-            ps.setString( 4, String.valueOf( cliente.getNumeroDocumento() ) );
-            ps.setString( 5, String.valueOf( cliente.getTelefono() ) );
+            ps.setString( 3, cliente.getTipoDocumento() != null ? cliente.getTipoDocumento().name() : null );
+            ps.setString( 4, cliente.getNumeroDocumento() );
+            ps.setString( 5, cliente.getTelefono() );
             ps.setString( 6, cliente.getDireccion() );
             ps.setObject( 7, cliente.getFechaNacimiento() );
             ps.setString( 8, cliente.getEmail() );
             ps.setString( 9, cliente.getTipoCliente() );
-            ps.setString(10, cliente.getEstado().name() );
+            ps.setString( 10, cliente.getEstado() != null ? cliente.getEstado().name() : null );
 
             int rowAffected = ps.executeUpdate();
             if ( rowAffected > 0 ) {
@@ -60,7 +60,7 @@ public class ClienteDAO implements IClienteDAO {
 
         try ( Connection connection = ConexionBD.getInstancia().getConexion();
               PreparedStatement ps = connection.prepareStatement( sql ) ) {
-            ps.setInt(1,id);
+            ps.setInt(1, id);
             try ( ResultSet rs = ps.executeQuery() ) {
                 if ( rs.next() ) {
                     return mapearCliente(rs);
@@ -89,9 +89,7 @@ public class ClienteDAO implements IClienteDAO {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                Cliente cliente = mapearCliente(rs);
-
-                clientes.add(cliente);
+                clientes.add(mapearCliente(rs));
             }
         }
         return clientes;
@@ -106,14 +104,14 @@ public class ClienteDAO implements IClienteDAO {
               PreparedStatement ps = connection.prepareStatement( sql ) ) {
             ps.setString( 1, cliente.getNombre() );
             ps.setString( 2, cliente.getApellido() );
-            ps.setString( 3, cliente.getTipoDocumento().name() );
-            ps.setString( 4, String.valueOf( cliente.getNumeroDocumento() ) );
-            ps.setString( 5, String.valueOf( cliente.getTelefono() ) );
+            ps.setString( 3, cliente.getTipoDocumento() != null ? cliente.getTipoDocumento().name() : null );
+            ps.setString( 4, cliente.getNumeroDocumento() );
+            ps.setString( 5, cliente.getTelefono() );
             ps.setString( 6, cliente.getDireccion() );
             ps.setObject( 7, cliente.getFechaNacimiento() );
             ps.setString( 8, cliente.getEmail() );
             ps.setString( 9, cliente.getTipoCliente() );
-            ps.setString(10, cliente.getEstado().name() );
+            ps.setString( 10, cliente.getEstado() != null ? cliente.getEstado().name() : null );
             ps.setInt( 11, cliente.getId_cliente() );
 
             int rowAffected = ps.executeUpdate();
@@ -124,11 +122,11 @@ public class ClienteDAO implements IClienteDAO {
 
     @Override
     public boolean deleteCliente(int id) throws SQLException {
-        String  sql = "delete from Cliente where id_cliente = ? ";
+        String sql = "delete from Cliente where id_cliente = ? ";
 
         try ( Connection connection = ConexionBD.getInstancia().getConexion();
               PreparedStatement ps = connection.prepareStatement( sql ) ) {
-            ps.setInt( 1,id) ;
+            ps.setInt( 1, id );
 
             int rowAffected = ps.executeUpdate();
 
@@ -139,7 +137,6 @@ public class ClienteDAO implements IClienteDAO {
     @Override
     public List<Cliente> searchCliente(String criterio) throws SQLException {
         List<Cliente> clientes = new ArrayList<>();
-        Cliente cliente = new Cliente();
 
         String sql = "SELECT c.id_cliente, c.nombre, c.apellido, c.tipo_documento, " +
                 "c.numero_documento, c.telefono, c.direccion, c.fecha_nacimiento, c.email, c.tipo_cliente, c.estado, " +
@@ -175,20 +172,27 @@ public class ClienteDAO implements IClienteDAO {
         cliente.setId_cliente( rs.getInt( "id_cliente" ) );
         cliente.setNombre( rs.getString( "nombre" ) );
         cliente.setApellido( rs.getString( "apellido" ) );
+
         String tipoDocumento = rs.getString( "tipo_documento" );
-        cliente.setTipoDocumento( TypeIdentityDocument.valueOf( tipoDocumento ) );
-        cliente.setNumeroDocumento( Integer.parseInt( rs.getString( "numero_documento" ) ) );
-        cliente.setTelefono( Integer.parseInt( rs.getString( "telefono" ) ) );
+        if ( tipoDocumento != null && !tipoDocumento.isBlank() ) {
+            cliente.setTipoDocumento( TypeIdentityDocument.valueOf( tipoDocumento ) );
+        }
+
+        cliente.setNumeroDocumento( rs.getString( "numero_documento" ) );
+        cliente.setTelefono( rs.getString( "telefono" ) );
         cliente.setDireccion( rs.getString( "direccion" ) );
         cliente.setFechaNacimiento( rs.getObject( "fecha_nacimiento", LocalDate.class ) );
         cliente.setEmail( rs.getString( "email" ) );
         cliente.setTipoCliente( rs.getString( "tipo_cliente" ) );
-        String tipo_cliente = rs.getString( "estado"  );
-        cliente.setEstado( State.valueOf( tipo_cliente ) );
+
+        String estadoStr = rs.getString( "estado" );
+        if ( estadoStr != null && !estadoStr.isBlank() ) {
+            cliente.setEstado( State.valueOf( estadoStr ) );
+        }
+
         cliente.setNumeroCompras(rs.getInt("numero_compras"));
         cliente.setTotalComprado(rs.getDouble("total_comprado"));
-        LocalDate date = rs.getObject("ultima_compra", LocalDate.class);
-        cliente.setUltimaCompra( date );
+        cliente.setUltimaCompra(rs.getObject("ultima_compra", LocalDate.class));
 
         return cliente;
     }

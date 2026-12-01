@@ -1,9 +1,12 @@
 package com.liamyimport.controller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liamyimport.facade.ClienteFacade;
 import com.liamyimport.facade.interfaces.IClienteFacade;
 import com.liamyimport.model.Usuario;
 import com.liamyimport.model.dto.ClienteDTO;
+import com.liamyimport.service.GestorApi;
+import com.liamyimport.service.recordsclienteapi.DatosClienteApi;
 import com.liamyimport.util.enums.State;
 import com.liamyimport.util.enums.TypeIdentityDocument;
 
@@ -21,11 +24,20 @@ import java.util.List;
 @WebServlet("/svcliente")
 public class SvCliente extends HttpServlet {
 
-    private IClienteFacade clienteFacade = new ClienteFacade();
+    private final IClienteFacade clienteFacade = new ClienteFacade();
+    private final GestorApi gestorApi = new GestorApi();
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        // ENDPOINT JSON PARA AUTOCOMPLETAR DNI / RUC DESDE LA VISTA
+        String accion = request.getParameter("accion");
+        if ("consultarApi".equalsIgnoreCase(accion)) {
+            consultarDocumentoApi(request, response);
+            return;
+        }
 
         request.setAttribute("vistaActiva", "clientes");
 
@@ -72,6 +84,7 @@ public class SvCliente extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        request.setCharacterEncoding("UTF-8");
         String accion = request.getParameter("accion");
 
         if (accion != null) {
@@ -89,6 +102,18 @@ public class SvCliente extends HttpServlet {
         }
 
         response.sendRedirect("svcliente");
+    }
+
+    private void consultarDocumentoApi(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        String tipoDocumento = request.getParameter("tipo");
+        String numeroDocumento = request.getParameter("numero");
+
+        DatosClienteApi resultado = gestorApi.consultarDocumento(tipoDocumento, numeroDocumento);
+        response.getWriter().write(objectMapper.writeValueAsString(resultado));
     }
 
     private void crearCliente(HttpServletRequest request) {
@@ -117,28 +142,35 @@ public class SvCliente extends HttpServlet {
         String tipoCliente = request.getParameter("tipoCliente");
         String tipoDocStr = request.getParameter("tipoDocumento");
 
-        int numeroDocumento = 0;
-        if (request.getParameter("numeroDocumento") != null && !request.getParameter("numeroDocumento").isEmpty()) {
-            numeroDocumento = Integer.parseInt(request.getParameter("numeroDocumento"));
-        }
+        String numeroDocumento = request.getParameter("numeroDocumento");
+        numeroDocumento = (numeroDocumento != null && !numeroDocumento.trim().isEmpty())
+                ? numeroDocumento.trim()
+                : "";
 
-        String nombreCompleto = request.getParameter("nombre");
-
-        int telefono = 0;
-        if (request.getParameter("telefono") != null && !request.getParameter("telefono").isEmpty()) {
-            telefono = Integer.parseInt(request.getParameter("telefono"));
-        }
+        String telefono = request.getParameter("telefono");
+        telefono = (telefono != null && !telefono.trim().isEmpty())
+                ? telefono.trim()
+                : null;
 
         String correo = request.getParameter("correo");
-        String direccion = request.getParameter("direccion");
+        correo = (correo != null && !correo.trim().isEmpty()) ? correo.trim() : null;
 
-        // Tu lógica de separación de nombres intacta
-        String nombre = nombreCompleto;
-        String apellido = "";
-        if ("natural".equals(tipoCliente) && nombreCompleto != null && nombreCompleto.contains(" ")) {
-            int primerEspacio = nombreCompleto.indexOf(" ");
-            nombre = nombreCompleto.substring(0, primerEspacio);
-            apellido = nombreCompleto.substring(primerEspacio + 1);
+        String direccion = request.getParameter("direccion");
+        direccion = (direccion != null && !direccion.trim().isEmpty()) ? direccion.trim() : null;
+
+        // Si la API ya envió nombre y apellido separados en los inputs ocultos, se respetan tal cual
+        String nombreParam = request.getParameter("nombre");
+        String apellidoParam = request.getParameter("apellido");
+
+        String nombre = nombreParam != null ? nombreParam.trim() : "";
+        String apellido = apellidoParam != null ? apellidoParam.trim() : "";
+
+        // Respaldo: si no llegó apellido separado (ej. ingreso manual) y es persona natural, se separa
+        boolean esNatural = tipoCliente != null && tipoCliente.toLowerCase().contains("natural");
+        if (apellido.isEmpty() && esNatural && nombre.contains(" ")) {
+            int primerEspacio = nombre.indexOf(" ");
+            apellido = nombre.substring(primerEspacio + 1).trim();
+            nombre = nombre.substring(0, primerEspacio).trim();
         }
 
         TypeIdentityDocument tipoDocumento = TypeIdentityDocument.DNI;
@@ -151,6 +183,10 @@ public class SvCliente extends HttpServlet {
         }
 
         LocalDate fechaNac = LocalDate.now();
+        String fechaNacStr = request.getParameter("fechaNacimiento");
+        if (fechaNacStr != null && !fechaNacStr.trim().isEmpty()) {
+            fechaNac = LocalDate.parse(fechaNacStr.trim());
+        }
 
         State estado = State.activo;
         String estadoStr = request.getParameter("estado");
