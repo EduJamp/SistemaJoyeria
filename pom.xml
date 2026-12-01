@@ -44,6 +44,49 @@
             <version>6.4.4.Final</version>
         </dependency>
 
+        <!-- Implementación de JSF (Mojarra - Jakarta Faces 3.0 para Jetty 11 / Servlet 5.0) -->
+        <dependency>
+            <groupId>org.glassfish</groupId>
+            <artifactId>jakarta.faces</artifactId>
+            <version>3.0.4</version>
+        </dependency>
+
+        <!-- Contenedor CDI (Weld) para @Named, @ViewScoped y @SessionScoped en Jetty con Java 21 -->
+        <dependency>
+            <groupId>org.jboss.weld.servlet</groupId>
+            <artifactId>weld-servlet-shaded</artifactId>
+            <version>5.1.2.Final</version>
+        </dependency>
+
+        <!-- PrimeFaces (artefacto compilado para el namespace jakarta.*) -->
+        <dependency>
+            <groupId>org.primefaces</groupId>
+            <artifactId>primefaces</artifactId>
+            <version>14.0.6</version>
+            <classifier>jakarta</classifier>
+        </dependency>
+
+        <!-- API de JSTL (conservar mientras migras los .jsp pendientes) -->
+        <dependency>
+            <groupId>jakarta.servlet.jsp.jstl</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+            <version>3.0.0</version>
+        </dependency>
+
+        <!-- Implementación de JSTL -->
+        <dependency>
+            <groupId>org.glassfish.web</groupId>
+            <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+            <version>3.0.1</version>
+        </dependency>
+
+        <!-- jackson libreria para mapear datos json a clases -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.20.1</version>
+        </dependency>
+
     </dependencies>
 
     <build>

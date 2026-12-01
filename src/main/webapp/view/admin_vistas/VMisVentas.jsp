@@ -21,7 +21,6 @@
         <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">TOTAL DEL DÍA</small>
         <span class="fw-bold fs-5 text-primary-custom">S/ 465.50</span>
       </div>
-      <!-- Otros KPI omitidos visualmente para no extender, puedes pegarlos de tu original -->
     </div>
   </div>
 </div>
