@@ -1,0 +1,453 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        #dlgMensajeAuditoria.ui-dialog,
+        #dlgAuditoriaForm.ui-dialog,
+        #dlgEliminarAuditoria.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            width: min(420px, calc(100vw - 32px)) !important;
+            max-width: calc(100vw - 32px) !important;
+            margin: 0 !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+        }
+
+        #dlgAuditoriaForm.ui-dialog {
+            width: min(540px, calc(100vw - 32px)) !important;
+        }
+
+        #dlgMensajeAuditoria .ui-dialog-content,
+        #dlgAuditoriaForm .ui-dialog-content,
+        #dlgEliminarAuditoria .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+        }
+
+        .modal-auditoria-box {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            background-color: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 16px !important;
+        }
+
+        .modal-auditoria-titulo {
+            color: #0f172a !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+        }
+
+        .modal-auditoria-texto {
+            color: #475569 !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+        }
+
+        [data-theme="dark"] .modal-auditoria-box {
+            background-color: #181824 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        }
+
+        [data-theme="dark"] .modal-auditoria-titulo {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .modal-auditoria-texto {
+            color: #cbd5e1 !important;
+        }
+    </style>
+
+    <section id="view-auditoria-inventario"
+             class="view-section #{param.vistaActiva eq 'conteo-productos' or param.vistaActiva eq 'auditoria-inventario' or param.view eq 'conteo-productos' or param.view eq 'auditoria-inventario' ? 'active' : ''}">
+
+        <h:form id="formAuditoriaInventario" prependId="false">
+
+            <div class="mb-4">
+                <h3 class="fw-bold title-font mb-1">
+                    Resultados de Conteo
+                </h3>
+                <p class="text-muted">
+                    Compara el conteo físico registrado por los colaboradores contra el stock del sistema.
+                </p>
+            </div>
+
+            <!-- FILTROS -->
+            <div class="custom-card card border-0 mb-4 p-3">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-9">
+                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">BUSCAR PRODUCTO O ESTADO</label>
+                        <div class="input-group">
+                            <h:inputText id="criterioAuditoria"
+                                         value="#{auditoriaInventarioBean.criterio}"
+                                         styleClass="form-control"
+                                         pt:placeholder="Buscar por estado o detalles..." />
+                            <button type="submit"
+                                    jsf:id="btnBuscarAuditoria"
+                                    jsf:action="#{auditoriaInventarioBean.cargarAuditorias}"
+                                    class="btn btn-primary-custom">
+                                <p:ajax process="@form" update="panelResultadosAuditoria :dlgMensajeAuditoria" />
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="button"
+                                jsf:id="btnLimpiarAuditoria"
+                                jsf:action="#{auditoriaInventarioBean.limpiarFiltro}"
+                                class="btn btn-outline-secondary w-100 fw-semibold">
+                            <p:ajax process="@this" update="criterioAuditoria panelResultadosAuditoria :dlgMensajeAuditoria" />
+                            <i class="bi bi-arrow-counterclockwise"></i> Limpiar filtros
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <h:panelGroup id="panelResultadosAuditoria" layout="block">
+
+                <!-- RESUMEN GENERAL (KPIs Dinámicos basados en auditoriaList) -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-2">
+                        <div class="custom-card card border-0 h-100">
+                            <div class="card-body p-3">
+                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">PRODUCTOS CONTADOS</small>
+                                <span class="fw-bold fs-5">#{auditoriaInventarioBean.totalContados}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-2">
+                        <div class="custom-card card border-0 h-100">
+                            <div class="card-body p-3">
+                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">COINCIDENCIAS</small>
+                                <span class="fw-bold fs-5" style="color:#22c55e;">#{auditoriaInventarioBean.coincidencias}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-2">
+                        <div class="custom-card card border-0 h-100">
+                            <div class="card-body p-3">
+                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">PRODUCTOS FALTANTES</small>
+                                <span class="fw-bold fs-5" style="color:#ef4444;">#{auditoriaInventarioBean.productosFaltantes}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-2">
+                        <div class="custom-card card border-0 h-100">
+                            <div class="card-body p-3">
+                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">UNIDADES FALTANTES</small>
+                                <span class="fw-bold fs-5" style="color:#ef4444;">#{auditoriaInventarioBean.unidadesFaltantes}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-2">
+                        <div class="custom-card card border-0 h-100">
+                            <div class="card-body p-3">
+                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">UNIDADES SOBRANTES</small>
+                                <span class="fw-bold fs-5" style="color:#eab308;">#{auditoriaInventarioBean.unidadesSobrantes}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-lg-2">
+                        <div class="custom-card card border-0 kpi-card position-relative overflow-hidden h-100">
+                            <div class="card-body p-3">
+                                <div class="kpi-decor bg-pink-light"></div>
+                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">PÉRDIDA VALORIZADA</small>
+                                <span class="fw-bold fs-5 text-primary-custom">
+                                    S/ <h:outputText value="#{auditoriaInventarioBean.perdidaValorizada}">
+                                        <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                    </h:outputText>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABLA DE RESULTADOS -->
+                <div class="custom-card card border-0">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                            <h5 class="fw-bold title-font mb-0">Detalle comparativo</h5>
+                            <button type="button"
+                                    jsf:id="btnExportarCsvAuditoria"
+                                    jsf:action="#{auditoriaInventarioBean.exportarCsv}"
+                                    class="btn btn-outline-secondary btn-sm fw-semibold">
+                                <p:ajax process="@this" update=":dlgMensajeAuditoria" />
+                                <i class="bi bi-download"></i> Exportar CSV
+                            </button>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table id="tablaAuditoriaComparativo" class="table custom-table table-hover align-middle text-nowrap mb-0">
+                                <thead>
+                                <tr>
+                                    <th>CÓDIGO</th>
+                                    <th>PRODUCTO</th>
+                                    <th>SEDE</th>
+                                    <th>RESPONSABLE</th>
+                                    <th class="text-center">STOCK SISTEMA</th>
+                                    <th class="text-center">CONTADO</th>
+                                    <th class="text-center">DIFERENCIA</th>
+                                    <th class="text-end">IMPACTO (S/)</th>
+                                    <th>ESTADO</th>
+                                    <th>FECHA CONTEO</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <ui:repeat value="#{auditoriaInventarioBean.auditoriaList}" var="inv">
+                                    <tr>
+                                        <td class="text-muted">
+                                            #{not empty inv.codigoBarras ? inv.codigoBarras : '-'}
+                                        </td>
+                                        <td class="fw-semibold">
+                                            #{not empty inv.nombreProducto ? inv.nombreProducto : 'Producto #'.concat(inv.idProducto)}
+                                        </td>
+                                        <td>
+                                            #{not empty inv.nombreSede ? inv.nombreSede : 'Sede Principal'}
+                                        </td>
+                                        <td>
+                                            #{not empty inv.nombreEmpleado ? inv.nombreEmpleado : 'Sistema'}
+                                        </td>
+                                        <td class="text-center">
+                                            #{inv.stockSistema}
+                                        </td>
+                                        <td class="text-center fw-bold">
+                                            #{inv.stockFisico}
+                                        </td>
+                                        <td class="text-center fw-bold"
+                                            style="color: #{(inv.stockFisico - inv.stockSistema) eq 0 ? '#22c55e' : '#ef4444'};">
+                                            #{(inv.stockFisico - inv.stockSistema) gt 0 ? '+'.concat(inv.stockFisico - inv.stockSistema) : (inv.stockFisico - inv.stockSistema)}
+                                        </td>
+                                        <td class="text-end">
+                                            S/ <h:outputText value="#{inv.impacto}">
+                                            <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                        </h:outputText>
+                                        </td>
+                                        <td>
+                                                <span class="badge"
+                                                      style="background-color: #{(inv.stockFisico - inv.stockSistema) eq 0 ? '#22c55e' : '#ef4444'};">
+                                                    #{not empty inv.estado ? inv.estado : ((inv.stockFisico - inv.stockSistema) eq 0 ? 'CORRECTO' : 'DESVIACIÓN')}
+                                                </span>
+                                        </td>
+                                        <td class="text-muted">
+                                            #{not empty inv.fechaConteo ? inv.fechaConteo : '-'}
+                                        </td>
+                                    </tr>
+                                </ui:repeat>
+
+                                <h:panelGroup rendered="#{empty auditoriaInventarioBean.auditoriaList}">
+                                    <tr>
+                                        <td colspan="10" class="text-center text-muted py-3">
+                                            No hay registros de auditoría o inventario disponibles.
+                                        </td>
+                                    </tr>
+                                </h:panelGroup>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </h:panelGroup>
+
+        </h:form>
+
+        <!-- MODAL RESPONSIVO DE NOTIFICACIÓN / ERRORES -->
+        <p:dialog id="dlgMensajeAuditoria"
+                  widgetVar="dlgMensajeAuditoria"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false"
+                  responsive="true"
+                  fitViewport="true">
+            <div class="card border-0 shadow-lg modal-auditoria-box">
+                <div class="card-body p-4 text-center">
+
+                    <h:panelGroup rendered="#{auditoriaInventarioBean.modalTipo eq 'error'}">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; border-radius: 50%; background: rgba(239, 68, 68, 0.16);">
+                            <i class="bi bi-exclamation-triangle-fill fs-3" style="color: #f87171;"></i>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{auditoriaInventarioBean.modalTipo ne 'error'}">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; border-radius: 50%; background: rgba(34, 197, 94, 0.16);">
+                            <i class="bi bi-check-circle-fill fs-3" style="color: #4ade80;"></i>
+                        </div>
+                    </h:panelGroup>
+
+                    <h5 class="fw-bold title-font mb-2 modal-auditoria-titulo">
+                        #{auditoriaInventarioBean.modalTitulo}
+                    </h5>
+
+                    <p class="mb-4 modal-auditoria-texto" style="font-size: 0.92rem; line-height: 1.5;">
+                        #{auditoriaInventarioBean.modalMensaje}
+                    </p>
+
+                    <button type="button"
+                            class="btn btn-primary-custom fw-bold w-100"
+                            onclick="PF('dlgMensajeAuditoria').hide();">
+                        Aceptar
+                    </button>
+
+                </div>
+            </div>
+        </p:dialog>
+
+        <!-- MODAL RESPONSIVO PARA REGISTRO / EDICIÓN DE AUDITORÍA -->
+        <p:dialog id="dlgAuditoriaForm"
+                  widgetVar="dlgAuditoriaForm"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false"
+                  responsive="true"
+                  fitViewport="true">
+            <h:form id="formModalAuditoria" prependId="false">
+                <div class="card border-0 shadow-lg modal-auditoria-box">
+                    <div class="card-body p-4">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="fw-bold title-font mb-0 modal-auditoria-titulo">
+                                #{auditoriaInventarioBean.auditoriaSeleccionada.idInventario gt 0 ? 'Editar Auditoría' : 'Registrar Auditoría'}
+                            </h5>
+                            <button type="button"
+                                    class="btn btn-sm btn-link text-muted p-0"
+                                    onclick="PF('dlgAuditoriaForm').hide();">
+                                <i class="bi bi-x-lg fs-5"></i>
+                            </button>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <label class="form-label fw-bold modal-auditoria-texto" style="font-size: 0.75rem;">
+                                    STOCK SISTEMA
+                                </label>
+                                <h:inputText id="modalStockSistema"
+                                             value="#{auditoriaInventarioBean.auditoriaSeleccionada.stockSistema}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:min="0" />
+                            </div>
+
+                            <div class="col-6">
+                                <label class="form-label fw-bold modal-auditoria-texto" style="font-size: 0.75rem;">
+                                    STOCK FÍSICO
+                                </label>
+                                <h:inputText id="modalStockFisico"
+                                             value="#{auditoriaInventarioBean.auditoriaSeleccionada.stockFisico}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:min="0" />
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-bold modal-auditoria-texto" style="font-size: 0.75rem;">
+                                    ESTADO
+                                </label>
+                                <h:selectOneMenu id="modalEstadoAuditoria"
+                                                 value="#{auditoriaInventarioBean.auditoriaSeleccionada.estado}"
+                                                 styleClass="form-select">
+                                    <f:selectItem itemValue="REGISTRADO" itemLabel="REGISTRADO" />
+                                    <f:selectItem itemValue="CORRECTO" itemLabel="CORRECTO" />
+                                    <f:selectItem itemValue="DESVIACIÓN" itemLabel="DESVIACIÓN" />
+                                </h:selectOneMenu>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button type="button"
+                                    class="btn btn-outline-secondary fw-semibold w-50"
+                                    onclick="PF('dlgAuditoriaForm').hide();">
+                                Cancelar
+                            </button>
+                            <button type="submit"
+                                    jsf:id="btnGuardarModalAuditoria"
+                                    jsf:action="#{auditoriaInventarioBean.guardarAuditoria}"
+                                    class="btn btn-primary-custom fw-bold w-50">
+                                <p:ajax process="@form" update=":panelResultadosAuditoria :dlgMensajeAuditoria" oncomplete="PF('dlgAuditoriaForm').hide();" />
+                                Guardar
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL RESPONSIVO DE CONFIRMACIÓN DE ELIMINACIÓN -->
+        <p:dialog id="dlgEliminarAuditoria"
+                  widgetVar="dlgEliminarAuditoria"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false"
+                  responsive="true"
+                  fitViewport="true">
+            <h:form id="formEliminarAuditoria" prependId="false">
+                <div class="card border-0 shadow-lg modal-auditoria-box">
+                    <div class="card-body p-4 text-center">
+
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; border-radius: 50%; background: rgba(239, 68, 68, 0.16);">
+                            <i class="bi bi-trash-fill fs-3" style="color: #f87171;"></i>
+                        </div>
+
+                        <h5 class="fw-bold title-font mb-2 modal-auditoria-titulo">
+                            Eliminar Registro
+                        </h5>
+
+                        <p class="mb-4 modal-auditoria-texto" style="font-size: 0.92rem;">
+                            ¿Estás seguro de eliminar este registro de conteo? Esta acción no se puede deshacer.
+                        </p>
+
+                        <div class="d-flex gap-2">
+                            <button type="button"
+                                    class="btn btn-outline-secondary fw-semibold w-50"
+                                    onclick="PF('dlgEliminarAuditoria').hide();">
+                                Cancelar
+                            </button>
+                            <button type="submit"
+                                    jsf:id="btnConfirmarEliminarAuditoria"
+                                    jsf:action="#{auditoriaInventarioBean.eliminarAuditoria}"
+                                    class="btn btn-danger fw-bold w-50">
+                                <p:ajax process="@this" update=":panelResultadosAuditoria :dlgMensajeAuditoria" oncomplete="PF('dlgEliminarAuditoria').hide();" />
+                                Eliminar
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+    </section>
+
+</ui:composition>

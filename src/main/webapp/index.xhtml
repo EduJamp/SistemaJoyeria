@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+      lang="es">
+
+<f:metadata>
+    <f:event type="preRenderView" listener="#{loginBean.limpiarEstadoInicial}" />
+</f:metadata>
+
+<h:head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Liamy Import | Iniciar Sesión</title>
+
+    <script type="text/javascript">
+        //<![CDATA[
+        (function () {
+            try {
+                var savedTheme = localStorage.getItem('liamy-theme');
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = savedTheme || (prefersDark ? 'dark' : 'light');
+                if (theme === 'dark') {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) { }
+        })();
+        //]]>
+    </script>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700" rel="stylesheet" />
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- CSS -->
+    <f:facet name="last">
+        <link rel="stylesheet" href="#{request.contextPath}/css/variables.css" />
+        <link rel="stylesheet" href="#{request.contextPath}/css/login.css" />
+
+        <style type="text/css">
+            .liamy-error-dialog.ui-dialog {
+                width: min(420px, calc(100vw - 2rem)) !important;
+                max-width: calc(100vw - 2rem) !important;
+                border-radius: 16px;
+                overflow: hidden;
+                box-sizing: border-box;
+            }
+
+            .liamy-error-dialog .ui-dialog-titlebar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0.75rem;
+                background: transparent !important;
+                border: none !important;
+                padding: 1.25rem 1.25rem 0.5rem 1.25rem !important;
+            }
+
+            .liamy-error-dialog .ui-dialog-title {
+                color: #dc3545 !important;
+                font-weight: 700 !important;
+                font-size: 1.1rem;
+                margin: 0 !important;
+                float: none !important;
+            }
+
+            .liamy-error-dialog .ui-dialog-titlebar-close {
+                position: static !important;
+                float: none !important;
+                margin: 0 !important;
+                flex-shrink: 0;
+            }
+
+            .liamy-error-dialog .ui-dialog-content {
+                background: transparent !important;
+                padding: 0.5rem 1.25rem 1.25rem 1.25rem !important;
+                color: inherit;
+                white-space: normal;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+
+            .liamy-error-dialog .ui-dialog-footer {
+                background: transparent !important;
+                border: none !important;
+                padding: 0 1.25rem 1.25rem 1.25rem !important;
+                text-align: center;
+            }
+        </style>
+    </f:facet>
+</h:head>
+
+<h:body>
+
+    <!-- Fondo decorativo -->
+    <div class="bg-decor" aria-hidden="true">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+    </div>
+
+    <!-- Botón para cambiar tema -->
+    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+        <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+
+    <main class="login-wrapper">
+        <div class="login-card">
+            <div class="login-card-inner">
+
+                <div class="logo-container">
+                    <div class="logo-placeholder">
+                        <img src="#{request.contextPath}/assets/img/LogoLiamyImport.webp" alt="Logo LiamyImport" class="logo-img" />
+                    </div>
+                </div>
+
+                <h1 class="login-title">Bienvenido a Liamy Import!</h1>
+                <p class="login-subtitle">Inicia sesión para continuar</p>
+
+                <h:form styleClass="login-form" id="loginForm" prependId="false">
+                    <div class="form-group">
+                        <h:outputLabel for="nombreUsuario" value="Usuario" />
+                        <div class="input-wrapper">
+                            <p:inputText id="nombreUsuario"
+                                         value="#{loginBean.nombreUsuario}"
+                                         required="true"
+                                         pt:required="required"
+                                         pt:placeholder="Ingrese usuario"
+                                         pt:autocomplete="username"
+                                         pt:autofocus="autofocus" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <h:outputLabel for="password" value="Password" />
+                        <div class="input-wrapper has-icon">
+                            <p:password id="password"
+                                        value="#{loginBean.password}"
+                                        required="true"
+                                        pt:required="required"
+                                        pt:placeholder="Contraseña"
+                                        pt:autocomplete="current-password" />
+                            <button type="button" class="toggle-password" id="togglePassword" aria-label="Mostrar contraseña">
+                                <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <svg class="eye-icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.62 21.62 0 0 1 5.06-6.06M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a21.62 21.62 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p:commandButton id="btnLogin"
+                                     value="Iniciar Sesion"
+                                     action="#{loginBean.iniciarSesion}"
+                                     ajax="false"
+                                     styleClass="btn-login" />
+                </h:form>
+            </div>
+        </div>
+    </main>
+
+    <p:dialog id="errorModal"
+              widgetVar="errorDialogWidget"
+              header="Error de Autenticación"
+              modal="true"
+              resizable="false"
+              draggable="false"
+              closable="true"
+              closeOnEscape="true"
+              responsive="true"
+              fitViewport="true"
+              position="center"
+              visible="#{loginBean.error}"
+              styleClass="custom-modal liamy-error-dialog">
+
+        <div>
+            <h:outputText id="errorMessageText"
+                          value="#{not empty loginBean.mensajeError ? loginBean.mensajeError : 'Usuario o contraseña incorrectos. Por favor, intente nuevamente.'}" />
+        </div>
+
+        <f:facet name="footer">
+            <p:commandButton id="btnModalOk"
+                             type="button"
+                             value="Entendido"
+                             onclick="PF('errorDialogWidget').hide();"
+                             styleClass="btn-login"
+                             style="width: 100%;" />
+        </f:facet>
+    </p:dialog>
+
+    <script type="text/javascript">
+        //<![CDATA[
+        (function () {
+            document.querySelectorAll('.btn-login').forEach(function (btn) {
+                btn.classList.remove('ui-button', 'ui-widget', 'ui-state-default', 'ui-corner-all', 'ui-button-text-only');
+                var span = btn.querySelector('.ui-button-text');
+                if (span) {
+                    span.className = 'btn-text';
+                }
+            });
+        })();
+        //]]>
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="#{request.contextPath}/javascript/login.js"></script>
+
+</h:body>
+</html>

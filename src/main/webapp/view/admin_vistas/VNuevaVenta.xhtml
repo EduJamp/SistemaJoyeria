@@ -1,0 +1,359 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        /* =========================================================
+           MODAL NUEVO CLIENTE EN NUEVA VENTA - RESPONSIVO Y TEMA
+           ========================================================= */
+        .nueva-venta-dialog.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            margin: 0 !important;
+            width: min(540px, calc(100vw - 32px)) !important;
+            max-width: calc(100vw - 32px) !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            z-index: 1060 !important;
+        }
+
+        .nueva-venta-dialog .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .nueva-venta-dialog form {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            margin: 0 !important;
+        }
+
+        .modal-nv-box {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            box-sizing: border-box !important;
+            background-color: var(--card-bg) !important;
+            color: var(--text-color) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .modal-nv-header {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 1rem !important;
+            padding: 1.25rem 1.5rem 0.75rem 1.5rem !important;
+        }
+
+        .modal-nv-scroll {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            padding: 1rem 1.5rem 1.5rem 1.5rem !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-nv-footer {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 0.5rem !important;
+            padding: 0.75rem 1.5rem 1.25rem 1.5rem !important;
+        }
+
+        [data-theme="dark"] .modal-nv-box {
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        [data-theme="dark"] .modal-nv-box .form-control {
+            background-color: #12121c !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        [data-theme="dark"] .modal-nv-box .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        @media (max-width: 575.98px) {
+            .modal-nv-footer {
+                flex-wrap: wrap !important;
+            }
+
+            .modal-nv-footer .btn {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+
+    <p:growl id="growlNuevaVenta" showDetail="true" life="3500" severity="info,error,fatal" redisplay="false" />
+
+    <section id="view-nueva-venta"
+             class="view-section #{vistaActiva eq 'nueva-venta' or param.vistaActiva eq 'nueva-venta' or param.view eq 'nueva-venta' or (empty vistaActiva and empty param.vistaActiva and empty param.view and ventaBean.vistaActiva eq 'nueva-venta') ? 'active' : ''}">
+
+        <div class="mb-4">
+            <h3 class="fw-bold title-font mb-1">Nueva Venta</h3>
+            <p class="text-muted">Registra una nueva venta y agrega los productos al carrito.</p>
+        </div>
+
+        <h:form id="formNuevaVenta" prependId="false">
+
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <!-- DATOS DE LA VENTA -->
+                    <div class="custom-card card border-0 mb-4">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-4 title-font">Datos de la venta</h5>
+                            <div class="row g-3">
+                                <div class="col-md-7">
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CLIENTE</label>
+                                    <div class="position-relative">
+                                        <div class="input-group">
+                                            <h:inputText id="clienteBuscador"
+                                                         value="#{ventaBean.cliente}"
+                                                         styleClass="form-control"
+                                                         pt:placeholder="Buscar cliente por nombre o DNI..."
+                                                         autocomplete="off" />
+                                            <button type="button"
+                                                    id="btnNuevoCliente"
+                                                    class="btn btn-outline-secondary"
+                                                    title="Registrar cliente nuevo"
+                                                    onclick="PF('nuevoClienteVentaModal').show();">
+                                                <i class="bi bi-person-plus"></i>
+                                            </button>
+                                        </div>
+                                        <div id="clienteDropdown" class="search-dropdown d-none"></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">COMPROBANTE</label>
+                                    <h:selectOneMenu id="ventaComprobante"
+                                                     value="#{ventaBean.comprobante}"
+                                                     styleClass="form-select">
+                                        <f:selectItem itemValue="Boleta" itemLabel="Boleta" />
+                                        <f:selectItem itemValue="Factura" itemLabel="Factura" />
+                                    </h:selectOneMenu>
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">SEDE</label>
+                                    <div class="locked-field">
+                                        <i class="bi bi-geo-alt-fill text-primary-custom"></i>
+                                        <span id="ventaSedeFija">Sede Central</span>
+                                        <i class="bi bi-lock-fill locked-icon" title="La sede se toma de tu sesión activa"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BUSCAR Y AGREGAR PRODUCTO -->
+                    <div class="custom-card card border-0 mb-4">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-3 title-font">Agregar producto</h5>
+                            <div class="position-relative mb-3">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent" style="border-color: var(--input-border);">
+                                        <i class="bi bi-search text-muted"></i>
+                                    </span>
+                                    <input type="text"
+                                           id="productoBuscador"
+                                           class="form-control"
+                                           placeholder="Busca por nombre o código de barras..."
+                                           autocomplete="off" />
+                                </div>
+                            </div>
+                            <div id="productoVacioMensaje" class="text-center text-muted py-4">
+                                <i class="bi bi-search fs-3 d-block mb-2"></i> Busca un producto arriba para ver sus precios y agregarlo.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CARRITO -->
+                    <div class="custom-card card border-0">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-4 title-font">Productos agregados</h5>
+                            <div class="table-responsive">
+                                <table class="table custom-table align-middle mb-0">
+                                    <thead>
+                                    <tr>
+                                        <th>PRODUCTO</th>
+                                        <th>CANTIDAD</th>
+                                        <th>TARIFA</th>
+                                        <th>PRECIO UNIT.</th>
+                                        <th>SUBTOTAL</th>
+                                        <th class="text-end">ACCIÓN</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted py-4">
+                                            Aún no agregaste productos a esta venta.
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RESUMEN -->
+                <div class="col-lg-4">
+                    <div class="custom-card card border-0 h-100">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="fw-bold mb-4 title-font">Resumen</h5>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Items</span>
+                                <span class="fw-semibold">0</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="text-muted">Subtotal</span>
+                                <span class="fw-semibold">S/ 0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-muted">Ahorro por mayoreo</span>
+                                <span class="fw-semibold" style="color:#22c55e;">S/ 0.00</span>
+                            </div>
+                            <hr style="border-color: var(--border-color);" />
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="fw-bold title-font">Total a pagar</span>
+                                <span class="fw-bold title-font fs-4 text-primary-custom">S/ 0.00</span>
+                            </div>
+
+                            <button type="submit"
+                                    jsf:id="btnRegistrarVenta"
+                                    jsf:action="#{ventaBean.registrarVenta}"
+                                    class="btn btn-primary-custom fw-bold mt-auto">
+                                <i class="bi bi-check2-circle"></i> Registrar venta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </h:form>
+
+        <!-- MODAL CLIENTE -->
+        <p:dialog id="nuevoClienteVentaModal"
+                  widgetVar="nuevoClienteVentaModal"
+                  styleClass="nueva-venta-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formNuevoClienteVenta" prependId="false">
+                <div class="modal-content custom-card border-0 modal-nv-box">
+                    <div class="modal-nv-header">
+                        <h5 class="modal-title fw-bold title-font mb-0">Registrar cliente</h5>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('nuevoClienteVentaModal').hide();"></button>
+                    </div>
+                    <div class="modal-nv-scroll">
+                        <div class="row g-3">
+                            <div class="col-md-5">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DOCUMENTO</label>
+                                <input type="text"
+                                       id="nvClienteDocumento"
+                                       class="form-control"
+                                       placeholder="DNI o RUC" />
+                            </div>
+                            <div class="col-md-7">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE / RAZÓN SOCIAL</label>
+                                <input type="text"
+                                       id="nvClienteNombre"
+                                       class="form-control"
+                                       placeholder="Nombre completo" />
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                                <input type="text"
+                                       id="nvClienteTelefono"
+                                       class="form-control"
+                                       placeholder="987 654 321" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-nv-footer">
+                        <button type="button"
+                                class="btn btn-outline-secondary fw-semibold"
+                                onclick="PF('nuevoClienteVentaModal').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                class="btn btn-primary-custom fw-bold"
+                                onclick="usarClienteEnNuevaVenta();">
+                            <i class="bi bi-check2-circle"></i> Guardar y usar
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+    </section>
+
+    <script type="text/javascript">
+        //<![CDATA[
+        function usarClienteEnNuevaVenta() {
+            const inputNombre = document.getElementById("nvClienteNombre");
+            const inputDoc = document.getElementById("nvClienteDocumento");
+            const buscador = document.getElementById("clienteBuscador");
+
+            if (buscador && inputNombre) {
+                const nombre = inputNombre.value.trim();
+                const doc = inputDoc ? inputDoc.value.trim() : "";
+                if (nombre) {
+                    buscador.value = doc ? (nombre + " (" + doc + ")") : nombre;
+                    buscador.dispatchEvent(new Event("change", { bubbles: true }));
+                }
+            }
+
+            if (inputDoc) inputDoc.value = "";
+            if (inputNombre) inputNombre.value = "";
+
+            const inputTel = document.getElementById("nvClienteTelefono");
+            if (inputTel) inputTel.value = "";
+
+            if (typeof PF === "function" && PF("nuevoClienteVentaModal")) {
+                PF("nuevoClienteVentaModal").hide();
+            }
+        }
+        //]]>
+    </script>
+
+</ui:composition>

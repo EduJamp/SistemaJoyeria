@@ -1,0 +1,766 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        /* =========================================================
+           MODALES GESTIÓN DE PRODUCTOS - RESPONSIVOS Y TEMA
+           ========================================================= */
+        .producto-dialog.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            margin: 0 !important;
+            width: min(820px, calc(100vw - 32px)) !important;
+            max-width: calc(100vw - 32px) !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            z-index: 1060 !important;
+        }
+
+        .producto-dialog.producto-dialog-xl.ui-dialog {
+            width: min(1040px, calc(100vw - 32px)) !important;
+        }
+
+        .producto-dialog.producto-dialog-sm.ui-dialog {
+            width: min(480px, calc(100vw - 32px)) !important;
+        }
+
+        .producto-dialog .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .producto-dialog form {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            margin: 0 !important;
+        }
+
+        .modal-prod-box {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            box-sizing: border-box !important;
+            background-color: var(--card-bg) !important;
+            color: var(--text-color) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .modal-prod-header {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: flex-start !important;
+            justify-content: space-between !important;
+            gap: 1rem !important;
+            padding: 1.25rem 1.5rem 0.5rem 1.5rem !important;
+        }
+
+        .modal-prod-scroll {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            padding: 1rem 1.5rem 1.5rem 1.5rem !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-prod-footer {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 0.5rem !important;
+            padding: 0.5rem 1.5rem 1.25rem 1.5rem !important;
+        }
+
+        [data-theme="dark"] .modal-prod-box {
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        [data-theme="dark"] .modal-prod-box .form-control,
+        [data-theme="dark"] .modal-prod-box .form-select {
+            background-color: #12121c !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        [data-theme="dark"] .modal-prod-box .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        @media (max-width: 575.98px) {
+            .modal-prod-footer {
+                flex-wrap: wrap !important;
+            }
+
+            .modal-prod-footer .btn {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+
+    <p:growl id="growlProductos" showDetail="true" life="3500" severity="info,error,fatal" redisplay="false" />
+
+    <section id="view-productos"
+             class="view-section #{vistaActiva eq 'productos' or param.vistaActiva eq 'productos' or param.view eq 'productos' or (empty vistaActiva and empty param.vistaActiva and empty param.view and productoBean.vistaActiva eq 'productos') ? 'active' : ''}">
+
+        <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+                <h3 class="fw-bold title-font mb-1">Productos</h3>
+                <p class="text-muted mb-0">Gestión de productos del inventario.</p>
+            </div>
+
+            <h:form id="formAbrirNuevoProducto" styleClass="m-0">
+                <button type="button"
+                        jsf:id="btnAbrirNuevoProducto"
+                        jsf:action="#{productoBean.prepararNuevo}"
+                        class="btn btn-primary-custom fw-bold">
+                    <p:ajax event="click"
+                            process="@this"
+                            update=":formNuevoProducto"
+                            oncomplete="PF('nuevoProductoModal').show();" />
+                    <i class="bi bi-plus-lg"></i>
+                    Nuevo producto
+                </button>
+            </h:form>
+        </div>
+
+        <!-- KPIs RÁPIDOS -->
+        <h:panelGroup id="panelKpisProductos" layout="block" styleClass="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="custom-card card border-0 h-100">
+                    <div class="card-body p-3">
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">TOTAL PRODUCTOS</small>
+                        <span class="fw-bold fs-5">
+                            <h:outputText value="#{not empty productoBean.productos ? productoBean.productos.size() : 0}" />
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="custom-card card border-0 h-100">
+                    <div class="card-body p-3">
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">ACTIVOS</small>
+                        <span class="fw-bold fs-5" style="color:#22c55e;">
+                            <h:outputText value="#{productoBean.totalProductosActivos}" />
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="custom-card card border-0 h-100">
+                    <div class="card-body p-3">
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">STOCK BAJO</small>
+                        <span class="fw-bold fs-5" style="color:#eab308;">
+                            <h:outputText value="#{productoBean.totalProductosStockBajo}" />
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="custom-card card border-0 kpi-card position-relative overflow-hidden h-100">
+                    <div class="card-body p-3">
+                        <div class="kpi-decor bg-pink-light"></div>
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">VALOR EN INVENTARIO</small>
+                        <span class="fw-bold fs-5 text-primary-custom">
+                            S/ <h:outputText value="#{productoBean.valorTotalInventario}">
+                                <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                            </h:outputText>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </h:panelGroup>
+
+        <!-- FILTROS Y BUSCADOR -->
+        <div class="custom-card card border-0 mb-4 p-3">
+            <h:form id="formBuscarProductos" styleClass="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">BUSCAR</label>
+                    <div class="input-group">
+                        <h:inputText id="txtBuscarProducto"
+                                     value="#{productoBean.criterio}"
+                                     styleClass="form-control"
+                                     pt:placeholder="Nombre o código de barras...">
+                            <p:ajax event="keyup"
+                                    delay="350"
+                                    listener="#{productoBean.cargarProductos}"
+                                    update=":panelKpisProductos :panelTablaProductos" />
+                        </h:inputText>
+                        <button type="button"
+                                jsf:id="btnBuscarProducto"
+                                jsf:action="#{productoBean.cargarProductos}"
+                                class="btn btn-primary-custom">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelKpisProductos :panelTablaProductos" />
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CATEGORÍA</label>
+                    <h:selectOneMenu id="filtroCategoriaProd"
+                                     value="#{productoBean.idCategoria}"
+                                     styleClass="form-select">
+                        <f:selectItem itemValue="#{null}" itemLabel="Todas" />
+                        <f:selectItems value="#{productoBean.categorias}"
+                                       var="cat"
+                                       itemValue="#{cat.id()}"
+                                       itemLabel="#{cat.nombre()}" />
+                        <p:ajax event="change"
+                                listener="#{productoBean.cargarProductos}"
+                                update=":panelKpisProductos :panelTablaProductos" />
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                    <h:selectOneMenu id="filtroEstadoProd"
+                                     value="#{productoBean.estado}"
+                                     styleClass="form-select">
+                        <f:selectItem itemValue="" itemLabel="Todos" />
+                        <f:selectItem itemValue="activo" itemLabel="Activo" />
+                        <f:selectItem itemValue="inactivo" itemLabel="Inactivo" />
+                        <p:ajax event="change"
+                                listener="#{productoBean.cargarProductos}"
+                                update=":panelKpisProductos :panelTablaProductos" />
+                    </h:selectOneMenu>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">STOCK</label>
+                    <select class="form-select">
+                        <option value="">Todos</option>
+                        <option>Con stock</option>
+                        <option>Stock bajo</option>
+                        <option>Agotado</option>
+                    </select>
+                </div>
+            </h:form>
+        </div>
+
+        <!-- TABLA DE PRODUCTOS -->
+        <h:panelGroup id="panelTablaProductos" layout="block" styleClass="table-responsive">
+            <h:form id="formTablaProductos">
+                <table class="table custom-table table-hover align-middle text-nowrap mb-0">
+                    <thead>
+                    <tr>
+                        <th></th>
+                        <th>PRODUCTO</th>
+                        <th>CÓD. BARRAS</th>
+                        <th>CATEGORÍA</th>
+                        <th class="text-end">PRECIO UNIDAD</th>
+                        <th class="text-end">DESDE (MAYOREO)</th>
+                        <th class="text-center">STOCK</th>
+                        <th>ESTADO</th>
+                        <th class="text-end">ACCIONES</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <ui:repeat var="p" value="#{productoBean.productos}">
+                        <ui:param name="esActivoProd" value="#{p.estado != null and (p.estado.name() eq 'activo' or p.estado.name() eq 'ACTIVO')}" />
+
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center justify-content-center" style="width:44px; height:44px; background:var(--bg-primary); border-radius:10px;">
+                                    <i class="bi bi-gem text-muted"></i>
+                                </div>
+                            </td>
+                            <td class="fw-semibold">#{p.nombre}</td>
+                            <td>#{p.codigoBarras}</td>
+                            <td>
+                                <span class="badge bg-pink-light text-primary-custom">
+                                    <h:outputText value="#{not empty p.categoria and not empty p.categoria.nombre ? p.categoria.nombre : ('Cat ' += (not empty p.categoria ? p.categoria.id : ''))}" />
+                                </span>
+                            </td>
+                            <td class="text-end fw-bold">
+                                S/ <h:outputText value="#{p.precioUnidad}">
+                                <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                            </h:outputText>
+                            </td>
+                            <td class="text-end text-muted">
+                                S/ <h:outputText value="#{p.precioX12}">
+                                <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                            </h:outputText>
+                            </td>
+                            <td class="text-center fw-bold">#{p.cantidad}</td>
+                            <td>
+                                <span class="badge" style="background-color: #{esActivoProd ? '#22c55e' : '#ef4444'};">
+                                    #{p.estado}
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <!-- Botón Editar -->
+                                <button type="button"
+                                        jsf:id="btnEditarProducto"
+                                        jsf:action="#{productoBean.prepararEdicion(p)}"
+                                        class="btn btn-link text-primary-custom p-0 me-2"
+                                        title="Editar">
+                                    <p:ajax event="click"
+                                            process="@this"
+                                            update=":formEditarProducto"
+                                            oncomplete="PF('modalEditarProducto').show();" />
+                                    <i class="bi bi-pencil-square fs-5"></i>
+                                </button>
+
+                                <!-- Botón Eliminar -->
+                                <button type="button"
+                                        jsf:id="btnEliminarProducto"
+                                        jsf:action="#{productoBean.prepararEdicion(p)}"
+                                        class="btn btn-link text-danger p-0 border-0 bg-transparent"
+                                        title="Eliminar">
+                                    <p:ajax event="click"
+                                            process="@this"
+                                            update=":formEliminarProducto"
+                                            oncomplete="PF('modalEliminarProducto').show();" />
+                                    <i class="bi bi-trash fs-5"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </ui:repeat>
+
+                    <h:panelGroup rendered="#{empty productoBean.productos}">
+                        <tr>
+                            <td colspan="9" class="text-center py-4 text-muted">No se encontraron productos registrados.</td>
+                        </tr>
+                    </h:panelGroup>
+                    </tbody>
+                </table>
+            </h:form>
+        </h:panelGroup>
+
+        <!-- MODAL: NUEVO PRODUCTO -->
+        <p:dialog id="nuevoProductoModal"
+                  widgetVar="nuevoProductoModal"
+                  styleClass="producto-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formNuevoProducto">
+                <div class="modal-content custom-card border-0 modal-prod-box">
+                    <div class="modal-prod-header">
+                        <h5 class="modal-title fw-bold title-font mb-0">Nuevo producto</h5>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('nuevoProductoModal').hide();"></button>
+                    </div>
+
+                    <div class="modal-prod-scroll">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">IMAGEN</label>
+                                <div class="d-flex align-items-center justify-content-center mb-2" style="height: 140px; background-color: var(--bg-primary); border-radius: 12px; border: 1.5px dashed var(--border-color);">
+                                    <i class="bi bi-image text-muted" style="font-size: 2rem;"></i>
+                                </div>
+                                <input type="file" name="imagenFile" class="form-control" accept="image/*" />
+                            </div>
+
+                            <div class="col-md-8">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CÓDIGO DE BARRAS</label>
+                                        <h:inputText id="npCodigoBarrasInput"
+                                                     value="#{productoBean.codigoBarras}"
+                                                     styleClass="form-control"
+                                                     pt:placeholder="7751234560012"
+                                                     required="true" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CATEGORÍA</label>
+                                        <h:selectOneMenu id="npIdCategoriaInput"
+                                                         value="#{productoBean.idCategoria}"
+                                                         styleClass="form-select"
+                                                         required="true">
+                                            <f:selectItem itemValue="#{null}" itemLabel="Seleccione una categoría..." noSelectionOption="true" />
+                                            <f:selectItems value="#{productoBean.categorias}"
+                                                           var="cat"
+                                                           itemValue="#{cat.id()}"
+                                                           itemLabel="#{cat.nombre()}" />
+                                        </h:selectOneMenu>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE</label>
+                                        <h:inputText id="npNombreInput"
+                                                     value="#{productoBean.nombre}"
+                                                     styleClass="form-control"
+                                                     pt:placeholder="Ej: Aretes de Plata 950 Gota"
+                                                     required="true" />
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DESCRIPCIÓN</label>
+                                        <h:inputTextarea id="npDescripcionInput"
+                                                         value="#{productoBean.descripcion}"
+                                                         styleClass="form-control"
+                                                         rows="2"
+                                                         pt:placeholder="Detalle del producto..." />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr style="border-color: var(--border-color);" />
+
+                        <label class="form-label text-muted fw-bold mb-2" style="font-size: 0.75rem;">PRECIOS POR VOLUMEN</label>
+                        <div class="row g-3 mb-3">
+                            <div class="col-6 col-md">
+                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">UNIDAD</small>
+                                <h:inputText id="npPrecioUnidadInput"
+                                             value="#{productoBean.precioUnidad}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:step="0.01"
+                                             pt:min="0"
+                                             pt:placeholder="0.00"
+                                             required="true" />
+                            </div>
+                            <div class="col-6 col-md">
+                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">X3</small>
+                                <h:inputText id="npPrecio3Input"
+                                             value="#{productoBean.precio3}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:step="0.01"
+                                             pt:min="0"
+                                             pt:placeholder="0.00"
+                                             required="true" />
+                            </div>
+                            <div class="col-6 col-md">
+                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">X6</small>
+                                <h:inputText id="npPrecio6Input"
+                                             value="#{productoBean.precio6}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:step="0.01"
+                                             pt:min="0"
+                                             pt:placeholder="0.00"
+                                             required="true" />
+                            </div>
+                            <div class="col-6 col-md">
+                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">X12</small>
+                                <h:inputText id="npPrecio12Input"
+                                             value="#{productoBean.precio12}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:step="0.01"
+                                             pt:min="0"
+                                             pt:placeholder="0.00"
+                                             required="true" />
+                            </div>
+                            <div class="col-6 col-md">
+                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">PAQUETE</small>
+                                <h:inputText id="npPrecioPaqueteInput"
+                                             value="#{productoBean.precioPaquete}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:step="0.01"
+                                             pt:min="0"
+                                             pt:placeholder="0.00"
+                                             required="true" />
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CANTIDAD INICIAL (STOCK)</label>
+                                <h:inputText id="npCantidadInput"
+                                             value="#{productoBean.cantidad}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:min="0"
+                                             pt:placeholder="0"
+                                             required="true" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                                <h:selectOneMenu id="npEstadoInput"
+                                                 value="#{productoBean.estado}"
+                                                 styleClass="form-select"
+                                                 required="true">
+                                    <f:selectItem itemValue="activo" itemLabel="Activo" />
+                                    <f:selectItem itemValue="inactivo" itemLabel="Inactivo" />
+                                </h:selectOneMenu>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-prod-footer">
+                        <button type="button"
+                                class="btn btn-outline-secondary fw-semibold"
+                                onclick="PF('nuevoProductoModal').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnGuardarNuevoProducto"
+                                jsf:action="#{productoBean.crearProducto}"
+                                class="btn btn-primary-custom fw-bold">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelKpisProductos :panelTablaProductos :formNuevoProducto :growlProductos"
+                                    oncomplete="if (!args.validationFailed) { PF('nuevoProductoModal').hide(); }" />
+                            <i class="bi bi-check2-circle"></i>
+                            Guardar producto
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL: EDITAR PRODUCTO -->
+        <p:dialog id="modalEditarProducto"
+                  widgetVar="modalEditarProducto"
+                  styleClass="producto-dialog producto-dialog-xl"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formEditarProducto">
+                <div class="modal-content custom-card border-0 modal-prod-box">
+                    <div class="modal-prod-header">
+                        <div>
+                            <h5 class="modal-title fw-bold title-font mb-0">Editar producto</h5>
+                            <small class="text-muted">Modifica la información del producto</small>
+                        </div>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('modalEditarProducto').hide();"></button>
+                    </div>
+
+                    <div class="modal-prod-scroll">
+                        <h:inputHidden id="epIdProductoInput" value="#{productoBean.idProducto}" />
+                        <div class="row g-4">
+                            <!-- COLUMNA IZQUIERDA: IMAGEN -->
+                            <div class="col-md-4">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">IMAGEN</label>
+                                <div class="d-flex align-items-center justify-content-center mb-2" style="height: 140px; background-color: var(--bg-primary); border-radius: 12px; border: 1.5px dashed var(--border-color);">
+                                    <i class="bi bi-image text-muted" style="font-size: 2rem;"></i>
+                                </div>
+                                <input type="file" name="imagenEditFile" class="form-control" accept="image/*" />
+                                <h:panelGroup rendered="#{not empty productoBean.imagen}">
+                                    <small class="text-muted d-block mt-1" style="font-size: 0.65rem;">Actual: #{productoBean.imagen}</small>
+                                </h:panelGroup>
+                            </div>
+
+                            <!-- COLUMNA DERECHA: DATOS DEL PRODUCTO -->
+                            <div class="col-md-8">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CÓDIGO DE BARRAS</label>
+                                        <h:inputText id="epCodigoBarrasInput"
+                                                     value="#{productoBean.codigoBarras}"
+                                                     styleClass="form-control" />
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE</label>
+                                        <h:inputText id="epNombreInput"
+                                                     value="#{productoBean.nombre}"
+                                                     styleClass="form-control"
+                                                     required="true" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CATEGORÍA</label>
+                                        <h:selectOneMenu id="epIdCategoriaInput"
+                                                         value="#{productoBean.idCategoria}"
+                                                         styleClass="form-select"
+                                                         required="true">
+                                            <f:selectItems value="#{productoBean.categorias}"
+                                                           var="cat"
+                                                           itemValue="#{cat.id()}"
+                                                           itemLabel="#{cat.nombre()}" />
+                                        </h:selectOneMenu>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DESCRIPCIÓN</label>
+                                        <h:inputTextarea id="epDescripcionInput"
+                                                         value="#{productoBean.descripcion}"
+                                                         styleClass="form-control"
+                                                         rows="2" />
+                                    </div>
+                                </div>
+
+                                <hr style="border-color: var(--border-color);" />
+
+                                <label class="form-label text-muted fw-bold mb-2" style="font-size: 0.75rem;">PRECIOS POR VOLUMEN</label>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6 col-md">
+                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">UNIDAD</small>
+                                        <h:inputText id="epPrecioUnidadInput"
+                                                     value="#{productoBean.precioUnidad}"
+                                                     styleClass="form-control"
+                                                     pt:type="number"
+                                                     pt:step="0.01"
+                                                     pt:min="0"
+                                                     required="true" />
+                                    </div>
+                                    <div class="col-6 col-md">
+                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">X3</small>
+                                        <h:inputText id="epPrecio3Input"
+                                                     value="#{productoBean.precio3}"
+                                                     styleClass="form-control"
+                                                     pt:type="number"
+                                                     pt:step="0.01"
+                                                     pt:min="0"
+                                                     required="true" />
+                                    </div>
+                                    <div class="col-6 col-md">
+                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">X6</small>
+                                        <h:inputText id="epPrecio6Input"
+                                                     value="#{productoBean.precio6}"
+                                                     styleClass="form-control"
+                                                     pt:type="number"
+                                                     pt:step="0.01"
+                                                     pt:min="0"
+                                                     required="true" />
+                                    </div>
+                                    <div class="col-6 col-md">
+                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">X12</small>
+                                        <h:inputText id="epPrecio12Input"
+                                                     value="#{productoBean.precio12}"
+                                                     styleClass="form-control"
+                                                     pt:type="number"
+                                                     pt:step="0.01"
+                                                     pt:min="0"
+                                                     required="true" />
+                                    </div>
+                                    <div class="col-6 col-md">
+                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">PAQUETE</small>
+                                        <h:inputText id="epPrecioPaqueteInput"
+                                                     value="#{productoBean.precioPaquete}"
+                                                     styleClass="form-control"
+                                                     pt:type="number"
+                                                     pt:step="0.01"
+                                                     pt:min="0"
+                                                     required="true" />
+                                    </div>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CANTIDAD (STOCK)</label>
+                                        <h:inputText id="epCantidadInput"
+                                                     value="#{productoBean.cantidad}"
+                                                     styleClass="form-control"
+                                                     pt:type="number"
+                                                     pt:min="0"
+                                                     required="true" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                                        <h:selectOneMenu id="epEstadoInput"
+                                                         value="#{productoBean.estado}"
+                                                         styleClass="form-select"
+                                                         required="true">
+                                            <f:selectItem itemValue="activo" itemLabel="Activo" />
+                                            <f:selectItem itemValue="inactivo" itemLabel="Inactivo" />
+                                        </h:selectOneMenu>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-prod-footer">
+                        <button type="button"
+                                class="btn btn-outline-secondary fw-semibold me-auto"
+                                onclick="PF('modalEditarProducto').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnActualizarProducto"
+                                jsf:action="#{productoBean.actualizarProducto}"
+                                class="btn btn-primary-custom fw-bold">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelKpisProductos :panelTablaProductos :growlProductos"
+                                    oncomplete="if (!args.validationFailed) { PF('modalEditarProducto').hide(); }" />
+                            <i class="bi bi-check2-circle"></i> Guardar cambios
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL: CONFIRMAR ELIMINACIÓN -->
+        <p:dialog id="modalEliminarProducto"
+                  widgetVar="modalEliminarProducto"
+                  styleClass="producto-dialog producto-dialog-sm"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formEliminarProducto">
+                <div class="modal-content custom-card border-0 modal-prod-box">
+                    <div class="modal-prod-scroll text-center p-4">
+                        <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:60px;height:60px;background:rgba(220,53,69,.1);">
+                            <i class="bi bi-trash text-danger fs-4"></i>
+                        </div>
+                        <h5 class="fw-bold title-font">¿Eliminar producto?</h5>
+                        <p class="text-muted mb-4">
+                            Estás a punto de eliminar el producto <strong>#{productoBean.nombre}</strong>. Esta acción es permanente.
+                        </p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    onclick="PF('modalEliminarProducto').hide();">
+                                Cancelar
+                            </button>
+                            <button type="button"
+                                    jsf:id="btnConfirmarEliminarProducto"
+                                    jsf:action="#{productoBean.eliminarProducto}"
+                                    class="btn btn-danger">
+                                <p:ajax event="click"
+                                        process="@this"
+                                        update=":panelKpisProductos :panelTablaProductos :growlProductos"
+                                        oncomplete="PF('modalEliminarProducto').hide();" />
+                                <i class="bi bi-trash me-1"></i> Eliminar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+    </section>
+
+</ui:composition>

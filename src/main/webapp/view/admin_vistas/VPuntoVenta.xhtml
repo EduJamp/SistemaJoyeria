@@ -1,0 +1,2081 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        /* =========================================================
+           MODALES POS ADMINISTRADOR - RESPONSIVOS Y MODO OSCURO
+           ========================================================= */
+        .pos-admin-dialog.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            margin: 0 !important;
+            max-width: calc(100vw - 24px) !important;
+            max-height: calc(100dvh - 24px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            z-index: 1060 !important;
+        }
+
+        #dlgDetalleVentaAdmin.ui-dialog,
+        #dlgHistorialCaja.ui-dialog {
+            width: min(1020px, calc(100vw - 24px)) !important;
+        }
+
+        #dlgReporteCaja.ui-dialog,
+        #dlgDetalleCaja.ui-dialog,
+        #dlgBuscarVentaAdmin.ui-dialog {
+            width: min(740px, calc(100vw - 24px)) !important;
+        }
+
+        #dlgAbrirCaja.ui-dialog {
+            width: min(480px, calc(100vw - 24px)) !important;
+        }
+
+        #dlgMensajePosAdmin.ui-dialog {
+            width: min(410px, calc(100vw - 24px)) !important;
+        }
+
+        .pos-admin-dialog .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 24px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .pos-admin-dialog form {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-height: calc(100dvh - 24px) !important;
+            margin: 0 !important;
+        }
+
+        .modal-pos-box {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 24px) !important;
+            box-sizing: border-box !important;
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25) !important;
+        }
+
+        .modal-pos-header {
+            flex-shrink: 0 !important;
+            background-color: #ffffff !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+        }
+
+        .modal-pos-scroll {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-pos-footer {
+            flex-shrink: 0 !important;
+            background-color: #f8fafc !important;
+            border-top: 1px solid #e2e8f0 !important;
+        }
+
+        .modal-pos-subcard {
+            background-color: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+        }
+
+        .modal-pos-titulo {
+            color: #0f172a !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+        }
+
+        .modal-pos-texto {
+            color: #475569 !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+        }
+
+        .modal-pos-box .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-pos-box .table {
+            min-width: 540px;
+            margin-bottom: 0 !important;
+        }
+
+        /* =========================================================
+           SOPORTE COMPLETO PARA MODO OSCURO
+           ========================================================= */
+        [data-theme="dark"] .modal-pos-box {
+            background-color: #181824 !important;
+            color: #f1f5f9 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65) !important;
+        }
+
+        [data-theme="dark"] .modal-pos-header {
+            background-color: #181824 !important;
+            border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        [data-theme="dark"] .modal-pos-footer {
+            background-color: #13131e !important;
+            border-top-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        [data-theme="dark"] .modal-pos-subcard {
+            background-color: #13131e !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        [data-theme="dark"] .modal-pos-titulo {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .modal-pos-texto,
+        [data-theme="dark"] .modal-pos-box .text-muted {
+            color: #94a3b8 !important;
+        }
+
+        [data-theme="dark"] .modal-pos-box .border,
+        [data-theme="dark"] .modal-pos-box .border-top,
+        [data-theme="dark"] .modal-pos-box .border-bottom {
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        [data-theme="dark"] .modal-pos-box .form-label {
+            color: #cbd5e1 !important;
+        }
+
+        [data-theme="dark"] .modal-pos-box .form-control,
+        [data-theme="dark"] .modal-pos-box .form-select,
+        [data-theme="dark"] .modal-pos-box .input-group-text {
+            background-color: #12121c !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+            color-scheme: dark;
+        }
+
+        [data-theme="dark"] .modal-pos-box .form-control::placeholder {
+            color: #64748b !important;
+        }
+
+        [data-theme="dark"] .modal-pos-box .form-control:focus,
+        [data-theme="dark"] .modal-pos-box .form-select:focus {
+            border-color: var(--primary-color, #ec4899) !important;
+            box-shadow: 0 0 0 0.2rem rgba(236, 72, 153, 0.2) !important;
+        }
+
+        [data-theme="dark"] .modal-pos-box .form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23cbd5e1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+        }
+
+        /* Tablas dentro de modales en modo oscuro (sin fondo blanco de Bootstrap) */
+        [data-theme="dark"] .modal-pos-box .table {
+            --bs-table-bg: transparent !important;
+            --bs-table-accent-bg: transparent !important;
+            --bs-table-striped-bg: rgba(255, 255, 255, 0.02) !important;
+            --bs-table-hover-bg: rgba(255, 255, 255, 0.05) !important;
+            --bs-table-color: #e2e8f0 !important;
+            --bs-table-border-color: rgba(255, 255, 255, 0.08) !important;
+            background-color: transparent !important;
+            color: #e2e8f0 !important;
+        }
+
+        [data-theme="dark"] .modal-pos-box .table > :not(caption) > * > * {
+            background-color: transparent !important;
+            color: #e2e8f0 !important;
+            border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+        }
+
+        [data-theme="dark"] .modal-pos-box .table thead > tr > th {
+            background-color: rgba(255, 255, 255, 0.04) !important;
+            color: #94a3b8 !important;
+            font-weight: 600 !important;
+        }
+
+        [data-theme="dark"] .modal-pos-box .table tbody > tr:hover > * {
+            background-color: rgba(255, 255, 255, 0.03) !important;
+        }
+
+        /* List group en buscador modal */
+        [data-theme="dark"] .modal-pos-box .list-group-item {
+            background-color: #13131e !important;
+            color: #f1f5f9 !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        [data-theme="dark"] .modal-pos-box .list-group-item-action:hover,
+        [data-theme="dark"] .modal-pos-box .list-group-item-action:focus {
+            background-color: rgba(255, 255, 255, 0.06) !important;
+            color: #ffffff !important;
+        }
+
+        /* Badges y alertas sutiles en modo oscuro */
+        [data-theme="dark"] .modal-pos-box .bg-success-subtle {
+            background-color: rgba(34, 197, 94, 0.16) !important;
+            color: #4ade80 !important;
+        }
+
+        [data-theme="dark"] .modal-pos-box .bg-warning-subtle {
+            background-color: rgba(245, 158, 11, 0.16) !important;
+            color: #fbbf24 !important;
+        }
+
+        [data-theme="dark"] .modal-pos-box .bg-secondary-subtle {
+            background-color: rgba(148, 163, 184, 0.16) !important;
+            color: #cbd5e1 !important;
+        }
+
+        [data-theme="dark"] .modal-pos-box .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+            opacity: 0.75;
+        }
+
+        [data-theme="dark"] .modal-pos-box .btn-close:hover {
+            opacity: 1;
+        }
+
+        /* Ajustes responsivos en pantallas pequeñas */
+        @media (max-width: 575.98px) {
+            .modal-pos-header,
+            .modal-pos-scroll,
+            .modal-pos-footer {
+                padding: 1rem !important;
+            }
+
+            .modal-pos-footer .btn {
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+        }
+    </style>
+
+    <section id="view-pos"
+             class="view-section #{param.vistaActiva eq 'pos' or param.vistaActiva eq 'punto-venta' or param.view eq 'pos' or param.view eq 'punto-venta' ? 'active' : ''}">
+
+        <h:form id="formPosAdmin" prependId="false">
+
+            <!-- ENCABEZADO -->
+            <div class="d-flex flex-column flex-xl-row justify-content-between align-items-xl-center gap-3 mb-4">
+
+                <div>
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <h2 class="title-font fw-bold mb-0">Punto de Venta</h2>
+
+                        <span class="badge bg-danger-subtle text-danger rounded-pill px-3">
+                            Administrador
+                        </span>
+                    </div>
+
+                    <p class="text-muted mb-0">
+                        Supervisa las operaciones de caja, ventas, pagos y comprobantes de la sede.
+                    </p>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            onclick="PF('dlgHistorialCaja').show();">
+                        <i class="bi bi-clock-history me-2"></i>
+                        Historial
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-outline-secondary"
+                            onclick="PF('dlgReporteCaja').show();">
+                        <i class="bi bi-bar-chart-line me-2"></i>
+                        Reporte
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-primary-custom"
+                            onclick="PF('dlgBuscarVentaAdmin').show();">
+                        <i class="bi bi-search me-2"></i>
+                        Buscar venta
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- INDICADORES GENERALES -->
+            <div class="row g-3 mb-4">
+
+                <!-- VENTAS -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="custom-card h-100 p-3">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="text-muted small">
+                                    Ventas de hoy
+                                </span>
+                                <h3 class="fw-bold mt-2 mb-0">
+                                    S/ 8,426.80
+                                </h3>
+                            </div>
+                            <div class="rounded-3 p-2 bg-primary-subtle text-primary">
+                                <i class="bi bi-cash-stack fs-5"></i>
+                            </div>
+                        </div>
+                        <small class="text-success d-block mt-2">
+                            <i class="bi bi-arrow-up-short"></i>
+                            14.8% respecto a ayer
+                        </small>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="custom-card h-100 p-3">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="text-muted small">
+                                    Operaciones
+                                </span>
+                                <h3 class="fw-bold mt-2 mb-0">
+                                    57
+                                </h3>
+                            </div>
+                            <div class="rounded-3 p-2 bg-success-subtle text-success">
+                                <i class="bi bi-receipt fs-5"></i>
+                            </div>
+                        </div>
+                        <small class="text-muted d-block mt-2">
+                            Ventas procesadas hoy
+                        </small>
+                    </div>
+                </div>
+
+                <!-- PENDIENTES -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="custom-card h-100 p-3">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="text-muted small">
+                                    Pendientes de cobro
+                                </span>
+                                <h3 class="fw-bold mt-2 mb-0">
+                                    08
+                                </h3>
+                            </div>
+                            <div class="rounded-3 p-2 bg-warning-subtle text-warning">
+                                <i class="bi bi-hourglass-split fs-5"></i>
+                            </div>
+                        </div>
+                        <small class="text-warning d-block mt-2">
+                            Requieren atención
+                        </small>
+                    </div>
+                </div>
+
+                <!-- DEVOLUCIONES -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="custom-card h-100 p-3">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <span class="text-muted small">
+                                    Devoluciones / anulaciones
+                                </span>
+                                <h3 class="fw-bold mt-2 mb-0">
+                                    03
+                                </h3>
+                            </div>
+                            <div class="rounded-3 p-2 bg-danger-subtle text-danger">
+                                <i class="bi bi-arrow-counterclockwise fs-5"></i>
+                            </div>
+                        </div>
+                        <small class="text-muted d-block mt-2">
+                            Durante la jornada
+                        </small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ESTADO DE CAJAS -->
+            <div class="custom-card mb-4">
+
+                <div class="p-4 border-bottom">
+
+                    <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+
+                        <div>
+                            <h5 class="title-font fw-bold mb-1">
+                                Estado de cajas
+                            </h5>
+                            <p class="text-muted small mb-0">
+                                Supervisa las cajas y operaciones realizadas por los cajeros.
+                            </p>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-success-subtle text-success px-3 py-2">
+                                <i class="bi bi-circle-fill me-1" style="font-size:7px;"></i>
+                                3 abiertas
+                            </span>
+
+                            <span class="badge bg-secondary-subtle text-secondary px-3 py-2">
+                                1 cerrada
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="p-4">
+
+                    <div class="row g-3">
+
+                        <!-- CAJA 01 -->
+                        <div class="col-12 col-lg-6 col-xl-3">
+                            <div class="border rounded-3 p-3 h-100">
+                                <div class="d-flex justify-content-between">
+                                    <div class="d-flex gap-2">
+                                        <div class="rounded-3 bg-success-subtle text-success d-flex align-items-center justify-content-center"
+                                             style="width:42px;height:42px;">
+                                            <i class="bi bi-shop"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">
+                                                Caja 01
+                                            </div>
+                                            <small class="text-muted">
+                                                Ana Torres
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-success-subtle text-success">
+                                        Abierta
+                                    </span>
+                                </div>
+
+                                <div class="border-top mt-3 pt-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small text-muted">
+                                            Inicio
+                                        </span>
+                                        <span class="small">
+                                            08:02 AM
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small text-muted">
+                                            Operaciones
+                                        </span>
+                                        <span class="small fw-semibold">
+                                            21
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="small text-muted">
+                                            Recaudado
+                                        </span>
+                                        <strong>
+                                            S/ 3,240.50
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <button type="button"
+                                        jsf:id="btnVerCaja01"
+                                        jsf:action="#{cajaBean.seleccionarCajaDetalle('Caja 01', 'Ana Torres', 500.00, 3240.50, 1680.40)}"
+                                        class="btn btn-sm btn-outline-secondary w-100 mt-3">
+                                    <p:ajax event="click"
+                                            process="@this"
+                                            update=":formDetalleCaja"
+                                            oncomplete="PF('dlgDetalleCaja').show();" />
+                                    Ver caja
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- CAJA 02 -->
+                        <div class="col-12 col-lg-6 col-xl-3">
+                            <div class="border rounded-3 p-3 h-100">
+                                <div class="d-flex justify-content-between">
+                                    <div class="d-flex gap-2">
+                                        <div class="rounded-3 bg-success-subtle text-success d-flex align-items-center justify-content-center"
+                                             style="width:42px;height:42px;">
+                                            <i class="bi bi-shop"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">
+                                                Caja 02
+                                            </div>
+                                            <small class="text-muted">
+                                                Luis Ramírez
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-success-subtle text-success">
+                                        Abierta
+                                    </span>
+                                </div>
+
+                                <div class="border-top mt-3 pt-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small text-muted">
+                                            Inicio
+                                        </span>
+                                        <span class="small">
+                                            08:15 AM
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small text-muted">
+                                            Operaciones
+                                        </span>
+                                        <span class="small fw-semibold">
+                                            18
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="small text-muted">
+                                            Recaudado
+                                        </span>
+                                        <strong>
+                                            S/ 2,814.30
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <button type="button"
+                                        jsf:id="btnVerCaja02"
+                                        jsf:action="#{cajaBean.seleccionarCajaDetalle('Caja 02', 'Luis Ramírez', 400.00, 2814.30, 1420.00)}"
+                                        class="btn btn-sm btn-outline-secondary w-100 mt-3">
+                                    <p:ajax event="click"
+                                            process="@this"
+                                            update=":formDetalleCaja"
+                                            oncomplete="PF('dlgDetalleCaja').show();" />
+                                    Ver caja
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- CAJA 03 -->
+                        <div class="col-12 col-lg-6 col-xl-3">
+                            <div class="border rounded-3 p-3 h-100">
+                                <div class="d-flex justify-content-between">
+                                    <div class="d-flex gap-2">
+                                        <div class="rounded-3 bg-success-subtle text-success d-flex align-items-center justify-content-center"
+                                             style="width:42px;height:42px;">
+                                            <i class="bi bi-shop"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">
+                                                Caja 03
+                                            </div>
+                                            <small class="text-muted">
+                                                Carla Mendoza
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-success-subtle text-success">
+                                        Abierta
+                                    </span>
+                                </div>
+
+                                <div class="border-top mt-3 pt-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small text-muted">
+                                            Inicio
+                                        </span>
+                                        <span class="small">
+                                            08:30 AM
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small text-muted">
+                                            Operaciones
+                                        </span>
+                                        <span class="small fw-semibold">
+                                            18
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="small text-muted">
+                                            Recaudado
+                                        </span>
+                                        <strong>
+                                            S/ 2,372.00
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <button type="button"
+                                        jsf:id="btnVerCaja03"
+                                        jsf:action="#{cajaBean.seleccionarCajaDetalle('Caja 03', 'Carla Mendoza', 350.00, 2372.00, 1180.50)}"
+                                        class="btn btn-sm btn-outline-secondary w-100 mt-3">
+                                    <p:ajax event="click"
+                                            process="@this"
+                                            update=":formDetalleCaja"
+                                            oncomplete="PF('dlgDetalleCaja').show();" />
+                                    Ver caja
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- CAJA 04 -->
+                        <div class="col-12 col-lg-6 col-xl-3">
+                            <div class="border rounded-3 p-3 h-100">
+                                <div class="d-flex justify-content-between">
+                                    <div class="d-flex gap-2">
+                                        <div class="rounded-3 bg-secondary-subtle text-secondary d-flex align-items-center justify-content-center"
+                                             style="width:42px;height:42px;">
+                                            <i class="bi bi-shop"></i>
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold">
+                                                Caja 04
+                                            </div>
+                                            <small class="text-muted">
+                                                Sin asignar
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-secondary-subtle text-secondary">
+                                        Cerrada
+                                    </span>
+                                </div>
+
+                                <div class="border-top mt-3 pt-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small text-muted">
+                                            Último cierre
+                                        </span>
+                                        <span class="small">
+                                            Ayer 22:04
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="small text-muted">
+                                            Operaciones
+                                        </span>
+                                        <span class="small fw-semibold">
+                                            32
+                                        </span>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="small text-muted">
+                                            Total cierre
+                                        </span>
+                                        <strong>
+                                            S/ 4,180.90
+                                        </strong>
+                                    </div>
+                                </div>
+
+                                <button type="button"
+                                        class="btn btn-sm btn-primary-custom w-100 mt-3"
+                                        onclick="PF('dlgAbrirCaja').show();">
+                                    <i class="bi bi-unlock me-1"></i>
+                                    Gestionar caja
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PEDIDOS + ACTIVIDAD -->
+            <div class="row g-4">
+
+                <!-- PEDIDOS -->
+                <div class="col-12 col-xl-8">
+
+                    <h:panelGroup id="panelOperacionesPosAdmin" layout="block" styleClass="custom-card h-100">
+
+                        <div class="p-4 border-bottom">
+
+                            <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+
+                                <div>
+                                    <h5 class="title-font fw-bold mb-1">
+                                        Operaciones de venta
+                                    </h5>
+                                    <p class="text-muted small mb-0">
+                                        Consulta y supervisa pedidos pendientes y ventas procesadas.
+                                    </p>
+                                </div>
+
+                                <div class="input-group" style="max-width:280px;">
+                                    <span class="input-group-text bg-transparent border-end-0">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+                                    <h:inputText id="txtBuscarVentaAdminInline"
+                                                 value="#{cajaBean.criterioVentaAdmin}"
+                                                 styleClass="form-control border-start-0"
+                                                 pt:placeholder="Buscar venta...">
+                                        <p:ajax event="keyup" delay="250" update="panelListaOperacionesPos" />
+                                    </h:inputText>
+                                </div>
+
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+
+                                <button type="button"
+                                        jsf:id="btnFiltroTodasPos"
+                                        jsf:action="#{cajaBean.setFiltroEstadoVentaAdmin('TODAS')}"
+                                        class="btn btn-sm #{cajaBean.filtroEstadoVentaAdmin eq 'TODAS' ? 'btn-primary-custom' : 'btn-outline-secondary'}">
+                                    <p:ajax event="click" process="@this" update="panelOperacionesPosAdmin" />
+                                    Todas
+                                    <span class="badge #{cajaBean.filtroEstadoVentaAdmin eq 'TODAS' ? 'bg-white text-primary' : 'bg-light text-dark'} ms-1">
+                                        57
+                                    </span>
+                                </button>
+
+                                <button type="button"
+                                        jsf:id="btnFiltroPendientesPos"
+                                        jsf:action="#{cajaBean.setFiltroEstadoVentaAdmin('PENDIENTE')}"
+                                        class="btn btn-sm #{cajaBean.filtroEstadoVentaAdmin eq 'PENDIENTE' ? 'btn-primary-custom' : 'btn-outline-secondary'}">
+                                    <p:ajax event="click" process="@this" update="panelOperacionesPosAdmin" />
+                                    Pendientes
+                                    <span class="badge #{cajaBean.filtroEstadoVentaAdmin eq 'PENDIENTE' ? 'bg-white text-primary' : 'bg-light text-dark'} ms-1">
+                                        8
+                                    </span>
+                                </button>
+
+                                <button type="button"
+                                        jsf:id="btnFiltroPagadasPos"
+                                        jsf:action="#{cajaBean.setFiltroEstadoVentaAdmin('PAGADA')}"
+                                        class="btn btn-sm #{cajaBean.filtroEstadoVentaAdmin eq 'PAGADA' ? 'btn-primary-custom' : 'btn-outline-secondary'}">
+                                    <p:ajax event="click" process="@this" update="panelOperacionesPosAdmin" />
+                                    Pagadas
+                                    <span class="badge #{cajaBean.filtroEstadoVentaAdmin eq 'PAGADA' ? 'bg-white text-primary' : 'bg-light text-dark'} ms-1">
+                                        46
+                                    </span>
+                                </button>
+
+                                <button type="button"
+                                        jsf:id="btnFiltroAnuladasPos"
+                                        jsf:action="#{cajaBean.setFiltroEstadoVentaAdmin('ANULADA')}"
+                                        class="btn btn-sm #{cajaBean.filtroEstadoVentaAdmin eq 'ANULADA' ? 'btn-primary-custom' : 'btn-outline-secondary'}">
+                                    <p:ajax event="click" process="@this" update="panelOperacionesPosAdmin" />
+                                    Anuladas
+                                    <span class="badge #{cajaBean.filtroEstadoVentaAdmin eq 'ANULADA' ? 'bg-white text-primary' : 'bg-light text-dark'} ms-1">
+                                        3
+                                    </span>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <h:panelGroup id="panelListaOperacionesPos" layout="block">
+
+                            <!-- OPERACIÓN 1 -->
+                            <h:panelGroup layout="block"
+                                          rendered="#{cajaBean.mostrarOperacionPos('#PED-00481', 'Carlos Mendoza', 'PENDIENTE')}"
+                                          styleClass="p-4 border-bottom">
+                                <div class="d-flex gap-3">
+                                    <div class="rounded-3 bg-warning-subtle text-warning d-flex align-items-center justify-content-center flex-shrink-0"
+                                         style="width:46px;height:46px;">
+                                        <i class="bi bi-receipt fs-5"></i>
+                                    </div>
+
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+                                            <div>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <h6 class="fw-bold mb-0">
+                                                        #PED-00481
+                                                    </h6>
+                                                    <span class="badge bg-warning-subtle text-warning">
+                                                        Pendiente
+                                                    </span>
+                                                </div>
+                                                <small class="text-muted">
+                                                    Carlos Mendoza · Vendedor: Diego Pérez
+                                                </small>
+                                            </div>
+
+                                            <div class="text-md-end">
+                                                <strong class="fs-5">
+                                                    S/ 2,244.50
+                                                </strong>
+                                                <div class="small text-muted">
+                                                    5 productos
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex flex-wrap gap-2 mt-3">
+                                            <span class="badge bg-light text-dark border">
+                                                Caja pendiente
+                                            </span>
+                                            <span class="badge bg-success-subtle text-success">
+                                                Promoción disponible
+                                            </span>
+                                        </div>
+
+                                        <div class="d-flex flex-wrap justify-content-end gap-2 mt-3">
+                                            <button type="button"
+                                                    jsf:id="btnDetallePed481"
+                                                    jsf:action="#{cajaBean.seleccionarVentaDetalle('#PED-00481', 'Pendiente', 'Carlos Mendoza', 'Por asignar', 'Diego Pérez', 'Caja 01', 'Por emitir', 2244.50)}"
+                                                    class="btn btn-sm btn-outline-secondary">
+                                                <p:ajax event="click"
+                                                        process="@this"
+                                                        update=":formDetalleVentaAdmin"
+                                                        oncomplete="PF('dlgDetalleVentaAdmin').show();" />
+                                                <i class="bi bi-eye me-1"></i>
+                                                Ver detalle
+                                            </button>
+
+                                            <button type="button"
+                                                    jsf:id="btnCobrarPed481"
+                                                    jsf:action="#{cajaBean.gestionarCobroPedido('#PED-00481', 2244.50)}"
+                                                    class="btn btn-sm btn-primary-custom">
+                                                <p:ajax event="click" process="@this" update=":dlgMensajePosAdmin" />
+                                                <i class="bi bi-cash-coin me-1"></i>
+                                                Gestionar cobro
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </h:panelGroup>
+
+                            <!-- OPERACIÓN 2 -->
+                            <h:panelGroup layout="block"
+                                          rendered="#{cajaBean.mostrarOperacionPos('#VTA-01092', 'María Torres', 'PAGADA')}"
+                                          styleClass="p-4 border-bottom">
+                                <div class="d-flex gap-3">
+                                    <div class="rounded-3 bg-success-subtle text-success d-flex align-items-center justify-content-center flex-shrink-0"
+                                         style="width:46px;height:46px;">
+                                        <i class="bi bi-check-circle fs-5"></i>
+                                    </div>
+
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+                                            <div>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <h6 class="fw-bold mb-0">
+                                                        #VTA-01092
+                                                    </h6>
+                                                    <span class="badge bg-success-subtle text-success">
+                                                        Pagada
+                                                    </span>
+                                                </div>
+                                                <small class="text-muted">
+                                                    María Torres · Caja 02 · Luis Ramírez
+                                                </small>
+                                            </div>
+
+                                            <div class="text-md-end">
+                                                <strong class="fs-5">
+                                                    S/ 428.00
+                                                </strong>
+                                                <div class="small text-muted">
+                                                    Boleta · Yape
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-end gap-2 mt-3">
+                                            <button type="button"
+                                                    jsf:id="btnDetalleVta1092"
+                                                    jsf:action="#{cajaBean.seleccionarVentaDetalle('#VTA-01092', 'Pagada', 'María Torres', 'Luis Ramírez', 'Diego Pérez', 'Caja 02', 'Boleta', 428.00)}"
+                                                    class="btn btn-sm btn-outline-secondary">
+                                                <p:ajax event="click"
+                                                        process="@this"
+                                                        update=":formDetalleVentaAdmin"
+                                                        oncomplete="PF('dlgDetalleVentaAdmin').show();" />
+                                                <i class="bi bi-eye me-1"></i>
+                                                Ver detalle
+                                            </button>
+
+                                            <button type="button"
+                                                    jsf:id="btnAnularVta1092"
+                                                    jsf:action="#{cajaBean.anularVentaAdmin('#VTA-01092')}"
+                                                    class="btn btn-sm btn-outline-danger">
+                                                <p:ajax event="click" process="@this" update=":dlgMensajePosAdmin" />
+                                                <i class="bi bi-arrow-counterclockwise me-1"></i>
+                                                Anular
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </h:panelGroup>
+
+                            <!-- OPERACIÓN 3 -->
+                            <h:panelGroup layout="block"
+                                          rendered="#{cajaBean.mostrarOperacionPos('#VTA-01091', 'José Ramírez', 'PAGADA')}"
+                                          styleClass="p-4">
+                                <div class="d-flex gap-3">
+                                    <div class="rounded-3 bg-success-subtle text-success d-flex align-items-center justify-content-center flex-shrink-0"
+                                         style="width:46px;height:46px;">
+                                        <i class="bi bi-check-circle fs-5"></i>
+                                    </div>
+
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+                                            <div>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <h6 class="fw-bold mb-0">
+                                                        #VTA-01091
+                                                    </h6>
+                                                    <span class="badge bg-success-subtle text-success">
+                                                        Pagada
+                                                    </span>
+                                                </div>
+                                                <small class="text-muted">
+                                                    José Ramírez · Caja 01 · Ana Torres
+                                                </small>
+                                            </div>
+
+                                            <div class="text-md-end">
+                                                <strong class="fs-5">
+                                                    S/ 780.90
+                                                </strong>
+                                                <div class="small text-muted">
+                                                    Factura · Tarjeta + Efectivo
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-end gap-2 mt-3">
+                                            <button type="button"
+                                                    jsf:id="btnDetalleVta1091"
+                                                    jsf:action="#{cajaBean.seleccionarVentaDetalle('#VTA-01091', 'Pagada', 'José Ramírez', 'Ana Torres', 'Diego Pérez', 'Caja 01', 'Factura', 780.90)}"
+                                                    class="btn btn-sm btn-outline-secondary">
+                                                <p:ajax event="click"
+                                                        process="@this"
+                                                        update=":formDetalleVentaAdmin"
+                                                        oncomplete="PF('dlgDetalleVentaAdmin').show();" />
+                                                <i class="bi bi-eye me-1"></i>
+                                                Ver detalle
+                                            </button>
+
+                                            <button type="button"
+                                                    jsf:id="btnAnularVta1091"
+                                                    jsf:action="#{cajaBean.anularVentaAdmin('#VTA-01091')}"
+                                                    class="btn btn-sm btn-outline-danger">
+                                                <p:ajax event="click" process="@this" update=":dlgMensajePosAdmin" />
+                                                <i class="bi bi-arrow-counterclockwise me-1"></i>
+                                                Anular
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </h:panelGroup>
+
+                        </h:panelGroup>
+
+                        <div class="p-3 border-top text-center">
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-secondary"
+                                    onclick="PF('dlgBuscarVentaAdmin').show();">
+                                Ver todas las operaciones
+                                <i class="bi bi-chevron-right ms-1"></i>
+                            </button>
+                        </div>
+
+                    </h:panelGroup>
+
+                </div>
+
+                <!-- RESUMEN ADMIN -->
+                <div class="col-12 col-xl-4">
+
+                    <div class="custom-card h-100">
+
+                        <div class="p-4 border-bottom">
+                            <h5 class="title-font fw-bold mb-1">
+                                Resumen de pagos
+                            </h5>
+                            <p class="text-muted small mb-0">
+                                Distribución de los métodos utilizados hoy.
+                            </p>
+                        </div>
+
+                        <div class="p-4">
+
+                            <!-- EFECTIVO -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-3 bg-success-subtle text-success p-2">
+                                        <i class="bi bi-cash"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">
+                                            Efectivo
+                                        </div>
+                                        <small class="text-muted">
+                                            21 operaciones
+                                        </small>
+                                    </div>
+                                </div>
+                                <strong>
+                                    S/ 2,840.50
+                                </strong>
+                            </div>
+
+                            <!-- TARJETA -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-3 bg-primary-subtle text-primary p-2">
+                                        <i class="bi bi-credit-card"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">
+                                            Tarjeta
+                                        </div>
+                                        <small class="text-muted">
+                                            13 operaciones
+                                        </small>
+                                    </div>
+                                </div>
+                                <strong>
+                                    S/ 2,145.00
+                                </strong>
+                            </div>
+
+                            <!-- YAPE -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-3 bg-purple-subtle p-2">
+                                        <i class="bi bi-phone"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">
+                                            Yape
+                                        </div>
+                                        <small class="text-muted">
+                                            11 operaciones
+                                        </small>
+                                    </div>
+                                </div>
+                                <strong>
+                                    S/ 1,624.80
+                                </strong>
+                            </div>
+
+                            <!-- PLIN -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-3 bg-info-subtle text-info p-2">
+                                        <i class="bi bi-phone-fill"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">
+                                            Plin
+                                        </div>
+                                        <small class="text-muted">
+                                            6 operaciones
+                                        </small>
+                                    </div>
+                                </div>
+                                <strong>
+                                    S/ 780.50
+                                </strong>
+                            </div>
+
+                            <!-- TRANSACCIÓN -->
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-3 bg-warning-subtle text-warning p-2">
+                                        <i class="bi bi-arrow-left-right"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">
+                                            Transacción
+                                        </div>
+                                        <small class="text-muted">
+                                            4 operaciones
+                                        </small>
+                                    </div>
+                                </div>
+                                <strong>
+                                    S/ 736.00
+                                </strong>
+                            </div>
+
+                            <!-- SIP -->
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-3 bg-secondary-subtle text-secondary p-2">
+                                        <i class="bi bi-wallet2"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-semibold">
+                                            SIP
+                                        </div>
+                                        <small class="text-muted">
+                                            2 operaciones
+                                        </small>
+                                    </div>
+                                </div>
+                                <strong>
+                                    S/ 300.00
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <div class="p-4 border-top">
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-semibold">
+                                    Total recaudado
+                                </span>
+                                <strong class="text-primary fs-5">
+                                    S/ 8,426.80
+                                </strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </h:form>
+
+        <!-- MODAL DETALLE DE VENTA -->
+        <p:dialog id="dlgDetalleVentaAdmin"
+                  widgetVar="dlgDetalleVentaAdmin"
+                  styleClass="pos-admin-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formDetalleVentaAdmin" prependId="false">
+                <div class="modal-content modal-pos-box">
+
+                    <div class="modal-header modal-pos-header p-4 d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                <h5 class="modal-title title-font fw-bold mb-0 modal-pos-titulo">
+                                    Detalle de venta
+                                </h5>
+                                <span class="badge #{cajaBean.ventaDetalleEstado eq 'Pendiente' ? 'bg-warning-subtle text-warning' : 'bg-success-subtle text-success'}">
+                                    #{cajaBean.ventaDetalleEstado}
+                                </span>
+                            </div>
+                            <small class="text-muted">
+                                #{cajaBean.ventaDetalleCodigo} · 10/09/2026 16:42
+                            </small>
+                        </div>
+
+                        <button type="button"
+                                class="btn-close mt-1"
+                                aria-label="Cerrar"
+                                onclick="PF('dlgDetalleVentaAdmin').hide();">
+                        </button>
+                    </div>
+
+                    <div class="modal-body p-4 modal-pos-scroll">
+                        <div class="row g-3 g-lg-4">
+
+                            <!-- INFORMACIÓN -->
+                            <div class="col-12 col-lg-4">
+                                <div class="modal-pos-subcard rounded-3 p-3 h-100">
+                                    <h6 class="fw-bold mb-3 modal-pos-titulo">
+                                        Información de operación
+                                    </h6>
+
+                                    <div class="mb-3">
+                                        <small class="text-muted d-block">
+                                            Cliente
+                                        </small>
+                                        <strong>
+                                            #{cajaBean.ventaDetalleCliente}
+                                        </strong>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <small class="text-muted d-block">
+                                            Cajero
+                                        </small>
+                                        <strong>
+                                            #{cajaBean.ventaDetalleCajero}
+                                        </strong>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <small class="text-muted d-block">
+                                            Vendedor
+                                        </small>
+                                        <strong>
+                                            #{cajaBean.ventaDetalleVendedor}
+                                        </strong>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <small class="text-muted d-block">
+                                            Caja
+                                        </small>
+                                        <strong>
+                                            #{cajaBean.ventaDetalleCaja}
+                                        </strong>
+                                    </div>
+
+                                    <div>
+                                        <small class="text-muted d-block">
+                                            Comprobante
+                                        </small>
+                                        <strong>
+                                            #{cajaBean.ventaDetalleComprobante}
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PRODUCTOS -->
+                            <div class="col-12 col-lg-8">
+                                <div class="modal-pos-subcard rounded-3 overflow-hidden">
+                                    <div class="p-3 border-bottom">
+                                        <h6 class="fw-bold mb-0 modal-pos-titulo">
+                                            Productos vendidos
+                                        </h6>
+                                    </div>
+
+                                    <div class="table-responsive">
+                                        <table class="table align-middle mb-0">
+                                            <thead>
+                                            <tr>
+                                                <th>Producto</th>
+                                                <th class="text-center">Cantidad</th>
+                                                <th class="text-end">P. unitario</th>
+                                                <th class="text-end">Subtotal</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>
+                                                    <div class="fw-semibold">
+                                                        Mouse Logitech M185
+                                                    </div>
+                                                    <small class="text-muted">
+                                                        LOG-M185
+                                                    </small>
+                                                </td>
+                                                <td class="text-center">
+                                                    2
+                                                </td>
+                                                <td class="text-end">
+                                                    S/ 45.00
+                                                </td>
+                                                <td class="text-end fw-semibold">
+                                                    S/ 90.00
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>
+                                                    <div class="fw-semibold">
+                                                        Teclado Redragon Kumara
+                                                    </div>
+                                                    <small class="text-muted">
+                                                        RED-K552
+                                                    </small>
+                                                </td>
+                                                <td class="text-center">
+                                                    1
+                                                </td>
+                                                <td class="text-end">
+                                                    S/ 120.00
+                                                </td>
+                                                <td class="text-end fw-semibold">
+                                                    S/ 120.00
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td>
+                                                    <div class="fw-semibold">
+                                                        Monitor LG 24"
+                                                    </div>
+                                                    <small class="text-muted">
+                                                        LG24-001
+                                                    </small>
+                                                </td>
+                                                <td class="text-center">
+                                                    1
+                                                </td>
+                                                <td class="text-end">
+                                                    S/ 250.00
+                                                </td>
+                                                <td class="text-end fw-semibold">
+                                                    S/ 250.00
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="modal-pos-subcard rounded-3 p-3 mt-3">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="text-muted">
+                                            Subtotal
+                                        </span>
+                                        <span>
+                                            S/ <h:outputText value="#{cajaBean.ventaDetalleTotal + 32.0}">
+                                                <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                            </h:outputText>
+                                        </span>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="text-muted">
+                                            Promoción
+                                        </span>
+                                        <span class="text-success">
+                                            - S/ 32.00
+                                        </span>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                        <strong>
+                                            Total
+                                        </strong>
+                                        <strong class="fs-5 text-primary">
+                                            S/ <h:outputText value="#{cajaBean.ventaDetalleTotal}">
+                                            <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                        </h:outputText>
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-pos-footer p-3 d-flex justify-content-end gap-2 flex-wrap">
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="PF('dlgDetalleVentaAdmin').hide();">
+                            Cerrar
+                        </button>
+
+                        <button type="button"
+                                jsf:id="btnModalAnularVenta"
+                                jsf:action="#{cajaBean.anularVentaAdmin(cajaBean.ventaDetalleCodigo)}"
+                                class="btn btn-outline-danger">
+                            <p:ajax event="click"
+                                    process="@this"
+                                    update=":dlgMensajePosAdmin"
+                                    oncomplete="PF('dlgDetalleVentaAdmin').hide();" />
+                            <i class="bi bi-arrow-counterclockwise me-1"></i>
+                            Anular venta
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-primary-custom"
+                                onclick="window.print();">
+                            <i class="bi bi-printer me-1"></i>
+                            Imprimir comprobante
+                        </button>
+                    </div>
+
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL HISTORIAL DE CAJA -->
+        <p:dialog id="dlgHistorialCaja"
+                  widgetVar="dlgHistorialCaja"
+                  styleClass="pos-admin-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formHistorialCaja" prependId="false">
+                <div class="modal-content modal-pos-box">
+
+                    <div class="modal-header modal-pos-header p-4 d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                            <h5 class="modal-title title-font fw-bold mb-0 modal-pos-titulo">
+                                Historial de cajas
+                            </h5>
+                            <small class="text-muted">
+                                Consulta aperturas, cierres y movimientos de caja.
+                            </small>
+                        </div>
+
+                        <button type="button"
+                                class="btn-close mt-1"
+                                aria-label="Cerrar"
+                                onclick="PF('dlgHistorialCaja').hide();">
+                        </button>
+                    </div>
+
+                    <div class="modal-body p-4 modal-pos-scroll">
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-sm-6 col-md-4">
+                                <label class="form-label small fw-semibold">
+                                    Fecha inicial
+                                </label>
+                                <h:inputText value="#{cajaBean.fechaHistorialInicio}"
+                                             styleClass="form-control"
+                                             pt:type="date" />
+                            </div>
+
+                            <div class="col-12 col-sm-6 col-md-4">
+                                <label class="form-label small fw-semibold">
+                                    Fecha final
+                                </label>
+                                <h:inputText value="#{cajaBean.fechaHistorialFin}"
+                                             styleClass="form-control"
+                                             pt:type="date" />
+                            </div>
+
+                            <div class="col-12 col-md-4">
+                                <label class="form-label small fw-semibold">
+                                    Cajero
+                                </label>
+                                <h:selectOneMenu value="#{cajaBean.cajeroHistorialFiltro}" styleClass="form-select">
+                                    <f:selectItem itemValue="Todos" itemLabel="Todos" />
+                                    <f:selectItem itemValue="Ana Torres" itemLabel="Ana Torres" />
+                                    <f:selectItem itemValue="Luis Ramírez" itemLabel="Luis Ramírez" />
+                                    <f:selectItem itemValue="Carla Mendoza" itemLabel="Carla Mendoza" />
+                                </h:selectOneMenu>
+                            </div>
+                        </div>
+
+                        <div class="modal-pos-subcard rounded-3 overflow-hidden">
+                            <div class="table-responsive">
+                                <table class="table align-middle mb-0">
+                                    <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Caja</th>
+                                        <th>Cajero</th>
+                                        <th>Apertura</th>
+                                        <th>Cierre</th>
+                                        <th class="text-end">Total</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr>
+                                        <td>10/09/2026</td>
+                                        <td class="fw-semibold">Caja 01</td>
+                                        <td>Ana Torres</td>
+                                        <td>08:02</td>
+                                        <td>--</td>
+                                        <td class="text-end fw-semibold">S/ 3,240.50</td>
+                                        <td>
+                                            <span class="badge bg-success-subtle text-success">
+                                                Abierta
+                                            </span>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>10/09/2026</td>
+                                        <td class="fw-semibold">Caja 02</td>
+                                        <td>Luis Ramírez</td>
+                                        <td>08:15</td>
+                                        <td>--</td>
+                                        <td class="text-end fw-semibold">S/ 2,814.30</td>
+                                        <td>
+                                            <span class="badge bg-success-subtle text-success">
+                                                Abierta
+                                            </span>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>09/09/2026</td>
+                                        <td class="fw-semibold">Caja 04</td>
+                                        <td>Carla Mendoza</td>
+                                        <td>08:00</td>
+                                        <td>22:04</td>
+                                        <td class="text-end fw-semibold">S/ 4,180.90</td>
+                                        <td>
+                                            <span class="badge bg-secondary-subtle text-secondary">
+                                                Cerrada
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-pos-footer p-3 d-flex justify-content-end gap-2">
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="PF('dlgHistorialCaja').hide();">
+                            Cerrar
+                        </button>
+                    </div>
+
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL REPORTE DE CAJA -->
+        <p:dialog id="dlgReporteCaja"
+                  widgetVar="dlgReporteCaja"
+                  styleClass="pos-admin-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formReporteCaja" prependId="false">
+                <div class="modal-content modal-pos-box">
+
+                    <div class="modal-header modal-pos-header p-4 d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                            <h5 class="modal-title title-font fw-bold mb-0 modal-pos-titulo">
+                                Reporte de caja
+                            </h5>
+                            <small class="text-muted">
+                                Resumen financiero de la jornada.
+                            </small>
+                        </div>
+
+                        <button type="button"
+                                class="btn-close mt-1"
+                                aria-label="Cerrar"
+                                onclick="PF('dlgReporteCaja').hide();">
+                        </button>
+                    </div>
+
+                    <div class="modal-body p-4 modal-pos-scroll">
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <div class="modal-pos-subcard rounded-3 p-3 h-100">
+                                    <small class="text-muted">
+                                        Total ventas
+                                    </small>
+                                    <h4 class="fw-bold mt-2 mb-1 modal-pos-titulo">
+                                        S/ 8,426.80
+                                    </h4>
+                                    <small class="text-success">
+                                        57 operaciones
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <div class="modal-pos-subcard rounded-3 p-3 h-100">
+                                    <small class="text-muted">
+                                        Promedio por venta
+                                    </small>
+                                    <h4 class="fw-bold mt-2 mb-1 modal-pos-titulo">
+                                        S/ 147.84
+                                    </h4>
+                                    <small class="text-muted">
+                                        Ticket promedio
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="modal-pos-subcard rounded-3 p-3">
+                                    <h6 class="fw-bold mb-3 modal-pos-titulo">
+                                        Métodos de pago
+                                    </h6>
+
+                                    <div class="d-flex justify-content-between py-2 border-bottom">
+                                        <span class="modal-pos-texto">Efectivo</span>
+                                        <strong>S/ 2,840.50</strong>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between py-2 border-bottom">
+                                        <span class="modal-pos-texto">Tarjeta</span>
+                                        <strong>S/ 2,145.00</strong>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between py-2 border-bottom">
+                                        <span class="modal-pos-texto">Yape</span>
+                                        <strong>S/ 1,624.80</strong>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between py-2 border-bottom">
+                                        <span class="modal-pos-texto">Plin</span>
+                                        <strong>S/ 780.50</strong>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between py-2 border-bottom">
+                                        <span class="modal-pos-texto">Transacción</span>
+                                        <strong>S/ 736.00</strong>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between pt-2">
+                                        <span class="modal-pos-texto">SIP</span>
+                                        <strong>S/ 300.00</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-pos-footer p-3 d-flex justify-content-end gap-2 flex-wrap">
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="PF('dlgReporteCaja').hide();">
+                            Cerrar
+                        </button>
+
+                        <button type="button"
+                                jsf:id="btnExportarReporteCaja"
+                                jsf:action="#{cajaBean.exportarReporteCaja}"
+                                class="btn btn-primary-custom">
+                            <p:ajax event="click"
+                                    process="@this"
+                                    update=":dlgMensajePosAdmin"
+                                    oncomplete="PF('dlgReporteCaja').hide();" />
+                            <i class="bi bi-download me-1"></i>
+                            Exportar reporte
+                        </button>
+                    </div>
+
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL DETALLE CAJA -->
+        <p:dialog id="dlgDetalleCaja"
+                  widgetVar="dlgDetalleCaja"
+                  styleClass="pos-admin-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formDetalleCaja" prependId="false">
+                <div class="modal-content modal-pos-box">
+
+                    <div class="modal-header modal-pos-header p-4 d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                <h5 class="modal-title title-font fw-bold mb-0 modal-pos-titulo">
+                                    #{cajaBean.cajaDetalleNombre}
+                                </h5>
+                                <span class="badge bg-success-subtle text-success">
+                                    Abierta
+                                </span>
+                            </div>
+                            <small class="text-muted">
+                                Cajero: #{cajaBean.cajaDetalleCajero}
+                            </small>
+                        </div>
+
+                        <button type="button"
+                                class="btn-close mt-1"
+                                aria-label="Cerrar"
+                                onclick="PF('dlgDetalleCaja').hide();">
+                        </button>
+                    </div>
+
+                    <div class="modal-body p-4 modal-pos-scroll">
+                        <div class="row g-3 mb-4">
+                            <div class="col-12 col-sm-4">
+                                <div class="modal-pos-subcard rounded-3 p-3 h-100">
+                                    <small class="text-muted">
+                                        Fondo inicial
+                                    </small>
+                                    <h5 class="fw-bold mt-2 mb-0 modal-pos-titulo">
+                                        S/ <h:outputText value="#{cajaBean.cajaDetalleFondo}">
+                                        <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                    </h:outputText>
+                                    </h5>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-4">
+                                <div class="modal-pos-subcard rounded-3 p-3 h-100">
+                                    <small class="text-muted">
+                                        Ventas
+                                    </small>
+                                    <h5 class="fw-bold mt-2 mb-0 modal-pos-titulo">
+                                        S/ <h:outputText value="#{cajaBean.cajaDetalleVentas}">
+                                        <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                    </h:outputText>
+                                    </h5>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-4">
+                                <div class="modal-pos-subcard rounded-3 p-3 h-100">
+                                    <small class="text-muted">
+                                        Efectivo esperado
+                                    </small>
+                                    <h5 class="fw-bold mt-2 mb-0 text-primary">
+                                        S/ <h:outputText value="#{cajaBean.cajaDetalleEfectivo}">
+                                        <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                    </h:outputText>
+                                    </h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-pos-subcard rounded-3 overflow-hidden">
+                            <div class="p-3 border-bottom">
+                                <h6 class="fw-bold mb-0 modal-pos-titulo">
+                                    Últimas operaciones
+                                </h6>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="table align-middle mb-0">
+                                    <thead>
+                                    <tr>
+                                        <th>Venta</th>
+                                        <th>Cliente</th>
+                                        <th>Método</th>
+                                        <th class="text-end">Monto</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr>
+                                        <td class="fw-semibold">#VTA-01092</td>
+                                        <td>María Torres</td>
+                                        <td>Yape</td>
+                                        <td class="text-end fw-semibold">S/ 428.00</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-semibold">#VTA-01091</td>
+                                        <td>José Ramírez</td>
+                                        <td>Tarjeta + efectivo</td>
+                                        <td class="text-end fw-semibold">S/ 780.90</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fw-semibold">#VTA-01090</td>
+                                        <td>Andrea Flores</td>
+                                        <td>Efectivo</td>
+                                        <td class="text-end fw-semibold">S/ 210.00</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-pos-footer p-3 d-flex justify-content-end gap-2 flex-wrap">
+                        <button type="button"
+                                jsf:id="btnCerrarCajaDesdeDetalle"
+                                jsf:action="#{cajaBean.cerrarCajaAdminDetalle}"
+                                class="btn btn-outline-danger">
+                            <p:ajax event="click"
+                                    process="@this"
+                                    update=":dlgMensajePosAdmin"
+                                    oncomplete="PF('dlgDetalleCaja').hide();" />
+                            <i class="bi bi-lock me-1"></i>
+                            Cerrar caja
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-primary-custom"
+                                onclick="PF('dlgDetalleCaja').hide(); PF('dlgHistorialCaja').show();">
+                            Ver movimientos
+                        </button>
+                    </div>
+
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL ABRIR / GESTIONAR CAJA -->
+        <p:dialog id="dlgAbrirCaja"
+                  widgetVar="dlgAbrirCaja"
+                  styleClass="pos-admin-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formAbrirCajaAdmin" prependId="false">
+                <div class="modal-content modal-pos-box">
+
+                    <div class="modal-header modal-pos-header p-4 d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                            <h5 class="modal-title title-font fw-bold mb-0 modal-pos-titulo">
+                                Gestionar caja
+                            </h5>
+                            <small class="text-muted">
+                                Asigna un cajero y administra el estado de la caja.
+                            </small>
+                        </div>
+
+                        <button type="button"
+                                class="btn-close mt-1"
+                                aria-label="Cerrar"
+                                onclick="PF('dlgAbrirCaja').hide();">
+                        </button>
+                    </div>
+
+                    <div class="modal-body p-4 modal-pos-scroll">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Caja
+                            </label>
+                            <h:selectOneMenu value="#{cajaBean.cajaGestionSeleccionada}" styleClass="form-select">
+                                <f:selectItem itemValue="Caja 04" itemLabel="Caja 04" />
+                                <f:selectItem itemValue="Caja 01" itemLabel="Caja 01" />
+                                <f:selectItem itemValue="Caja 02" itemLabel="Caja 02" />
+                                <f:selectItem itemValue="Caja 03" itemLabel="Caja 03" />
+                            </h:selectOneMenu>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Cajero responsable
+                            </label>
+                            <h:selectOneMenu value="#{cajaBean.cajeroGestionSeleccionado}" styleClass="form-select">
+                                <f:selectItem itemValue="" itemLabel="Seleccionar cajero" />
+                                <f:selectItem itemValue="Ana Torres" itemLabel="Ana Torres" />
+                                <f:selectItem itemValue="Luis Ramírez" itemLabel="Luis Ramírez" />
+                                <f:selectItem itemValue="Carla Mendoza" itemLabel="Carla Mendoza" />
+                            </h:selectOneMenu>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Fondo inicial
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    S/
+                                </span>
+                                <h:inputText value="#{cajaBean.fondoInicialGestion}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:step="0.01"
+                                             pt:min="0" />
+                            </div>
+                        </div>
+
+                        <div class="rounded-3 bg-warning-subtle p-3">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-info-circle text-warning fs-5"></i>
+                                <small>
+                                    La apertura de una caja quedará registrada con el usuario administrador,
+                                    fecha y hora de la operación.
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-pos-footer p-3 d-flex justify-content-end gap-2 flex-wrap">
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="PF('dlgAbrirCaja').hide();">
+                            Cancelar
+                        </button>
+
+                        <button type="button"
+                                jsf:id="btnConfirmarAbrirCajaAdmin"
+                                jsf:action="#{cajaBean.abrirCajaAdmin}"
+                                class="btn btn-primary-custom">
+                            <p:ajax event="click" process="@form" update=":dlgMensajePosAdmin" />
+                            <i class="bi bi-unlock me-1"></i>
+                            Abrir caja
+                        </button>
+                    </div>
+
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL BUSCAR VENTA ADMIN -->
+        <p:dialog id="dlgBuscarVentaAdmin"
+                  widgetVar="dlgBuscarVentaAdmin"
+                  styleClass="pos-admin-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formBuscarVentaAdminModal" prependId="false">
+                <div class="modal-content modal-pos-box">
+
+                    <div class="modal-header modal-pos-header p-4 d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                            <h5 class="modal-title title-font fw-bold mb-0 modal-pos-titulo">
+                                Buscar venta
+                            </h5>
+                            <small class="text-muted">
+                                El administrador puede consultar cualquier operación de la sede.
+                            </small>
+                        </div>
+
+                        <button type="button"
+                                class="btn-close mt-1"
+                                aria-label="Cerrar"
+                                onclick="PF('dlgBuscarVentaAdmin').hide();">
+                        </button>
+                    </div>
+
+                    <div class="modal-body p-4 modal-pos-scroll">
+                        <div class="input-group mb-4">
+                            <span class="input-group-text">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <h:inputText value="#{cajaBean.criterioModalVenta}"
+                                         styleClass="form-control"
+                                         pt:placeholder="N.º de venta, pedido, cliente, DNI o comprobante..." />
+                            <button type="button"
+                                    jsf:id="btnBuscarVentaModalAdmin"
+                                    class="btn btn-primary-custom">
+                                <p:ajax event="click" process="@form" update="listaResultadosVentaModal" />
+                                Buscar
+                            </button>
+                        </div>
+
+                        <h:panelGroup id="listaResultadosVentaModal" layout="block" styleClass="list-group">
+                            <h:panelGroup rendered="#{cajaBean.coincideBusquedaModal('#VTA-01092', 'María Torres')}">
+                                <button type="button"
+                                        jsf:id="btnResModal1092"
+                                        jsf:action="#{cajaBean.seleccionarVentaDetalle('#VTA-01092', 'Pagada', 'María Torres', 'Luis Ramírez', 'Diego Pérez', 'Caja 02', 'Boleta', 428.00)}"
+                                        class="list-group-item list-group-item-action">
+                                    <p:ajax event="click"
+                                            process="@this"
+                                            update=":formDetalleVentaAdmin"
+                                            oncomplete="PF('dlgBuscarVentaAdmin').hide(); PF('dlgDetalleVentaAdmin').show();" />
+                                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                                        <div>
+                                            <div class="fw-bold">
+                                                #VTA-01092
+                                            </div>
+                                            <small class="text-muted">
+                                                María Torres · Caja 02 · Luis Ramírez
+                                            </small>
+                                        </div>
+                                        <div class="text-sm-end">
+                                            <strong>
+                                                S/ 428.00
+                                            </strong>
+                                            <div>
+                                                <span class="badge bg-success-subtle text-success">
+                                                    Pagada
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </button>
+                            </h:panelGroup>
+
+                            <h:panelGroup rendered="#{cajaBean.coincideBusquedaModal('#VTA-01091', 'José Ramírez')}">
+                                <button type="button"
+                                        jsf:id="btnResModal1091"
+                                        jsf:action="#{cajaBean.seleccionarVentaDetalle('#VTA-01091', 'Pagada', 'José Ramírez', 'Ana Torres', 'Diego Pérez', 'Caja 01', 'Factura', 780.90)}"
+                                        class="list-group-item list-group-item-action">
+                                    <p:ajax event="click"
+                                            process="@this"
+                                            update=":formDetalleVentaAdmin"
+                                            oncomplete="PF('dlgBuscarVentaAdmin').hide(); PF('dlgDetalleVentaAdmin').show();" />
+                                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                                        <div>
+                                            <div class="fw-bold">
+                                                #VTA-01091
+                                            </div>
+                                            <small class="text-muted">
+                                                José Ramírez · Caja 01 · Ana Torres
+                                            </small>
+                                        </div>
+                                        <div class="text-sm-end">
+                                            <strong>
+                                                S/ 780.90
+                                            </strong>
+                                            <div>
+                                                <span class="badge bg-success-subtle text-success">
+                                                    Pagada
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </button>
+                            </h:panelGroup>
+                        </h:panelGroup>
+                    </div>
+
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL RESPONSIVO DE NOTIFICACIÓN / VALIDACIÓN -->
+        <p:dialog id="dlgMensajePosAdmin"
+                  widgetVar="dlgMensajePosAdmin"
+                  styleClass="pos-admin-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <div class="card border-0 modal-pos-box">
+                <div class="card-body p-4 text-center">
+
+                    <h:panelGroup rendered="#{cajaBean.modalTipo eq 'error'}">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; border-radius: 50%; background: rgba(239, 68, 68, 0.16);">
+                            <i class="bi bi-exclamation-triangle-fill fs-3" style="color: #f87171;"></i>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{cajaBean.modalTipo ne 'error'}">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; border-radius: 50%; background: rgba(34, 197, 94, 0.16);">
+                            <i class="bi bi-check-circle-fill fs-3" style="color: #4ade80;"></i>
+                        </div>
+                    </h:panelGroup>
+
+                    <h5 class="fw-bold title-font mb-2 modal-pos-titulo">
+                        #{cajaBean.modalTitulo}
+                    </h5>
+
+                    <p class="mb-4 modal-pos-texto" style="font-size: 0.92rem; line-height: 1.5;">
+                        #{cajaBean.modalMensaje}
+                    </p>
+
+                    <button type="button"
+                            class="btn btn-primary-custom fw-bold w-100"
+                            onclick="PF('dlgMensajePosAdmin').hide();">
+                        Aceptar
+                    </button>
+
+                </div>
+            </div>
+        </p:dialog>
+
+    </section>
+
+</ui:composition>

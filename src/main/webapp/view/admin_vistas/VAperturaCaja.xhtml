@@ -1,0 +1,226 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        #dlgMensajeCaja.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            width: min(400px, calc(100vw - 32px)) !important;
+            max-width: calc(100vw - 32px) !important;
+            margin: 0 !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+        }
+
+        #dlgMensajeCaja .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+        }
+
+        #dlgMensajeCaja .modal-caja-box {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            background-color: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 16px !important;
+        }
+
+        #dlgMensajeCaja .modal-caja-titulo {
+            color: #0f172a !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+        }
+
+        #dlgMensajeCaja .modal-caja-texto {
+            color: #475569 !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+        }
+
+        [data-theme="dark"] #dlgMensajeCaja .modal-caja-box {
+            background-color: #181824 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        }
+
+        [data-theme="dark"] #dlgMensajeCaja .modal-caja-titulo {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] #dlgMensajeCaja .modal-caja-texto {
+            color: #cbd5e1 !important;
+        }
+    </style>
+
+    <section id="view-apertura"
+             class="view-section #{param.vistaActiva eq 'apertura' or param.vistaActiva eq 'apertura-caja' or param.view eq 'apertura-caja' ? 'active' : ''}">
+
+        <h:form id="formApertura" prependId="false">
+
+            <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h3 class="fw-bold title-font mb-1">Apertura de Caja</h3>
+                    <p class="text-muted mb-0">Registra el monto inicial con el que abres la caja del turno.</p>
+                </div>
+
+                <h:panelGroup rendered="#{cajaBean.cajaAbierta}">
+                    <span class="badge" style="background-color:#22c55e;">CAJA ABIERTA</span>
+                </h:panelGroup>
+                <h:panelGroup rendered="#{not cajaBean.cajaAbierta}">
+                    <span class="badge" style="background-color:#ef4444;">CAJA CERRADA</span>
+                </h:panelGroup>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="custom-card card border-0">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-4 title-font">Datos de apertura</h5>
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">SEDE</label>
+                                    <h:selectOneMenu id="sede"
+                                                     value="#{cajaBean.sede}"
+                                                     styleClass="form-select"
+                                                     disabled="#{cajaBean.cajaAbierta}">
+                                        <f:selectItem itemValue="Sede Central" itemLabel="Sede Central" />
+                                        <f:selectItem itemValue="Miraflores" itemLabel="Miraflores" />
+                                        <f:selectItem itemValue="San Isidro" itemLabel="San Isidro" />
+                                    </h:selectOneMenu>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">RESPONSABLE</label>
+                                    <h:inputText id="responsable"
+                                                 value="#{cajaBean.responsable}"
+                                                 styleClass="form-control"
+                                                 pt:placeholder="Nombre del responsable"
+                                                 readonly="#{cajaBean.cajaAbierta}" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">MONTO INICIAL (S/)</label>
+                                    <h:inputText id="montoInicial"
+                                                 value="#{cajaBean.montoInicial}"
+                                                 styleClass="form-control"
+                                                 pt:type="number"
+                                                 pt:min="0"
+                                                 pt:step="0.01"
+                                                 pt:placeholder="0.00"
+                                                 disabled="#{cajaBean.cajaAbierta}" />
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA Y HORA</label>
+                                    <h:inputText id="fechaApertura"
+                                                 value="#{cajaBean.cajaAbierta ? cajaBean.cajaActual.fechaApertura : ''}"
+                                                 styleClass="form-control"
+                                                 pt:placeholder="Se genera automáticamente"
+                                                 disabled="true" />
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">OBSERVACIONES (OPCIONAL)</label>
+                                    <h:inputTextarea id="observaciones"
+                                                     value="#{cajaBean.observaciones}"
+                                                     styleClass="form-control"
+                                                     rows="3"
+                                                     pt:placeholder="Ej: billetes revisados..."
+                                                     disabled="#{cajaBean.cajaAbierta}" />
+                                </div>
+                            </div>
+
+                            <button type="submit"
+                                    jsf:id="btnAperturarCajaAdmin"
+                                    jsf:action="#{cajaBean.aperturarCaja}"
+                                    class="btn btn-primary-custom fw-bold mt-4"
+                                    disabled="#{cajaBean.cajaAbierta ? 'disabled' : null}">
+                                <p:ajax process="@form" update="@form :dlgMensajeCaja" />
+                                <i class="bi bi-unlock-fill"></i> Aperturar caja
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="custom-card card border-0 h-100">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-3 title-font">Antes de empezar</h5>
+                            <ul class="text-muted" style="font-size: 0.9rem; padding-left: 18px;">
+                                <li class="mb-2">Cuenta el efectivo físico disponible en caja.</li>
+                                <li class="mb-2">Verifica que el monto coincida con el cierre anterior.</li>
+                                <li class="mb-2">Registra cualquier diferencia en observaciones.</li>
+                                <li>Una vez aperturada, podrás usar el Punto de Venta.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </h:form>
+
+        <!-- MODAL DE NOTIFICACIÓN / VALIDACIÓN -->
+        <p:dialog id="dlgMensajeCaja"
+                  widgetVar="dlgMensajeCaja"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false"
+                  responsive="true"
+                  fitViewport="true">
+            <div class="card border-0 shadow-lg modal-caja-box">
+                <div class="card-body p-4 text-center">
+
+                    <h:panelGroup rendered="#{cajaBean.modalTipo eq 'error'}">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; border-radius: 50%; background: rgba(239, 68, 68, 0.16);">
+                            <i class="bi bi-exclamation-triangle-fill fs-3" style="color: #f87171;"></i>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{cajaBean.modalTipo ne 'error'}">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; border-radius: 50%; background: rgba(34, 197, 94, 0.16);">
+                            <i class="bi bi-check-circle-fill fs-3" style="color: #4ade80;"></i>
+                        </div>
+                    </h:panelGroup>
+
+                    <h5 class="fw-bold title-font mb-2 modal-caja-titulo">
+                        #{cajaBean.modalTitulo}
+                    </h5>
+
+                    <p class="mb-4 modal-caja-texto" style="font-size: 0.92rem; line-height: 1.5;">
+                        #{cajaBean.modalMensaje}
+                    </p>
+
+                    <button type="button"
+                            class="btn btn-primary-custom fw-bold w-100"
+                            onclick="PF('dlgMensajeCaja').hide();">
+                        Aceptar
+                    </button>
+
+                </div>
+            </div>
+        </p:dialog>
+
+    </section>
+
+</ui:composition>

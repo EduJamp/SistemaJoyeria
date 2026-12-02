@@ -1,0 +1,621 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        /* =========================================================
+           MODALES GESTIÓN DE PROMOCIONES - RESPONSIVOS Y TEMA
+           ========================================================= */
+        .promocion-dialog.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            margin: 0 !important;
+            width: min(780px, calc(100vw - 32px)) !important;
+            max-width: calc(100vw - 32px) !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            z-index: 1060 !important;
+        }
+
+        .promocion-dialog.promocion-dialog-sm.ui-dialog {
+            width: min(500px, calc(100vw - 32px)) !important;
+        }
+
+        .promocion-dialog .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .promocion-dialog form {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            margin: 0 !important;
+        }
+
+        .modal-pr-box {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            box-sizing: border-box !important;
+            background-color: var(--card-bg) !important;
+            color: var(--text-color) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .modal-pr-header {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: flex-start !important;
+            justify-content: space-between !important;
+            gap: 1rem !important;
+            padding: 1.25rem 1.5rem 0.75rem 1.5rem !important;
+        }
+
+        .modal-pr-scroll {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            padding: 1rem 1.5rem 1.5rem 1.5rem !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-pr-footer {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 0.5rem !important;
+            padding: 0.75rem 1.5rem 1.25rem 1.5rem !important;
+        }
+
+        .modal-pr-footer-center {
+            justify-content: center !important;
+        }
+
+        [data-theme="dark"] .modal-pr-box {
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        [data-theme="dark"] .modal-pr-box .form-control,
+        [data-theme="dark"] .modal-pr-box .form-select {
+            background-color: #12121c !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        [data-theme="dark"] .modal-pr-box .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        @media (max-width: 575.98px) {
+            .modal-pr-footer {
+                flex-wrap: wrap !important;
+            }
+
+            .modal-pr-footer .btn {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+
+    <p:growl id="growlPromociones" showDetail="true" life="3500" severity="info,error,fatal" redisplay="false" />
+
+    <section id="view-promociones"
+             class="view-section #{vistaActiva eq 'promociones' or param.vistaActiva eq 'promociones' or param.view eq 'promociones' or (empty vistaActiva and empty param.vistaActiva and empty param.view and promocionBean.vistaActiva eq 'promociones') ? 'active' : ''}">
+
+        <!-- ENCABEZADO -->
+        <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-3">
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <h3 class="fw-bold title-font mb-0">Gestión de Promociones</h3>
+                    <span class="badge rounded-pill px-3 py-2" style="background: rgba(34, 197, 94, 0.12); color: var(--primary-custom);">
+                        Administrador
+                    </span>
+                </div>
+                <p class="text-muted mb-0">Administra las promociones, descuentos y beneficios disponibles para los clientes.</p>
+            </div>
+            <h:form id="formAbrirNuevaPromocion" prependId="false" styleClass="m-0">
+                <button type="button"
+                        jsf:id="btnAbrirNuevaPromocion"
+                        jsf:action="#{promocionBean.prepararNuevo}"
+                        class="btn btn-primary-custom d-flex align-items-center gap-2 px-3 py-2">
+                    <p:ajax event="click"
+                            process="@this"
+                            update=":formNuevaPromocion"
+                            oncomplete="PF('modalNuevaPromocion').show();" />
+                    <i class="bi bi-plus-lg"></i>
+                    <span>Nueva promoción</span>
+                </button>
+            </h:form>
+        </div>
+
+        <!-- RESUMEN -->
+        <h:panelGroup id="panelResumenPromociones" layout="block" styleClass="row g-3 mb-4">
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="custom-card card border-0 h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-muted small mb-1">Total promociones</p>
+                                <h3 class="fw-bold title-font mb-0">
+                                    <h:outputText value="#{not empty promocionBean.promociones ? promocionBean.promociones.size() : 0}" />
+                                </h3>
+                            </div>
+                            <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:44px;height:44px;background:rgba(34,197,94,.12);">
+                                <i class="bi bi-megaphone text-primary-custom fs-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+                <div class="custom-card card border-0 h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="text-muted small mb-1">Promociones activas</p>
+                                <h3 class="fw-bold title-font mb-0">8</h3>
+                            </div>
+                            <div class="rounded-3 d-flex align-items-center justify-content-center" style="width:44px;height:44px;background:rgba(34,197,94,.12);">
+                                <i class="bi bi-check-circle text-success fs-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </h:panelGroup>
+
+        <!-- LISTADO DE PROMOCIONES -->
+        <h:panelGroup id="panelListadoPromociones" layout="block" styleClass="custom-card card border-0">
+            <h:form id="formListadoPromociones" prependId="false">
+                <div class="card-body p-0">
+                    <div class="p-4 border-bottom">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div>
+                                <h5 class="fw-bold title-font mb-1">Promociones registradas</h5>
+                                <p class="text-muted small mb-0">Gestiona las promociones disponibles en el sistema.</p>
+                            </div>
+                            <span class="text-muted small">
+                                Mostrando <h:outputText value="#{not empty promocionBean.promociones ? promocionBean.promociones.size() : 0}" /> promociones
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- TARJETAS DINÁMICAS -->
+                    <div class="p-4">
+                        <div class="row g-4">
+
+                            <ui:repeat var="promo" value="#{promocionBean.promociones}" varStatus="loop">
+                                <ui:param name="nomEstado" value="#{promo.estado() != null ? promo.estado().name() : 'inactivo'}" />
+                                <ui:param name="badgeClase"
+                                          value="#{nomEstado eq 'por_vencer' ? 'bg-warning text-dark' : (nomEstado eq 'inactivo' ? 'bg-secondary' : (nomEstado eq 'programada' ? 'bg-info text-dark' : 'bg-success'))}" />
+                                <ui:param name="textoEstado"
+                                          value="#{nomEstado eq 'por_vencer' ? 'Por vencer' : (nomEstado eq 'inactivo' ? 'Inactiva' : (nomEstado eq 'programada' ? 'Programada' : 'Activa'))}" />
+
+                                <div class="col-12 col-md-6 col-xl-4">
+                                    <div class="custom-card card border-0 h-100 overflow-hidden shadow-sm">
+
+                                        <!-- Contenido Superior -->
+                                        <div class="position-relative p-4" style="background:#{promo.colorFondo()};min-height:145px;">
+                                            <div class="d-flex justify-content-between align-items-start">
+                                                <span class="badge bg-white text-dark rounded-pill px-3 py-2 fw-bold shadow-sm">
+                                                    -#{promo.porcentajeDescuento()}% Dscto
+                                                </span>
+                                                <span class="badge #{badgeClase} rounded-pill shadow-sm">#{textoEstado}</span>
+                                            </div>
+                                            <div class="position-absolute bottom-0 start-0 p-4 text-white">
+                                                <h5 class="fw-bold title-font text-white mb-1">#{promo.nombre()}</h5>
+                                                <small class="text-white opacity-75">
+                                                    <ui:repeat var="s" value="#{promocionBean.sedes}">
+                                                        <h:outputText value="#{s.nombre}" rendered="#{promo.sede() gt 0 and s.id eq promo.sede()}" />
+                                                    </ui:repeat>
+                                                    <h:outputText value="Todas las sedes" rendered="#{promo.sede() le 0}" />
+                                                </small>
+                                            </div>
+                                        </div>
+
+                                        <!-- Contenido Inferior -->
+                                        <div class="card-body p-4">
+                                            <p class="text-muted small mb-4">#{promo.descripcion()}</p>
+                                            <div class="small text-muted mb-2">
+                                                <i class="bi bi-calendar3 me-2"></i> #{promo.fechaInicio()} - #{promo.fechaFin()}
+                                            </div>
+                                            <div class="small text-muted mb-3">
+                                                <i class="bi bi-shop me-2"></i>
+                                                <ui:repeat var="s" value="#{promocionBean.sedes}">
+                                                    <h:outputText value="#{s.nombre}" rendered="#{promo.sede() gt 0 and s.id eq promo.sede()}" />
+                                                </ui:repeat>
+                                                <h:outputText value="Todas las sedes" rendered="#{promo.sede() le 0}" />
+                                            </div>
+                                            <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                                                <button type="button"
+                                                        jsf:id="btnEditarPromo"
+                                                        jsf:action="#{promocionBean.prepararEdicion(promo)}"
+                                                        class="btn btn-sm btn-outline-secondary"
+                                                        title="Editar">
+                                                    <p:ajax event="click"
+                                                            process="@this"
+                                                            update=":formEditarPromocion"
+                                                            oncomplete="PF('modalEditarPromocion').show();" />
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+
+                                                <button type="button"
+                                                        jsf:id="btnEliminarPromo"
+                                                        jsf:action="#{promocionBean.prepararEdicion(promo)}"
+                                                        class="btn btn-sm btn-outline-danger"
+                                                        title="Eliminar">
+                                                    <p:ajax event="click"
+                                                            process="@this"
+                                                            update=":formEliminarPromocion"
+                                                            oncomplete="PF('modalEliminarPromocion').show();" />
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ui:repeat>
+
+                            <h:panelGroup rendered="#{empty promocionBean.promociones}">
+                                <div class="col-12 text-center text-muted py-5">
+                                    <i class="bi bi-inbox fs-1 d-block mb-2"></i>
+                                    No hay promociones registradas.
+                                </div>
+                            </h:panelGroup>
+
+                        </div>
+                    </div>
+                </div>
+            </h:form>
+        </h:panelGroup>
+
+        <!-- MODAL: NUEVA PROMOCIÓN -->
+        <p:dialog id="modalNuevaPromocion"
+                  widgetVar="modalNuevaPromocion"
+                  styleClass="promocion-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formNuevaPromocion" prependId="false">
+                <div class="modal-content custom-card border-0 modal-pr-box">
+                    <div class="modal-pr-header">
+                        <div>
+                            <h5 class="modal-title fw-bold title-font mb-0">Nueva promoción</h5>
+                            <p class="text-muted small mb-0">Registra una nueva promoción para los clientes.</p>
+                        </div>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('modalNuevaPromocion').hide();"></button>
+                    </div>
+
+                    <div class="modal-pr-scroll">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Nombre de la promoción</label>
+                                <h:inputText id="npNombre"
+                                             value="#{promocionBean.nombre}"
+                                             styleClass="form-control"
+                                             pt:placeholder="Ej. Black Friday"
+                                             required="true" />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Descuento (%)</label>
+                                <h:inputText id="npDescuento"
+                                             value="#{promocionBean.porcentajeDescuento}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:step="0.01"
+                                             pt:placeholder="Ej. 20.5"
+                                             required="true" />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Color de Fondo</label>
+                                <h:selectOneMenu id="npColorFondo"
+                                                 value="#{promocionBean.colorFondo}"
+                                                 styleClass="form-select">
+                                    <f:selectItem itemValue="linear-gradient(135deg, #475569, #1e293b)" itemLabel="Oscuro (Por defecto)" />
+                                    <f:selectItem itemValue="linear-gradient(135deg, #ef4444, #991b1b)" itemLabel="Rojo Promoción" />
+                                    <f:selectItem itemValue="linear-gradient(135deg, #3b82f6, #1d4ed8)" itemLabel="Azul Oferta" />
+                                    <f:selectItem itemValue="linear-gradient(135deg, #10b981, #047857)" itemLabel="Verde Especial" />
+                                    <f:selectItem itemValue="linear-gradient(135deg, #f59e0b, #b45309)" itemLabel="Naranja Flash" />
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Aplicación (Sede)</label>
+                                <h:selectOneMenu id="npSede"
+                                                 value="#{promocionBean.sede}"
+                                                 styleClass="form-select"
+                                                 required="true">
+                                    <f:selectItems value="#{promocionBean.sedes}" var="s" itemValue="#{s.id}" itemLabel="#{s.nombre}" />
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Fecha de inicio</label>
+                                <h:inputText id="npFechaInicio"
+                                             value="#{promocionBean.fechaInicio}"
+                                             styleClass="form-control"
+                                             pt:type="date"
+                                             required="true">
+                                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+                                </h:inputText>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Fecha de finalización</label>
+                                <h:inputText id="npFechaFin"
+                                             value="#{promocionBean.fechaFin}"
+                                             styleClass="form-control"
+                                             pt:type="date"
+                                             required="true">
+                                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+                                </h:inputText>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Descripción</label>
+                                <h:inputTextarea id="npDescripcion"
+                                                 value="#{promocionBean.descripcion}"
+                                                 styleClass="form-control"
+                                                 rows="4"
+                                                 pt:placeholder="Describe las condiciones..."
+                                                 required="true" />
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <h:selectBooleanCheckbox id="promocionActivaNueva"
+                                                             value="#{promocionBean.promocionActiva}"
+                                                             styleClass="form-check-input" />
+                                    <label class="form-check-label fw-semibold" for="promocionActivaNueva">
+                                        Activar promoción inmediatamente
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-pr-footer">
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="PF('modalNuevaPromocion').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnCrearPromocion"
+                                jsf:action="#{promocionBean.crearPromocion}"
+                                class="btn btn-primary-custom">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelResumenPromociones :panelListadoPromociones :formNuevaPromocion :growlPromociones"
+                                    oncomplete="if (!args.validationFailed) { PF('modalNuevaPromocion').hide(); }" />
+                            <i class="bi bi-check-lg me-1"></i> Crear promoción
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL: EDITAR PROMOCIÓN -->
+        <p:dialog id="modalEditarPromocion"
+                  widgetVar="modalEditarPromocion"
+                  styleClass="promocion-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formEditarPromocion" prependId="false">
+                <div class="modal-content custom-card border-0 modal-pr-box">
+                    <div class="modal-pr-header">
+                        <div>
+                            <h5 class="modal-title fw-bold title-font mb-0">Editar promoción</h5>
+                            <p class="text-muted small mb-0">Actualiza los datos de esta promoción.</p>
+                        </div>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('modalEditarPromocion').hide();"></button>
+                    </div>
+
+                    <div class="modal-pr-scroll">
+                        <h:inputHidden id="epId" value="#{promocionBean.id}" />
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Nombre de la promoción</label>
+                                <h:inputText id="epNombre"
+                                             value="#{promocionBean.nombre}"
+                                             styleClass="form-control"
+                                             required="true" />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Descuento (%)</label>
+                                <h:inputText id="epDescuento"
+                                             value="#{promocionBean.porcentajeDescuento}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:step="0.01"
+                                             required="true" />
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Color de Fondo</label>
+                                <h:selectOneMenu id="epColorFondo"
+                                                 value="#{promocionBean.colorFondo}"
+                                                 styleClass="form-select">
+                                    <f:selectItem itemValue="linear-gradient(135deg, #475569, #1e293b)" itemLabel="Oscuro" />
+                                    <f:selectItem itemValue="linear-gradient(135deg, #ef4444, #991b1b)" itemLabel="Rojo Promoción" />
+                                    <f:selectItem itemValue="linear-gradient(135deg, #3b82f6, #1d4ed8)" itemLabel="Azul Oferta" />
+                                    <f:selectItem itemValue="linear-gradient(135deg, #10b981, #047857)" itemLabel="Verde Especial" />
+                                    <f:selectItem itemValue="linear-gradient(135deg, #f59e0b, #b45309)" itemLabel="Naranja Flash" />
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Aplicación (Sede)</label>
+                                <h:selectOneMenu id="epSede"
+                                                 value="#{promocionBean.sede}"
+                                                 styleClass="form-select"
+                                                 required="true">
+                                    <f:selectItems value="#{promocionBean.sedes}" var="s" itemValue="#{s.id}" itemLabel="#{s.nombre}" />
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Fecha de inicio</label>
+                                <h:inputText id="epFechaInicio"
+                                             value="#{promocionBean.fechaInicio}"
+                                             styleClass="form-control"
+                                             pt:type="date"
+                                             required="true">
+                                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+                                </h:inputText>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Fecha de finalización</label>
+                                <h:inputText id="epFechaFin"
+                                             value="#{promocionBean.fechaFin}"
+                                             styleClass="form-control"
+                                             pt:type="date"
+                                             required="true">
+                                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+                                </h:inputText>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Descripción</label>
+                                <h:inputTextarea id="epDescripcion"
+                                                 value="#{promocionBean.descripcion}"
+                                                 styleClass="form-control"
+                                                 rows="4"
+                                                 required="true" />
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check form-switch">
+                                    <h:selectBooleanCheckbox id="promocionActivaEditar"
+                                                             value="#{promocionBean.promocionActiva}"
+                                                             styleClass="form-check-input" />
+                                    <label class="form-check-label fw-semibold" for="promocionActivaEditar">
+                                        Activar promoción
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-pr-footer">
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="PF('modalEditarPromocion').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnActualizarPromocion"
+                                jsf:action="#{promocionBean.actualizarPromocion}"
+                                class="btn btn-primary-custom">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelResumenPromociones :panelListadoPromociones :growlPromociones"
+                                    oncomplete="if (!args.validationFailed) { PF('modalEditarPromocion').hide(); }" />
+                            <i class="bi bi-check-lg me-1"></i> Guardar cambios
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL: CONFIRMACIÓN DE ELIMINACIÓN -->
+        <p:dialog id="modalEliminarPromocion"
+                  widgetVar="modalEliminarPromocion"
+                  styleClass="promocion-dialog promocion-dialog-sm"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formEliminarPromocion" prependId="false">
+                <div class="modal-content custom-card border-0 modal-pr-box">
+                    <div class="modal-pr-header pb-0">
+                        <h5 class="modal-title fw-bold title-font text-danger mb-0">Confirmar Eliminación</h5>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('modalEliminarPromocion').hide();"></button>
+                    </div>
+
+                    <div class="modal-pr-scroll text-center">
+                        <i class="bi bi-exclamation-triangle-fill text-danger mb-3" style="font-size: 3rem;"></i>
+                        <h5 class="mb-2">¿Eliminar promoción?</h5>
+                        <p class="text-muted mb-0">
+                            Estás a punto de eliminar la promoción <strong><h:outputText value="#{promocionBean.nombre}" /></strong>. Esta acción no se puede deshacer.
+                        </p>
+                    </div>
+
+                    <div class="modal-pr-footer modal-pr-footer-center pt-0">
+                        <button type="button"
+                                class="btn btn-outline-secondary fw-semibold"
+                                onclick="PF('modalEliminarPromocion').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnConfirmarEliminarPromocion"
+                                jsf:action="#{promocionBean.eliminarPromocion}"
+                                class="btn btn-danger fw-bold"
+                                style="background-color: #ef4444; border-color: #ef4444;">
+                            <p:ajax event="click"
+                                    process="@this"
+                                    update=":panelResumenPromociones :panelListadoPromociones :growlPromociones"
+                                    oncomplete="PF('modalEliminarPromocion').hide();" />
+                            <i class="bi bi-trash"></i> Sí, eliminar
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+    </section>
+
+</ui:composition>
