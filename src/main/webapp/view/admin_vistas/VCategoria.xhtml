@@ -103,8 +103,8 @@
 
             <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
                 <div>
-                    <h3 class="fw-bold title-font mb-1">Categorías</h3>
-                    <p class="text-muted mb-0">Gestión de categorías de productos.</p>
+                    <h3 class="fw-bold title-font mb-1">#{msg['categoria.titulo']}</h3>
+                    <p class="text-muted mb-0">#{msg['categoria.subtitulo']}</p>
                 </div>
 
                 <button type="button"
@@ -115,7 +115,7 @@
                             update=":formNuevaCategoria"
                             oncomplete="PF('dlgNuevaCategoria').show();" />
                     <i class="bi bi-plus-lg"></i>
-                    Nueva categoría
+                    #{msg['categoria.btnNueva']}
                 </button>
             </div>
 
@@ -124,7 +124,7 @@
                 <div class="col-6 col-lg-4">
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-3">
-                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">TOTAL CATEGORÍAS</small>
+                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['categoria.kpiTotal']}</small>
                             <span class="fw-bold fs-5">#{categoriaBean.totalCategorias}</span>
                         </div>
                     </div>
@@ -133,7 +133,7 @@
                 <div class="col-6 col-lg-4">
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-3">
-                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">CON PRODUCTOS</small>
+                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['categoria.kpiConProductos']}</small>
                             <span class="fw-bold fs-5" style="color:#22c55e;">0</span>
                         </div>
                     </div>
@@ -142,7 +142,7 @@
                 <div class="col-6 col-lg-4">
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-3">
-                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">SIN PRODUCTOS</small>
+                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['categoria.kpiSinProductos']}</small>
                             <span class="fw-bold fs-5" style="color:#eab308;">#{categoriaBean.totalCategorias}</span>
                         </div>
                     </div>
@@ -155,7 +155,7 @@
                     <h:inputText id="categoriaBuscador"
                                  value="#{categoriaBean.criterio}"
                                  styleClass="form-control"
-                                 pt:placeholder="Buscar categorías..." />
+                                 pt:placeholder="#{msg['categoria.buscarPlaceholder']}" />
                     <button type="submit"
                             jsf:id="btnBuscarCategoria"
                             jsf:action="#{categoriaBean.cargarCategorias}"
@@ -174,11 +174,11 @@
                         <table class="table custom-table table-hover align-middle mb-0">
                             <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>NOMBRE</th>
-                                <th>DESCRIPCIÓN</th>
-                                <th class="text-center">N° PRODUCTOS</th>
-                                <th class="text-end">ACCIONES</th>
+                                <th>#{msg['categoria.colId']}</th>
+                                <th>#{msg['categoria.colNombre']}</th>
+                                <th>#{msg['categoria.colDescripcion']}</th>
+                                <th class="text-center">#{msg['categoria.colNumProductos']}</th>
+                                <th class="text-end">#{msg['categoria.colAcciones']}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -187,7 +187,7 @@
                                 <tr>
                                     <td class="text-muted">#{cat.id()}</td>
                                     <td class="fw-semibold">#{cat.nombre()}</td>
-                                    <td class="text-muted">#{empty cat.descripcion() ? 'Sin descripción' : cat.descripcion()}</td>
+                                    <td class="text-muted">#{empty cat.descripcion() ? msg['categoria.sinDescripcion'] : cat.descripcion()}</td>
                                     <td class="text-center fw-bold">0</td>
                                     <td class="text-end">
                                         <!-- Botón Editar -->
@@ -195,7 +195,7 @@
                                                 jsf:id="btnEditarCat"
                                                 jsf:action="#{categoriaBean.prepararEdicion(cat)}"
                                                 class="btn btn-link text-primary-custom p-0 me-2"
-                                                title="Editar">
+                                                title="#{msg['categoria.editar']}">
                                             <p:ajax process="@this"
                                                     update=":formEditarCategoria"
                                                     oncomplete="PF('dlgEditarCategoria').show();" />
@@ -207,7 +207,7 @@
                                                 jsf:id="btnEliminarCat"
                                                 jsf:action="#{categoriaBean.prepararEliminacion(cat)}"
                                                 class="btn btn-link text-danger p-0 border-0 bg-transparent"
-                                                title="Eliminar">
+                                                title="#{msg['categoria.eliminar']}">
                                             <p:ajax process="@this"
                                                     update=":formEliminarCategoria"
                                                     oncomplete="PF('dlgEliminarCategoria').show();" />
@@ -220,7 +220,7 @@
                             <h:panelGroup rendered="#{empty categoriaBean.categorias}">
                                 <tr>
                                     <td colspan="5" class="text-center text-muted py-3">
-                                        No hay categorías registradas.
+                                        #{msg['categoria.sinRegistros']}
                                     </td>
                                 </tr>
                             </h:panelGroup>
@@ -246,29 +246,29 @@
             <h:form id="formNuevaCategoria" prependId="false">
                 <div class="modal-content custom-card border-0 shadow-lg modal-cat-box">
                     <div class="modal-header border-0 pb-0 px-4 pt-4 d-flex justify-content-between align-items-center">
-                        <h5 class="modal-title fw-bold title-font mb-0 modal-cat-titulo">Nueva categoría</h5>
+                        <h5 class="modal-title fw-bold title-font mb-0 modal-cat-titulo">#{msg['categoria.modalNuevaTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['categoria.cerrar']}"
                                 onclick="PF('dlgNuevaCategoria').hide();"></button>
                     </div>
 
                     <div class="modal-body p-4">
                         <div class="mb-3">
-                            <label for="ncName" class="form-label fw-bold modal-cat-label" style="font-size: 0.75rem;">NOMBRE</label>
+                            <label for="ncName" class="form-label fw-bold modal-cat-label" style="font-size: 0.75rem;">#{msg['categoria.labelNombre']}</label>
                             <h:inputText id="ncName"
                                          value="#{categoriaBean.nombre}"
                                          styleClass="form-control"
-                                         pt:placeholder="Ej: Pulseras" />
+                                         pt:placeholder="#{msg['categoria.placeholderNombre']}" />
                         </div>
 
                         <div class="mb-0">
-                            <label for="ncDescripcion" class="form-label fw-bold modal-cat-label" style="font-size: 0.75rem;">DESCRIPCIÓN</label>
+                            <label for="ncDescripcion" class="form-label fw-bold modal-cat-label" style="font-size: 0.75rem;">#{msg['categoria.labelDescripcion']}</label>
                             <h:inputTextarea id="ncDescripcion"
                                              value="#{categoriaBean.descripcion}"
                                              styleClass="form-control"
                                              rows="3"
-                                             pt:placeholder="Breve descripción de la categoría..." />
+                                             pt:placeholder="#{msg['categoria.placeholderDescripcion']}" />
                         </div>
                     </div>
 
@@ -276,7 +276,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold"
                                 onclick="PF('dlgNuevaCategoria').hide();">
-                            Cancelar
+                            #{msg['categoria.cancelar']}
                         </button>
                         <button type="submit"
                                 jsf:id="btnGuardarNuevaCategoria"
@@ -284,7 +284,7 @@
                                 class="btn btn-primary-custom fw-bold">
                             <p:ajax process="@form"
                                     update=":panelKpisCategorias :panelTablaCategorias :dlgMensajeCategoria" />
-                            <i class="bi bi-check2-circle"></i> Guardar categoría
+                            <i class="bi bi-check2-circle"></i> #{msg['categoria.guardarCategoria']}
                         </button>
                     </div>
                 </div>
@@ -304,23 +304,23 @@
             <h:form id="formEditarCategoria" prependId="false">
                 <div class="modal-content custom-card border-0 shadow-lg modal-cat-box">
                     <div class="modal-header border-0 pb-0 px-4 pt-4 d-flex justify-content-between align-items-center">
-                        <h5 class="modal-title fw-bold title-font mb-0 modal-cat-titulo">Editar categoría</h5>
+                        <h5 class="modal-title fw-bold title-font mb-0 modal-cat-titulo">#{msg['categoria.modalEditarTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['categoria.cerrar']}"
                                 onclick="PF('dlgEditarCategoria').hide();"></button>
                     </div>
 
                     <div class="modal-body p-4">
                         <div class="mb-3">
-                            <label for="editCatName" class="form-label fw-bold modal-cat-label" style="font-size: 0.75rem;">NOMBRE</label>
+                            <label for="editCatName" class="form-label fw-bold modal-cat-label" style="font-size: 0.75rem;">#{msg['categoria.labelNombre']}</label>
                             <h:inputText id="editCatName"
                                          value="#{categoriaBean.nombre}"
                                          styleClass="form-control" />
                         </div>
 
                         <div class="mb-0">
-                            <label for="editCatDesc" class="form-label fw-bold modal-cat-label" style="font-size: 0.75rem;">DESCRIPCIÓN</label>
+                            <label for="editCatDesc" class="form-label fw-bold modal-cat-label" style="font-size: 0.75rem;">#{msg['categoria.labelDescripcion']}</label>
                             <h:inputTextarea id="editCatDesc"
                                              value="#{categoriaBean.descripcion}"
                                              styleClass="form-control"
@@ -332,7 +332,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold"
                                 onclick="PF('dlgEditarCategoria').hide();">
-                            Cancelar
+                            #{msg['categoria.cancelar']}
                         </button>
                         <button type="submit"
                                 jsf:id="btnActualizarCategoria"
@@ -340,7 +340,7 @@
                                 class="btn btn-primary-custom fw-bold">
                             <p:ajax process="@form"
                                     update=":panelKpisCategorias :panelTablaCategorias :dlgMensajeCategoria" />
-                            <i class="bi bi-check2-circle"></i> Guardar cambios
+                            <i class="bi bi-check2-circle"></i> #{msg['categoria.guardarCambios']}
                         </button>
                     </div>
                 </div>
@@ -360,18 +360,18 @@
             <h:form id="formEliminarCategoria" prependId="false">
                 <div class="modal-content custom-card border-0 shadow-lg modal-cat-box">
                     <div class="modal-header border-0 pb-0 px-4 pt-4 d-flex justify-content-between align-items-center">
-                        <h5 class="modal-title fw-bold title-font text-danger mb-0">Confirmar Eliminación</h5>
+                        <h5 class="modal-title fw-bold title-font text-danger mb-0">#{msg['categoria.modalEliminarTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['categoria.cerrar']}"
                                 onclick="PF('dlgEliminarCategoria').hide();"></button>
                     </div>
 
                     <div class="modal-body p-4 text-center">
                         <i class="bi bi-exclamation-triangle-fill text-danger mb-3 d-block" style="font-size: 3rem;"></i>
-                        <h5 class="mb-2 modal-cat-titulo">¿Eliminar categoría?</h5>
+                        <h5 class="mb-2 modal-cat-titulo">#{msg['categoria.modalEliminarPregunta']}</h5>
                         <p class="mb-0 modal-cat-texto">
-                            Estás a punto de eliminar la categoría <strong>#{categoriaBean.nombre}</strong>. Esta acción no se puede deshacer.
+                            #{msg['categoria.modalEliminarParte1']} <strong>#{categoriaBean.nombre}</strong>. #{msg['categoria.modalEliminarParte2']}
                         </p>
                     </div>
 
@@ -379,7 +379,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold"
                                 onclick="PF('dlgEliminarCategoria').hide();">
-                            Cancelar
+                            #{msg['categoria.cancelar']}
                         </button>
                         <button type="submit"
                                 jsf:id="btnConfirmarEliminarCategoria"
@@ -389,7 +389,7 @@
                             <p:ajax process="@this"
                                     update=":panelKpisCategorias :panelTablaCategorias :dlgMensajeCategoria"
                                     oncomplete="PF('dlgEliminarCategoria').hide();" />
-                            <i class="bi bi-trash"></i> Sí, eliminar
+                            <i class="bi bi-trash"></i> #{msg['categoria.siEliminar']}
                         </button>
                     </div>
                 </div>
@@ -434,7 +434,7 @@
                     <button type="button"
                             class="btn btn-primary-custom fw-bold w-100"
                             onclick="PF('dlgMensajeCategoria').hide();">
-                        Aceptar
+                        #{msg['categoria.aceptar']}
                     </button>
 
                 </div>

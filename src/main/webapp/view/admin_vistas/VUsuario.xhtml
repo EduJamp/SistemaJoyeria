@@ -126,8 +126,8 @@
 
         <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
             <div>
-                <h3 class="fw-bold title-font mb-1">Usuarios</h3>
-                <p class="text-muted mb-0">Administración de usuarios del sistema.</p>
+                <h3 class="fw-bold title-font mb-1">#{msg['usuario.titulo']}</h3>
+                <p class="text-muted mb-0">#{msg['usuario.subtitulo']}</p>
             </div>
             <h:form id="formAbrirNuevoUsuario" prependId="false" styleClass="m-0">
                 <button type="button"
@@ -138,7 +138,7 @@
                             process="@this"
                             update=":formNuevoUsuario"
                             oncomplete="PF('nuevoUsuarioModal').show();" />
-                    <i class="bi bi-plus-lg"></i> Nuevo usuario
+                    <i class="bi bi-plus-lg"></i> #{msg['usuario.btnNuevo']}
                 </button>
             </h:form>
         </div>
@@ -148,7 +148,7 @@
             <div class="col-6 col-lg-3">
                 <div class="custom-card card border-0 h-100">
                     <div class="card-body p-3">
-                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">TOTAL USUARIOS</small>
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['usuario.kpiTotal']}</small>
                         <span class="fw-bold fs-5">
                             <h:outputText value="#{not empty usuarioBean.usuarios ? usuarioBean.usuarios.size() : 0}" />
                         </span>
@@ -158,7 +158,7 @@
             <div class="col-6 col-lg-3">
                 <div class="custom-card card border-0 h-100">
                     <div class="card-body p-3">
-                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">ADMINISTRADORES</small>
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['usuario.kpiAdministradores']}</small>
                         <span class="fw-bold fs-5">
                             <h:outputText value="#{not empty usuarioBean.usuarios ? usuarioBean.usuarios.stream().filter(u -> u.rol != null and u.rol.name().toUpperCase().contains('ADMIN')).count() : 0}" />
                         </span>
@@ -168,7 +168,7 @@
             <div class="col-6 col-lg-3">
                 <div class="custom-card card border-0 h-100">
                     <div class="card-body p-3">
-                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">VENDEDORES</small>
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['usuario.kpiVendedores']}</small>
                         <span class="fw-bold fs-5">
                             <h:outputText value="#{not empty usuarioBean.usuarios ? usuarioBean.usuarios.stream().filter(u -> u.rol != null and u.rol.name().toUpperCase().contains('VENDEDOR')).count() : 0}" />
                         </span>
@@ -178,7 +178,7 @@
             <div class="col-6 col-lg-3">
                 <div class="custom-card card border-0 h-100">
                     <div class="card-body p-3">
-                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">CAJEROS</small>
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['usuario.kpiCajeros']}</small>
                         <span class="fw-bold fs-5">
                             <h:outputText value="#{not empty usuarioBean.usuarios ? usuarioBean.usuarios.stream().filter(u -> u.rol != null and u.rol.name().toUpperCase().contains('CAJERO')).count() : 0}" />
                         </span>
@@ -191,12 +191,12 @@
         <div class="custom-card card border-0 mb-4 p-3">
             <h:form id="formBuscarUsuarios" prependId="false" styleClass="row g-3 align-items-end">
                 <div class="col-md-8">
-                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">BUSCAR</label>
+                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['usuario.labelBuscar']}</label>
                     <div class="input-group">
                         <h:inputText id="txtBuscarUsuario"
                                      value="#{usuarioBean.criterio}"
                                      styleClass="form-control"
-                                     pt:placeholder="Usuario o nombre del empleado...">
+                                     pt:placeholder="#{msg['usuario.buscarPlaceholder']}">
                             <p:ajax event="keyup"
                                     delay="350"
                                     listener="#{usuarioBean.cargarUsuarios}"
@@ -214,14 +214,14 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ROL</label>
+                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['usuario.labelRol']}</label>
                     <h:selectOneMenu id="filtroRolUsuario"
                                      value="#{usuarioBean.rol}"
                                      styleClass="form-select">
-                        <f:selectItem itemValue="" itemLabel="Todos" />
-                        <f:selectItem itemValue="ADMINISTRADOR" itemLabel="Administrador" />
-                        <f:selectItem itemValue="VENDEDOR" itemLabel="Vendedor" />
-                        <f:selectItem itemValue="CAJERO" itemLabel="Cajero" />
+                        <f:selectItem itemValue="" itemLabel="#{msg['usuario.todos']}" />
+                        <f:selectItem itemValue="ADMINISTRADOR" itemLabel="#{msg['usuario.rolAdministrador']}" />
+                        <f:selectItem itemValue="VENDEDOR" itemLabel="#{msg['usuario.rolVendedor']}" />
+                        <f:selectItem itemValue="CAJERO" itemLabel="#{msg['usuario.rolCajero']}" />
                         <p:ajax event="change"
                                 listener="#{usuarioBean.cargarUsuarios}"
                                 update=":panelKpisUsuarios :panelTablaUsuarios" />
@@ -238,10 +238,10 @@
                         <table class="table custom-table table-hover align-middle mb-0">
                             <thead>
                             <tr>
-                                <th>USUARIO</th>
-                                <th>EMPLEADO ASOCIADO</th>
-                                <th>ROL</th>
-                                <th class="text-end">ACCIONES</th>
+                                <th>#{msg['usuario.colUsuario']}</th>
+                                <th>#{msg['usuario.colEmpleadoAsociado']}</th>
+                                <th>#{msg['usuario.colRol']}</th>
+                                <th class="text-end">#{msg['usuario.colAcciones']}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -249,7 +249,7 @@
                                 <ui:param name="username" value="#{u.nombreUsuario}" />
                                 <ui:param name="iniciales" value="#{not empty username and username.length() ge 2 ? username.substring(0, 2).toUpperCase() : 'US'}" />
 
-                                <ui:param name="rolName" value="#{u.rol != null ? u.rol.name() : 'SIN ROL'}" />
+                                <ui:param name="rolName" value="#{u.rol != null ? u.rol.name() : msg['usuario.sinRol']}" />
                                 <ui:param name="rolUpper" value="#{rolName.toUpperCase()}" />
                                 <ui:param name="badgeBg"
                                           value="#{rolUpper.contains('ADMIN') ? 'var(--primary-custom)' : (rolUpper.contains('CAJERO') ? '#eab308' : '#4b5563')}" />
@@ -266,7 +266,7 @@
                                             #{u.empleado.nombre} #{u.empleado.apellido}
                                         </h:panelGroup>
                                         <h:panelGroup rendered="#{empty u.empleado}">
-                                            Sin empleado asociado
+                                            #{msg['usuario.sinEmpleadoAsociado']}
                                         </h:panelGroup>
                                     </td>
                                     <td>
@@ -277,7 +277,7 @@
                                                 jsf:id="btnEditarUsuario"
                                                 jsf:action="#{usuarioBean.prepararEdicion(u)}"
                                                 class="btn btn-link text-primary-custom p-0 me-2"
-                                                title="Editar">
+                                                title="#{msg['usuario.editar']}">
                                             <p:ajax event="click"
                                                     process="@this"
                                                     update=":formEditarUsuario"
@@ -289,7 +289,7 @@
                                                 jsf:id="btnEliminarUsuario"
                                                 jsf:action="#{usuarioBean.prepararEdicion(u)}"
                                                 class="btn btn-link text-danger p-0 border-0 bg-transparent"
-                                                title="Eliminar">
+                                                title="#{msg['usuario.eliminar']}">
                                             <p:ajax event="click"
                                                     process="@this"
                                                     update=":formEliminarUsuario"
@@ -303,7 +303,7 @@
                             <h:panelGroup rendered="#{empty usuarioBean.usuarios}">
                                 <tr>
                                     <td colspan="4" class="text-center text-muted py-4">
-                                        No hay usuarios registrados todavía o no coinciden con la búsqueda.
+                                        #{msg['usuario.sinRegistros']}
                                     </td>
                                 </tr>
                             </h:panelGroup>
@@ -327,59 +327,59 @@
             <h:form id="formNuevoUsuario" prependId="false">
                 <div class="modal-content custom-card border-0 modal-usr-box">
                     <div class="modal-usr-header">
-                        <h5 class="modal-title fw-bold title-font mb-0">Nuevo usuario</h5>
+                        <h5 class="modal-title fw-bold title-font mb-0">#{msg['usuario.modalNuevoTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['usuario.cerrar']}"
                                 onclick="PF('nuevoUsuarioModal').hide();"></button>
                     </div>
 
                     <div class="modal-usr-scroll">
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">EMPLEADO ASOCIADO</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['usuario.labelEmpleadoAsociado']}</label>
                             <h:selectOneMenu id="nuIdEmpleado"
                                              value="#{usuarioBean.idEmpleado}"
                                              styleClass="form-select"
                                              required="true">
-                                <f:selectItem itemValue="#{null}" itemLabel="Selecciona un empleado..." noSelectionOption="true" />
+                                <f:selectItem itemValue="#{null}" itemLabel="#{msg['usuario.seleccionaEmpleado']}" noSelectionOption="true" />
                                 <f:selectItems value="#{usuarioBean.empleados}"
                                                var="emp"
                                                itemValue="#{emp.idEmpleado}"
-                                               itemLabel="#{emp.nombre} #{emp.apellido} (Doc: #{emp.numeroDocumento})" />
+                                               itemLabel="#{emp.nombre} #{emp.apellido} (#{msg['usuario.docAbrev']}: #{emp.numeroDocumento})" />
                             </h:selectOneMenu>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE DE USUARIO</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['usuario.labelNombreUsuario']}</label>
                             <h:inputText id="nuNombreUsuario"
                                          value="#{usuarioBean.nombreUsuario}"
                                          styleClass="form-control"
-                                         pt:placeholder="Ej: rosa.f"
+                                         pt:placeholder="#{msg['usuario.placeholderNombreUsuario']}"
                                          required="true" />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ROL</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['usuario.labelRol']}</label>
                             <h:selectOneMenu id="nuRol"
                                              value="#{usuarioBean.rol}"
                                              styleClass="form-select"
                                              required="true">
-                                <f:selectItem itemValue="#{null}" itemLabel="Selecciona un rol..." noSelectionOption="true" />
-                                <f:selectItem itemValue="ADMINISTRADOR" itemLabel="Administrador" />
-                                <f:selectItem itemValue="VENDEDOR" itemLabel="Vendedor" />
-                                <f:selectItem itemValue="CAJERO" itemLabel="Cajero" />
+                                <f:selectItem itemValue="#{null}" itemLabel="#{msg['usuario.seleccionaRol']}" noSelectionOption="true" />
+                                <f:selectItem itemValue="ADMINISTRADOR" itemLabel="#{msg['usuario.rolAdministrador']}" />
+                                <f:selectItem itemValue="VENDEDOR" itemLabel="#{msg['usuario.rolVendedor']}" />
+                                <f:selectItem itemValue="CAJERO" itemLabel="#{msg['usuario.rolCajero']}" />
                             </h:selectOneMenu>
                         </div>
                         <div class="mb-0">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CONTRASEÑA</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['usuario.labelContrasena']}</label>
                             <div class="input-group">
                                 <h:inputSecret id="nuNuevaPassword"
                                                value="#{usuarioBean.password}"
                                                styleClass="form-control"
-                                               pt:placeholder="Mínimo 8 caracteres"
+                                               pt:placeholder="#{msg['usuario.placeholderContrasena']}"
                                                required="true" />
                                 <button type="button"
                                         class="btn btn-outline-secondary btn-toggle-pass"
                                         data-target="nuNuevaPassword"
-                                        title="Mostrar/ocultar">
+                                        title="#{msg['usuario.mostrarOcultar']}">
                                     <i class="bi bi-eye"></i>
                                 </button>
                             </div>
@@ -390,7 +390,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold"
                                 onclick="PF('nuevoUsuarioModal').hide();">
-                            Cancelar
+                            #{msg['usuario.cancelar']}
                         </button>
                         <button type="button"
                                 jsf:id="btnCrearUsuario"
@@ -400,7 +400,7 @@
                                     process="@form"
                                     update=":panelKpisUsuarios :panelTablaUsuarios :formNuevoUsuario :growlUsuarios"
                                     oncomplete="if (!args.validationFailed) { PF('nuevoUsuarioModal').hide(); }" />
-                            <i class="bi bi-check2-circle"></i> Crear usuario
+                            <i class="bi bi-check2-circle"></i> #{msg['usuario.crearUsuario']}
                         </button>
                     </div>
                 </div>
@@ -421,33 +421,33 @@
                 <div class="modal-content custom-card border-0 modal-usr-box">
                     <div class="modal-usr-header">
                         <div>
-                            <h5 class="modal-title fw-bold title-font mb-0">Editar usuario</h5>
-                            <small class="text-muted">Modifica los datos de: #{usuarioBean.nombreUsuario}</small>
+                            <h5 class="modal-title fw-bold title-font mb-0">#{msg['usuario.modalEditarTitulo']}</h5>
+                            <small class="text-muted">#{msg['usuario.modalEditarSubtitulo']}: #{usuarioBean.nombreUsuario}</small>
                         </div>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['usuario.cerrar']}"
                                 onclick="PF('editarUsuarioModal').hide();"></button>
                     </div>
 
                     <div class="modal-usr-scroll">
                         <h:inputHidden id="euIdUsuario" value="#{usuarioBean.idUsuario}" />
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">EMPLEADO ASOCIADO</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['usuario.labelEmpleadoAsociado']}</label>
                             <h:selectOneMenu id="euIdEmpleado"
                                              value="#{usuarioBean.idEmpleado}"
                                              styleClass="form-select"
                                              required="true">
-                                <f:selectItem itemValue="#{null}" itemLabel="Selecciona un empleado..." noSelectionOption="true" />
+                                <f:selectItem itemValue="#{null}" itemLabel="#{msg['usuario.seleccionaEmpleado']}" noSelectionOption="true" />
                                 <f:selectItems value="#{usuarioBean.empleados}"
                                                var="emp"
                                                itemValue="#{emp.idEmpleado}"
-                                               itemLabel="#{emp.nombre} #{emp.apellido} (Doc: #{emp.numeroDocumento})" />
+                                               itemLabel="#{emp.nombre} #{emp.apellido} (#{msg['usuario.docAbrev']}: #{emp.numeroDocumento})" />
                             </h:selectOneMenu>
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE DE USUARIO</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['usuario.labelNombreUsuario']}</label>
                             <h:inputText id="euNombreUsuario"
                                          value="#{usuarioBean.nombreUsuario}"
                                          styleClass="form-control"
@@ -455,20 +455,20 @@
                         </div>
 
                         <div class="mb-4">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ROL</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['usuario.labelRol']}</label>
                             <h:selectOneMenu id="euRol"
                                              value="#{usuarioBean.rol}"
                                              styleClass="form-select"
                                              required="true">
-                                <f:selectItem itemValue="ADMINISTRADOR" itemLabel="Administrador" />
-                                <f:selectItem itemValue="VENDEDOR" itemLabel="Vendedor" />
-                                <f:selectItem itemValue="CAJERO" itemLabel="Cajero" />
+                                <f:selectItem itemValue="ADMINISTRADOR" itemLabel="#{msg['usuario.rolAdministrador']}" />
+                                <f:selectItem itemValue="VENDEDOR" itemLabel="#{msg['usuario.rolVendedor']}" />
+                                <f:selectItem itemValue="CAJERO" itemLabel="#{msg['usuario.rolCajero']}" />
                             </h:selectOneMenu>
                         </div>
 
                         <hr style="border-color: var(--border-color);" />
 
-                        <label class="form-label text-muted fw-bold mb-2" style="font-size: 0.75rem;">CONTRASEÑA</label>
+                        <label class="form-label text-muted fw-bold mb-2" style="font-size: 0.75rem;">#{msg['usuario.labelContrasena']}</label>
                         <div class="input-group">
                             <h:inputSecret id="euPassword"
                                            value="#{usuarioBean.password}"
@@ -478,7 +478,7 @@
                             <button type="button"
                                     class="btn btn-outline-secondary btn-toggle-pass"
                                     data-target="euPassword"
-                                    title="Mostrar/ocultar">
+                                    title="#{msg['usuario.mostrarOcultar']}">
                                 <i class="bi bi-eye"></i>
                             </button>
                         </div>
@@ -488,7 +488,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold me-auto"
                                 onclick="PF('editarUsuarioModal').hide();">
-                            Cancelar
+                            #{msg['usuario.cancelar']}
                         </button>
                         <button type="button"
                                 jsf:id="btnActualizarUsuario"
@@ -498,7 +498,7 @@
                                     process="@form"
                                     update=":panelKpisUsuarios :panelTablaUsuarios :growlUsuarios"
                                     oncomplete="if (!args.validationFailed) { PF('editarUsuarioModal').hide(); }" />
-                            <i class="bi bi-check2-circle"></i> Guardar cambios
+                            <i class="bi bi-check2-circle"></i> #{msg['usuario.guardarCambios']}
                         </button>
                     </div>
                 </div>
@@ -521,16 +521,16 @@
                         <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:60px;height:60px;background:rgba(220,53,69,.1);">
                             <i class="bi bi-trash text-danger fs-4"></i>
                         </div>
-                        <h5 class="fw-bold title-font">¿Eliminar usuario?</h5>
+                        <h5 class="fw-bold title-font">#{msg['usuario.modalEliminarPregunta']}</h5>
                         <p class="text-muted mb-4">
-                            Estás a punto de eliminar al usuario <strong>#{usuarioBean.nombreUsuario}</strong>.
-                            Esta operación es permanente y no se puede deshacer.
+                            #{msg['usuario.modalEliminarParte1']} <strong>#{usuarioBean.nombreUsuario}</strong>.
+                            #{msg['usuario.modalEliminarParte2']}
                         </p>
                         <div class="d-flex justify-content-center gap-2">
                             <button type="button"
                                     class="btn btn-outline-secondary"
                                     onclick="PF('eliminarUsuarioModal').hide();">
-                                Cancelar
+                                #{msg['usuario.cancelar']}
                             </button>
                             <button type="button"
                                     jsf:id="btnConfirmarEliminarUsuario"
@@ -540,7 +540,7 @@
                                         process="@this"
                                         update=":panelKpisUsuarios :panelTablaUsuarios :growlUsuarios"
                                         oncomplete="PF('eliminarUsuarioModal').hide();" />
-                                <i class="bi bi-trash me-1"></i> Eliminar
+                                <i class="bi bi-trash me-1"></i> #{msg['usuario.eliminar']}
                             </button>
                         </div>
                     </div>
@@ -549,5 +549,27 @@
         </p:dialog>
 
     </section>
+
+    <script type="text/javascript">
+        //<![CDATA[
+        document.addEventListener("click", function (e) {
+            const btn = e.target ? e.target.closest(".btn-toggle-pass") : null;
+            if (!btn) return;
+
+            const targetId = btn.getAttribute("data-target");
+            const input = targetId ? document.getElementById(targetId) : null;
+            if (!input) return;
+
+            const isPassword = input.getAttribute("type") === "password";
+            input.setAttribute("type", isPassword ? "text" : "password");
+
+            const icon = btn.querySelector("i");
+            if (icon) {
+                icon.classList.toggle("bi-eye", !isPassword);
+                icon.classList.toggle("bi-eye-slash", isPassword);
+            }
+        });
+        //]]>
+    </script>
 
 </ui:composition>

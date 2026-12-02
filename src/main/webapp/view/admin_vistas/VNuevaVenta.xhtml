@@ -124,8 +124,8 @@
              class="view-section #{vistaActiva eq 'nueva-venta' or param.vistaActiva eq 'nueva-venta' or param.view eq 'nueva-venta' or (empty vistaActiva and empty param.vistaActiva and empty param.view and ventaBean.vistaActiva eq 'nueva-venta') ? 'active' : ''}">
 
         <div class="mb-4">
-            <h3 class="fw-bold title-font mb-1">Nueva Venta</h3>
-            <p class="text-muted">Registra una nueva venta y agrega los productos al carrito.</p>
+            <h3 class="fw-bold title-font mb-1">#{msg['nuevaVenta.titulo']}</h3>
+            <p class="text-muted">#{msg['nuevaVenta.subtitulo']}</p>
         </div>
 
         <h:form id="formNuevaVenta" prependId="false">
@@ -135,21 +135,21 @@
                     <!-- DATOS DE LA VENTA -->
                     <div class="custom-card card border-0 mb-4">
                         <div class="card-body p-4">
-                            <h5 class="fw-bold mb-4 title-font">Datos de la venta</h5>
+                            <h5 class="fw-bold mb-4 title-font">#{msg['nuevaVenta.datosVenta']}</h5>
                             <div class="row g-3">
                                 <div class="col-md-7">
-                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CLIENTE</label>
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['nuevaVenta.labelCliente']}</label>
                                     <div class="position-relative">
                                         <div class="input-group">
                                             <h:inputText id="clienteBuscador"
                                                          value="#{ventaBean.cliente}"
                                                          styleClass="form-control"
-                                                         pt:placeholder="Buscar cliente por nombre o DNI..."
+                                                         pt:placeholder="#{msg['nuevaVenta.buscarClientePlaceholder']}"
                                                          autocomplete="off" />
                                             <button type="button"
                                                     id="btnNuevoCliente"
                                                     class="btn btn-outline-secondary"
-                                                    title="Registrar cliente nuevo"
+                                                    title="#{msg['nuevaVenta.registrarClienteTooltip']}"
                                                     onclick="PF('nuevoClienteVentaModal').show();">
                                                 <i class="bi bi-person-plus"></i>
                                             </button>
@@ -158,20 +158,20 @@
                                     </div>
                                 </div>
                                 <div class="col-md-2">
-                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">COMPROBANTE</label>
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['nuevaVenta.labelComprobante']}</label>
                                     <h:selectOneMenu id="ventaComprobante"
                                                      value="#{ventaBean.comprobante}"
                                                      styleClass="form-select">
-                                        <f:selectItem itemValue="Boleta" itemLabel="Boleta" />
-                                        <f:selectItem itemValue="Factura" itemLabel="Factura" />
+                                        <f:selectItem itemValue="Boleta" itemLabel="#{msg['nuevaVenta.boleta']}" />
+                                        <f:selectItem itemValue="Factura" itemLabel="#{msg['nuevaVenta.factura']}" />
                                     </h:selectOneMenu>
                                 </div>
                                 <div class="col-md-3">
-                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">SEDE</label>
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['nuevaVenta.labelSede']}</label>
                                     <div class="locked-field">
                                         <i class="bi bi-geo-alt-fill text-primary-custom"></i>
-                                        <span id="ventaSedeFija">Sede Central</span>
-                                        <i class="bi bi-lock-fill locked-icon" title="La sede se toma de tu sesión activa"></i>
+                                        <span id="ventaSedeFija">#{msg['nuevaVenta.sedeCentral']}</span>
+                                        <i class="bi bi-lock-fill locked-icon" title="#{msg['nuevaVenta.sedeTooltip']}"></i>
                                     </div>
                                 </div>
                             </div>
@@ -181,7 +181,7 @@
                     <!-- BUSCAR Y AGREGAR PRODUCTO -->
                     <div class="custom-card card border-0 mb-4">
                         <div class="card-body p-4">
-                            <h5 class="fw-bold mb-3 title-font">Agregar producto</h5>
+                            <h5 class="fw-bold mb-3 title-font">#{msg['nuevaVenta.agregarProducto']}</h5>
                             <div class="position-relative mb-3">
                                 <div class="input-group">
                                     <span class="input-group-text bg-transparent" style="border-color: var(--input-border);">
@@ -190,12 +190,12 @@
                                     <input type="text"
                                            id="productoBuscador"
                                            class="form-control"
-                                           placeholder="Busca por nombre o código de barras..."
+                                           placeholder="#{msg['nuevaVenta.buscarProductoPlaceholder']}"
                                            autocomplete="off" />
                                 </div>
                             </div>
                             <div id="productoVacioMensaje" class="text-center text-muted py-4">
-                                <i class="bi bi-search fs-3 d-block mb-2"></i> Busca un producto arriba para ver sus precios y agregarlo.
+                                <i class="bi bi-search fs-3 d-block mb-2"></i> #{msg['nuevaVenta.buscarProductoVacio']}
                             </div>
                         </div>
                     </div>
@@ -203,23 +203,23 @@
                     <!-- CARRITO -->
                     <div class="custom-card card border-0">
                         <div class="card-body p-4">
-                            <h5 class="fw-bold mb-4 title-font">Productos agregados</h5>
+                            <h5 class="fw-bold mb-4 title-font">#{msg['nuevaVenta.productosAgregados']}</h5>
                             <div class="table-responsive">
                                 <table class="table custom-table align-middle mb-0">
                                     <thead>
                                     <tr>
-                                        <th>PRODUCTO</th>
-                                        <th>CANTIDAD</th>
-                                        <th>TARIFA</th>
-                                        <th>PRECIO UNIT.</th>
-                                        <th>SUBTOTAL</th>
-                                        <th class="text-end">ACCIÓN</th>
+                                        <th>#{msg['nuevaVenta.colProducto']}</th>
+                                        <th>#{msg['nuevaVenta.colCantidad']}</th>
+                                        <th>#{msg['nuevaVenta.colTarifa']}</th>
+                                        <th>#{msg['nuevaVenta.colPrecioUnit']}</th>
+                                        <th>#{msg['nuevaVenta.colSubtotal']}</th>
+                                        <th class="text-end">#{msg['nuevaVenta.colAccion']}</th>
                                     </tr>
                                     </thead>
                                     <tbody>
                                     <tr>
                                         <td colspan="6" class="text-center text-muted py-4">
-                                            Aún no agregaste productos a esta venta.
+                                            #{msg['nuevaVenta.sinProductos']}
                                         </td>
                                     </tr>
                                     </tbody>
@@ -233,22 +233,22 @@
                 <div class="col-lg-4">
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-4 d-flex flex-column">
-                            <h5 class="fw-bold mb-4 title-font">Resumen</h5>
+                            <h5 class="fw-bold mb-4 title-font">#{msg['nuevaVenta.resumen']}</h5>
                             <div class="d-flex justify-content-between mb-2">
-                                <span class="text-muted">Items</span>
+                                <span class="text-muted">#{msg['nuevaVenta.items']}</span>
                                 <span class="fw-semibold">0</span>
                             </div>
                             <div class="d-flex justify-content-between mb-2">
-                                <span class="text-muted">Subtotal</span>
+                                <span class="text-muted">#{msg['nuevaVenta.subtotal']}</span>
                                 <span class="fw-semibold">S/ 0.00</span>
                             </div>
                             <div class="d-flex justify-content-between mb-3">
-                                <span class="text-muted">Ahorro por mayoreo</span>
+                                <span class="text-muted">#{msg['nuevaVenta.ahorroMayoreo']}</span>
                                 <span class="fw-semibold" style="color:#22c55e;">S/ 0.00</span>
                             </div>
                             <hr style="border-color: var(--border-color);" />
                             <div class="d-flex justify-content-between mb-4">
-                                <span class="fw-bold title-font">Total a pagar</span>
+                                <span class="fw-bold title-font">#{msg['nuevaVenta.totalPagar']}</span>
                                 <span class="fw-bold title-font fs-4 text-primary-custom">S/ 0.00</span>
                             </div>
 
@@ -256,7 +256,7 @@
                                     jsf:id="btnRegistrarVenta"
                                     jsf:action="#{ventaBean.registrarVenta}"
                                     class="btn btn-primary-custom fw-bold mt-auto">
-                                <i class="bi bi-check2-circle"></i> Registrar venta
+                                <i class="bi bi-check2-circle"></i> #{msg['nuevaVenta.registrarVenta']}
                             </button>
                         </div>
                     </div>
@@ -278,30 +278,30 @@
             <h:form id="formNuevoClienteVenta" prependId="false">
                 <div class="modal-content custom-card border-0 modal-nv-box">
                     <div class="modal-nv-header">
-                        <h5 class="modal-title fw-bold title-font mb-0">Registrar cliente</h5>
+                        <h5 class="modal-title fw-bold title-font mb-0">#{msg['nuevaVenta.modalClienteTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['nuevaVenta.cerrar']}"
                                 onclick="PF('nuevoClienteVentaModal').hide();"></button>
                     </div>
                     <div class="modal-nv-scroll">
                         <div class="row g-3">
                             <div class="col-md-5">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DOCUMENTO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['nuevaVenta.labelDocumento']}</label>
                                 <input type="text"
                                        id="nvClienteDocumento"
                                        class="form-control"
-                                       placeholder="DNI o RUC" />
+                                       placeholder="#{msg['nuevaVenta.placeholderDocumento']}" />
                             </div>
                             <div class="col-md-7">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE / RAZÓN SOCIAL</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['nuevaVenta.labelNombreRazon']}</label>
                                 <input type="text"
                                        id="nvClienteNombre"
                                        class="form-control"
-                                       placeholder="Nombre completo" />
+                                       placeholder="#{msg['nuevaVenta.placeholderNombre']}" />
                             </div>
                             <div class="col-md-12">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['nuevaVenta.labelTelefono']}</label>
                                 <input type="text"
                                        id="nvClienteTelefono"
                                        class="form-control"
@@ -313,12 +313,12 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold"
                                 onclick="PF('nuevoClienteVentaModal').hide();">
-                            Cancelar
+                            #{msg['nuevaVenta.cancelar']}
                         </button>
                         <button type="button"
                                 class="btn btn-primary-custom fw-bold"
                                 onclick="usarClienteEnNuevaVenta();">
-                            <i class="bi bi-check2-circle"></i> Guardar y usar
+                            <i class="bi bi-check2-circle"></i> #{msg['nuevaVenta.guardarUsar']}
                         </button>
                     </div>
                 </div>

@@ -227,15 +227,15 @@
         <h:form id="formMisVentas" prependId="false">
 
             <div class="mb-4">
-                <h3 class="fw-bold title-font mb-1" style="color: var(--text-color);">Mis Ventas</h3>
-                <p class="mb-0" style="color: var(--text-color); opacity: 0.75;">Historial de ventas realizadas por ti.</p>
+                <h3 class="fw-bold title-font mb-1" style="color: var(--text-color);">#{msg['misVentas.titulo']}</h3>
+                <p class="mb-0" style="color: var(--text-color); opacity: 0.75;">#{msg['misVentas.subtitulo']}</p>
             </div>
 
             <!-- RESUMEN DEL DÍA -->
             <div class="custom-card card border-0 mb-4">
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                        <h5 class="fw-bold title-font mb-0" style="color: var(--text-color);">Resumen del día</h5>
+                        <h5 class="fw-bold title-font mb-0" style="color: var(--text-color);">#{msg['misVentas.resumenDia']}</h5>
                         <span id="misVentasFechaHoy" class="badge bg-pink-light text-primary-custom fw-semibold">
                             #{ventaBean.fechaHoyStr}
                         </span>
@@ -243,7 +243,7 @@
 
                     <div class="row g-3">
                         <div class="col-6 col-md-4 col-lg-2">
-                            <small class="fw-bold d-block mb-1" style="font-size: 0.65rem; color: var(--text-color); opacity: 0.7;">TOTAL DEL DÍA</small>
+                            <small class="fw-bold d-block mb-1" style="font-size: 0.65rem; color: var(--text-color); opacity: 0.7;">#{msg['misVentas.totalDia']}</small>
                             <span id="misVentasTotalHoy" class="fw-bold fs-5 text-primary-custom">
                                 S/ <h:outputText value="#{ventaBean.totalDia}"><f:convertNumber pattern="0.00" locale="en_US" /></h:outputText>
                             </span>
@@ -260,7 +260,7 @@
                             <h:inputText id="buscadorMisVentas"
                                          value="#{ventaBean.criterioMisVentas}"
                                          styleClass="form-control"
-                                         pt:placeholder="Buscar por cliente o comprobante..."
+                                         pt:placeholder="#{msg['misVentas.buscarPlaceholder']}"
                                          onkeypress="if (event.keyCode === 13) { document.getElementById('btnBuscarMisVentas').click(); return false; }">
                                 <p:ajax event="keyup"
                                         delay="300"
@@ -284,7 +284,7 @@
                                 jsf:id="btnExportarCsvMisVentas"
                                 jsf:action="#{ventaBean.exportarCsvMisVentas}"
                                 class="btn btn-outline-secondary btn-sm fw-semibold">
-                            <i class="bi bi-download"></i> Exportar CSV
+                            <i class="bi bi-download"></i> #{msg['misVentas.exportarCsv']}
                         </button>
                     </div>
 
@@ -293,13 +293,13 @@
                         <table class="table custom-table table-hover align-middle text-nowrap mb-0">
                             <thead>
                             <tr>
-                                <th>FECHA Y HORA</th>
-                                <th>COMPROBANTE</th>
-                                <th>CLIENTE</th>
-                                <th>SEDE</th>
-                                <th>TOTAL</th>
-                                <th>ESTADO</th>
-                                <th class="text-end">ACCIÓN</th>
+                                <th>#{msg['misVentas.colFechaHora']}</th>
+                                <th>#{msg['misVentas.colComprobante']}</th>
+                                <th>#{msg['misVentas.colCliente']}</th>
+                                <th>#{msg['misVentas.colSede']}</th>
+                                <th>#{msg['misVentas.colTotal']}</th>
+                                <th>#{msg['misVentas.colEstado']}</th>
+                                <th class="text-end">#{msg['misVentas.colAccion']}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -307,7 +307,7 @@
                                 <tr>
                                     <td>#{not empty v.fechaHora ? v.fechaHora : '-'}</td>
                                     <td class="text-primary-custom fw-bold">#{v.comprobante}</td>
-                                    <td>#{not empty v.cliente ? v.cliente : 'Cliente General'}</td>
+                                    <td>#{not empty v.cliente ? v.cliente : msg['misVentas.clienteGeneral']}</td>
                                     <td>#{not empty v.sede ? v.sede : '-'}</td>
                                     <td class="fw-bold">
                                         S/ <h:outputText value="#{v.total}"><f:convertNumber pattern="0.00" locale="en_US" /></h:outputText>
@@ -315,13 +315,13 @@
                                     <td>
                                         <span class="badge"
                                               style="background-color: #{'Pagado'.equalsIgnoreCase(v.estado) ? '#22c55e' : '#eab308'}; color: #ffffff !important;">
-                                            #{not empty v.estado ? v.estado : 'PAGADO'}
+                                            #{not empty v.estado ? v.estado : msg['misVentas.estadoPagado']}
                                         </span>
                                     </td>
                                     <td class="text-end">
                                         <button type="button"
                                                 class="btn btn-link text-primary-custom p-0"
-                                                title="Ver detalle"
+                                                title="#{msg['misVentas.verDetalle']}"
                                                 onclick="PF('verVentaModal_#{loop.index}').show();">
                                             <i class="bi bi-eye fs-5"></i>
                                         </button>
@@ -332,7 +332,7 @@
                             <h:panelGroup rendered="#{empty ventaBean.misVentasList}">
                                 <tr>
                                     <td colspan="7" class="text-center py-4" style="color: var(--text-color); opacity: 0.75;">
-                                        No se encontraron ventas registradas.
+                                        #{msg['misVentas.sinRegistros']}
                                     </td>
                                 </tr>
                             </h:panelGroup>
@@ -361,63 +361,63 @@
 
                         <div class="modal-mv-header">
                             <div>
-                                <h5 class="modal-title fw-bold title-font">Detalle de Venta</h5>
+                                <h5 class="modal-title fw-bold title-font">#{msg['misVentas.modalTitulo']}</h5>
                                 <span class="text-primary-custom fw-bold" style="font-size: 0.9rem;">#{v.comprobante}</span>
                             </div>
                             <button type="button"
                                     class="btn-close"
-                                    aria-label="Cerrar"
+                                    aria-label="#{msg['misVentas.cerrar']}"
                                     onclick="PF('verVentaModal_#{loop.index}').hide();"></button>
                         </div>
 
                         <div class="modal-mv-scroll">
                             <div class="row g-4 mb-4">
                                 <div class="col-6 col-sm-4">
-                                    <span class="modal-mv-label">Comprobante</span>
+                                    <span class="modal-mv-label">#{msg['misVentas.modalComprobante']}</span>
                                     <span class="modal-mv-value fw-bold">#{v.comprobante}</span>
                                 </div>
 
                                 <div class="col-6 col-sm-4">
-                                    <span class="modal-mv-label">Fecha y Hora</span>
+                                    <span class="modal-mv-label">#{msg['misVentas.modalFechaHora']}</span>
                                     <span class="modal-mv-value">#{not empty v.fechaHora ? v.fechaHora : '-'}</span>
                                 </div>
 
                                 <div class="col-12 col-sm-4">
-                                    <span class="modal-mv-label">Estado</span>
+                                    <span class="modal-mv-label">#{msg['misVentas.modalEstado']}</span>
                                     <span class="badge px-2 py-1"
                                           style="background-color: #{'Pagado'.equalsIgnoreCase(v.estado) ? '#22c55e' : '#eab308'}; color: #ffffff !important;">
-                                        #{not empty v.estado ? v.estado : 'PAGADO'}
+                                        #{not empty v.estado ? v.estado : msg['misVentas.estadoPagado']}
                                     </span>
                                 </div>
 
                                 <div class="col-12 col-sm-6">
-                                    <span class="modal-mv-label">Cliente</span>
-                                    <span class="modal-mv-value">#{not empty v.cliente ? v.cliente : 'Cliente General'}</span>
+                                    <span class="modal-mv-label">#{msg['misVentas.modalCliente']}</span>
+                                    <span class="modal-mv-value">#{not empty v.cliente ? v.cliente : msg['misVentas.clienteGeneral']}</span>
                                 </div>
 
                                 <div class="col-12 col-sm-6">
-                                    <span class="modal-mv-label">Sede</span>
+                                    <span class="modal-mv-label">#{msg['misVentas.modalSede']}</span>
                                     <span class="modal-mv-value">#{not empty v.sede ? v.sede : '-'}</span>
                                 </div>
                             </div>
 
                             <div class="modal-mv-summary-box">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span style="font-size: 0.9rem; opacity: 0.85;">Subtotal:</span>
+                                    <span style="font-size: 0.9rem; opacity: 0.85;">#{msg['misVentas.modalSubtotal']}</span>
                                     <span class="fw-semibold">
                                         S/ <h:outputText value="#{v.subtotal}"><f:convertNumber pattern="0.00" locale="en_US" /></h:outputText>
                                     </span>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center pb-3 mb-3"
                                      style="border-bottom: 1px solid var(--border-color);">
-                                    <span style="font-size: 0.9rem; opacity: 0.85;">Descuento / Ahorro:</span>
+                                    <span style="font-size: 0.9rem; opacity: 0.85;">#{msg['misVentas.modalDescuento']}</span>
                                     <span class="fw-semibold">
                                         S/ <h:outputText value="#{v.ahorro}"><f:convertNumber pattern="0.00" locale="en_US" /></h:outputText>
                                     </span>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center">
                                     <span class="fw-bold" style="font-size: 0.85rem;">
-                                        TOTAL PAGADO
+                                        #{msg['misVentas.modalTotalPagado']}
                                     </span>
                                     <span class="fw-bold fs-4 text-primary-custom">
                                         S/ <h:outputText value="#{v.total}"><f:convertNumber pattern="0.00" locale="en_US" /></h:outputText>
@@ -430,7 +430,7 @@
                             <button type="button"
                                     class="btn btn-primary-custom fw-bold"
                                     onclick="PF('verVentaModal_#{loop.index}').hide();">
-                                Cerrar
+                                #{msg['misVentas.cerrar']}
                             </button>
                         </div>
 

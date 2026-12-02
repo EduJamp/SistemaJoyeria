@@ -131,8 +131,8 @@
         <!-- ENCABEZADO -->
         <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
             <div>
-                <h3 class="fw-bold title-font mb-1">Empleados</h3>
-                <p class="text-muted mb-0">Administración de colaboradores</p>
+                <h3 class="fw-bold title-font mb-1">#{msg['empleado.titulo']}</h3>
+                <p class="text-muted mb-0">#{msg['empleado.subtitulo']}</p>
             </div>
             <h:form id="formAbrirNuevoEmpleado" prependId="false" styleClass="m-0">
                 <button type="button"
@@ -143,7 +143,7 @@
                             process="@this"
                             update=":formNuevoEmpleado"
                             oncomplete="PF('nuevoEmpleadoModal').show();" />
-                    <i class="bi bi-plus-lg"></i> Nuevo empleado
+                    <i class="bi bi-plus-lg"></i> #{msg['empleado.btnNuevo']}
                 </button>
             </h:form>
         </div>
@@ -153,7 +153,7 @@
             <div class="col-6 col-lg-4">
                 <div class="custom-card card border-0 h-100">
                     <div class="card-body p-3">
-                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">TOTAL EMPLEADOS</small>
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['empleado.kpiTotal']}</small>
                         <span class="fw-bold fs-5">
                             <h:outputText value="#{not empty empleadoBean.empleados ? empleadoBean.empleados.size() : 0}" />
                         </span>
@@ -163,7 +163,7 @@
             <div class="col-6 col-lg-4">
                 <div class="custom-card card border-0 h-100">
                     <div class="card-body p-3">
-                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">ACTIVOS</small>
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['empleado.kpiActivos']}</small>
                         <span class="fw-bold fs-5" style="color:#22c55e;">
                             <h:outputText value="#{not empty empleadoBean.empleados ? empleadoBean.empleados.stream().filter(e -> e.fechaFin == null).count() : 0}" />
                         </span>
@@ -173,7 +173,7 @@
             <div class="col-6 col-lg-4">
                 <div class="custom-card card border-0 h-100">
                     <div class="card-body p-3">
-                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">DESACTIVADOS</small>
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['empleado.kpiDesactivados']}</small>
                         <span class="fw-bold fs-5" style="color:#eab308;">
                             <h:outputText value="#{not empty empleadoBean.empleados ? empleadoBean.empleados.stream().filter(e -> e.fechaFin != null).count() : 0}" />
                         </span>
@@ -188,7 +188,7 @@
                 <h:inputText id="txtBuscarEmpleado"
                              value="#{empleadoBean.criterio}"
                              styleClass="form-control"
-                             pt:placeholder="Buscar empleado por nombre o documento...">
+                             pt:placeholder="#{msg['empleado.buscarPlaceholder']}">
                     <p:ajax event="keyup"
                             delay="350"
                             listener="#{empleadoBean.cargarEmpleados}"
@@ -214,17 +214,17 @@
                         <table class="table custom-table table-hover align-middle mb-0 text-nowrap">
                             <thead>
                             <tr>
-                                <th>NOMBRE</th>
-                                <th>APELLIDO</th>
-                                <th>DOC.</th>
-                                <th>NÚMERO</th>
-                                <th>TELÉFONO</th>
-                                <th>DIRECCIÓN</th>
-                                <th>F. NACIMIENTO</th>
-                                <th>SALARIO</th>
-                                <th>INGRESO</th>
-                                <th>SALIDA</th>
-                                <th class="text-end">ACCIONES</th>
+                                <th>#{msg['empleado.colNombre']}</th>
+                                <th>#{msg['empleado.colApellido']}</th>
+                                <th>#{msg['empleado.colDoc']}</th>
+                                <th>#{msg['empleado.colNumero']}</th>
+                                <th>#{msg['empleado.colTelefono']}</th>
+                                <th>#{msg['empleado.colDireccion']}</th>
+                                <th>#{msg['empleado.colFechaNacimiento']}</th>
+                                <th>#{msg['empleado.colSalario']}</th>
+                                <th>#{msg['empleado.colIngreso']}</th>
+                                <th>#{msg['empleado.colSalida']}</th>
+                                <th class="text-end">#{msg['empleado.colAcciones']}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -251,7 +251,7 @@
                                                 jsf:id="btnEditarEmpleado"
                                                 jsf:action="#{empleadoBean.prepararEdicion(emp)}"
                                                 class="btn btn-link text-primary-custom p-0 me-2"
-                                                title="Editar">
+                                                title="#{msg['empleado.editar']}">
                                             <p:ajax event="click"
                                                     process="@this"
                                                     update=":formEditarEmpleado"
@@ -263,7 +263,7 @@
                                                 jsf:id="btnEliminarEmpleado"
                                                 jsf:action="#{empleadoBean.prepararEdicion(emp)}"
                                                 class="btn btn-link text-danger p-0 border-0 bg-transparent"
-                                                title="Eliminar">
+                                                title="#{msg['empleado.eliminar']}">
                                             <p:ajax event="click"
                                                     process="@this"
                                                     update=":formEliminarEmpleado"
@@ -277,7 +277,7 @@
                             <h:panelGroup rendered="#{empty empleadoBean.empleados}">
                                 <tr>
                                     <td colspan="11" class="text-center text-muted py-4">
-                                        No hay empleados registrados todavía o no coinciden con la búsqueda.
+                                        #{msg['empleado.sinRegistros']}
                                     </td>
                                 </tr>
                             </h:panelGroup>
@@ -302,63 +302,63 @@
                 <div class="modal-content custom-card border-0 modal-emp-box">
                     <div class="modal-emp-header">
                         <div>
-                            <h5 class="modal-title fw-bold title-font mb-0">Nuevo empleado</h5>
-                            <small class="text-muted">Ingresa los datos del nuevo colaborador</small>
+                            <h5 class="modal-title fw-bold title-font mb-0">#{msg['empleado.modalNuevoTitulo']}</h5>
+                            <small class="text-muted">#{msg['empleado.modalNuevoSubtitulo']}</small>
                         </div>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['empleado.cerrar']}"
                                 onclick="PF('nuevoEmpleadoModal').hide();"></button>
                     </div>
 
                     <div class="modal-emp-scroll">
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelNombre']}</label>
                                 <h:inputText id="neNombre"
                                              value="#{empleadoBean.nombre}"
                                              styleClass="form-control"
-                                             pt:placeholder="Ej: Edu Jampier"
+                                             pt:placeholder="#{msg['empleado.placeholderNombre']}"
                                              required="true" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">APELLIDO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelApellido']}</label>
                                 <h:inputText id="neApellido"
                                              value="#{empleadoBean.apellido}"
                                              styleClass="form-control"
-                                             pt:placeholder="Ej: Caceres Ruiz"
+                                             pt:placeholder="#{msg['empleado.placeholderApellido']}"
                                              required="true" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DE DOCUMENTO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelTipoDocumento']}</label>
                                 <h:selectOneMenu id="neTipoDocumento"
                                                  value="#{empleadoBean.tipoDocumento}"
                                                  styleClass="form-select"
                                                  required="true">
-                                    <f:selectItem itemValue="#{null}" itemLabel="Selecciona tipo..." noSelectionOption="true" />
+                                    <f:selectItem itemValue="#{null}" itemLabel="#{msg['empleado.seleccionaTipo']}" noSelectionOption="true" />
                                     <f:selectItem itemValue="DNI" itemLabel="DNI" />
                                     <f:selectItem itemValue="RUC" itemLabel="RUC" />
-                                    <f:selectItem itemValue="PASAPORTE" itemLabel="Pasaporte" />
+                                    <f:selectItem itemValue="PASAPORTE" itemLabel="#{msg['empleado.pasaporte']}" />
                                 </h:selectOneMenu>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NÚMERO DE DOCUMENTO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelNumeroDocumento']}</label>
                                 <h:inputText id="neNumeroDocumento"
                                              value="#{empleadoBean.numeroDocumento}"
                                              styleClass="form-control"
-                                             pt:placeholder="Ej: 45782301"
+                                             pt:placeholder="#{msg['empleado.placeholderNumeroDoc']}"
                                              required="true" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelTelefono']}</label>
                                 <h:inputText id="neTelefono"
                                              value="#{empleadoBean.telefono}"
                                              styleClass="form-control"
-                                             pt:placeholder="Ej: 987654321"
+                                             pt:placeholder="#{msg['empleado.placeholderTelefono']}"
                                              required="true" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA DE NACIMIENTO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelFechaNacimiento']}</label>
                                 <h:inputText id="neFechaNacimiento"
                                              value="#{empleadoBean.fechaNacimiento}"
                                              styleClass="form-control"
@@ -368,16 +368,16 @@
                                 </h:inputText>
                             </div>
                             <div class="col-md-12">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DIRECCIÓN</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelDireccion']}</label>
                                 <h:inputText id="neDireccion"
                                              value="#{empleadoBean.direccion}"
                                              styleClass="form-control"
-                                             pt:placeholder="Av. Los Incas 123, Ica"
+                                             pt:placeholder="#{msg['empleado.placeholderDireccion']}"
                                              required="true" />
                             </div>
                             <hr class="my-2" style="border-color: var(--border-color);" />
                             <div class="col-md-4">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">SALARIO (S/)</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelSalario']}</label>
                                 <h:inputText id="neSalario"
                                              value="#{empleadoBean.salario}"
                                              styleClass="form-control"
@@ -387,7 +387,7 @@
                                              required="true" />
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA DE INGRESO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelFechaIngreso']}</label>
                                 <h:inputText id="neFechaInicio"
                                              value="#{empleadoBean.fechaInicio}"
                                              styleClass="form-control"
@@ -397,7 +397,7 @@
                                 </h:inputText>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA DE SALIDA (OPCIONAL)</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelFechaSalida']}</label>
                                 <h:inputText id="neFechaFin"
                                              value="#{empleadoBean.fechaFin}"
                                              styleClass="form-control"
@@ -412,7 +412,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold"
                                 onclick="PF('nuevoEmpleadoModal').hide();">
-                            Cancelar
+                            #{msg['empleado.cancelar']}
                         </button>
                         <button type="button"
                                 jsf:id="btnGuardarNuevoEmpleado"
@@ -422,7 +422,7 @@
                                     process="@form"
                                     update=":panelKpisEmpleados :panelTablaEmpleados :formNuevoEmpleado :growlEmpleados"
                                     oncomplete="if (!args.validationFailed) { PF('nuevoEmpleadoModal').hide(); }" />
-                            <i class="bi bi-check2-circle"></i> Guardar empleado
+                            <i class="bi bi-check2-circle"></i> #{msg['empleado.guardarEmpleado']}
                         </button>
                     </div>
                 </div>
@@ -443,12 +443,12 @@
                 <div class="modal-content custom-card border-0 modal-emp-box">
                     <div class="modal-emp-header">
                         <div>
-                            <h5 class="modal-title fw-bold title-font mb-0">Editar empleado</h5>
-                            <small class="text-muted">Modifica la información de: #{empleadoBean.nombre}</small>
+                            <h5 class="modal-title fw-bold title-font mb-0">#{msg['empleado.modalEditarTitulo']}</h5>
+                            <small class="text-muted">#{msg['empleado.modalEditarSubtitulo']} #{empleadoBean.nombre}</small>
                         </div>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['empleado.cerrar']}"
                                 onclick="PF('editarEmpleadoModal').hide();"></button>
                     </div>
 
@@ -456,46 +456,46 @@
                         <h:inputHidden id="eeIdEmpleado" value="#{empleadoBean.idEmpleado}" />
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelNombre']}</label>
                                 <h:inputText id="eeNombre"
                                              value="#{empleadoBean.nombre}"
                                              styleClass="form-control"
                                              required="true" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">APELLIDO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelApellido']}</label>
                                 <h:inputText id="eeApellido"
                                              value="#{empleadoBean.apellido}"
                                              styleClass="form-control"
                                              required="true" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DE DOCUMENTO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelTipoDocumento']}</label>
                                 <h:selectOneMenu id="eeTipoDocumento"
                                                  value="#{empleadoBean.tipoDocumento}"
                                                  styleClass="form-select"
                                                  required="true">
                                     <f:selectItem itemValue="DNI" itemLabel="DNI" />
                                     <f:selectItem itemValue="RUC" itemLabel="RUC" />
-                                    <f:selectItem itemValue="PASAPORTE" itemLabel="Pasaporte" />
+                                    <f:selectItem itemValue="PASAPORTE" itemLabel="#{msg['empleado.pasaporte']}" />
                                 </h:selectOneMenu>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NÚMERO DE DOCUMENTO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelNumeroDocumento']}</label>
                                 <h:inputText id="eeNumeroDocumento"
                                              value="#{empleadoBean.numeroDocumento}"
                                              styleClass="form-control"
                                              required="true" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelTelefono']}</label>
                                 <h:inputText id="eeTelefono"
                                              value="#{empleadoBean.telefono}"
                                              styleClass="form-control"
                                              required="true" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA DE NACIMIENTO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelFechaNacimiento']}</label>
                                 <h:inputText id="eeFechaNacimiento"
                                              value="#{empleadoBean.fechaNacimiento}"
                                              styleClass="form-control"
@@ -504,7 +504,7 @@
                                 </h:inputText>
                             </div>
                             <div class="col-md-12">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DIRECCIÓN</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelDireccion']}</label>
                                 <h:inputText id="eeDireccion"
                                              value="#{empleadoBean.direccion}"
                                              styleClass="form-control"
@@ -512,7 +512,7 @@
                             </div>
                             <hr class="my-2" style="border-color: var(--border-color);" />
                             <div class="col-md-4">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">SALARIO (S/)</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelSalario']}</label>
                                 <h:inputText id="eeSalario"
                                              value="#{empleadoBean.salario}"
                                              styleClass="form-control"
@@ -521,7 +521,7 @@
                                              required="true" />
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA DE INGRESO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelFechaIngreso']}</label>
                                 <h:inputText id="eeFechaInicio"
                                              value="#{empleadoBean.fechaInicio}"
                                              styleClass="form-control"
@@ -530,7 +530,7 @@
                                 </h:inputText>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA DE SALIDA (OPCIONAL)</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['empleado.labelFechaSalida']}</label>
                                 <h:inputText id="eeFechaFin"
                                              value="#{empleadoBean.fechaFin}"
                                              styleClass="form-control"
@@ -545,7 +545,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold me-auto"
                                 onclick="PF('editarEmpleadoModal').hide();">
-                            Cancelar
+                            #{msg['empleado.cancelar']}
                         </button>
                         <button type="button"
                                 jsf:id="btnActualizarEmpleado"
@@ -555,7 +555,7 @@
                                     process="@form"
                                     update=":panelKpisEmpleados :panelTablaEmpleados :growlEmpleados"
                                     oncomplete="if (!args.validationFailed) { PF('editarEmpleadoModal').hide(); }" />
-                            <i class="bi bi-check2-circle"></i> Guardar cambios
+                            <i class="bi bi-check2-circle"></i> #{msg['empleado.guardarCambios']}
                         </button>
                     </div>
                 </div>
@@ -578,16 +578,16 @@
                         <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:60px;height:60px;background:rgba(220,53,69,.1);">
                             <i class="bi bi-trash text-danger fs-4"></i>
                         </div>
-                        <h5 class="fw-bold title-font">¿Eliminar empleado?</h5>
+                        <h5 class="fw-bold title-font">#{msg['empleado.modalEliminarTitulo']}</h5>
                         <p class="text-muted mb-4">
-                            Estás a punto de eliminar a <strong>#{empleadoBean.nombre} #{empleadoBean.apellido}</strong> (Doc: #{empleadoBean.numeroDocumento}).
-                            Esta operación es permanente.
+                            #{msg['empleado.modalEliminarParte1']} <strong>#{empleadoBean.nombre} #{empleadoBean.apellido}</strong> (#{msg['empleado.docAbrev']}: #{empleadoBean.numeroDocumento}).
+                            #{msg['empleado.modalEliminarParte2']}
                         </p>
                         <div class="d-flex justify-content-center gap-2">
                             <button type="button"
                                     class="btn btn-outline-secondary"
                                     onclick="PF('eliminarEmpleadoModal').hide();">
-                                Cancelar
+                                #{msg['empleado.cancelar']}
                             </button>
                             <button type="button"
                                     jsf:id="btnConfirmarEliminarEmpleado"
@@ -597,7 +597,7 @@
                                         process="@this"
                                         update=":panelKpisEmpleados :panelTablaEmpleados :growlEmpleados"
                                         oncomplete="PF('eliminarEmpleadoModal').hide();" />
-                                <i class="bi bi-trash me-1"></i> Eliminar
+                                <i class="bi bi-trash me-1"></i> #{msg['empleado.eliminar']}
                             </button>
                         </div>
                     </div>

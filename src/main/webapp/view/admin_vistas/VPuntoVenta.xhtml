@@ -288,15 +288,15 @@
 
                 <div>
                     <div class="d-flex align-items-center gap-2 mb-1">
-                        <h2 class="title-font fw-bold mb-0">Punto de Venta</h2>
+                        <h2 class="title-font fw-bold mb-0">#{msg['posAdmin.titulo']}</h2>
 
                         <span class="badge bg-danger-subtle text-danger rounded-pill px-3">
-                            Administrador
+                            #{msg['posAdmin.rolAdmin']}
                         </span>
                     </div>
 
                     <p class="text-muted mb-0">
-                        Supervisa las operaciones de caja, ventas, pagos y comprobantes de la sede.
+                        #{msg['posAdmin.subtitulo']}
                     </p>
                 </div>
 
@@ -306,21 +306,21 @@
                             class="btn btn-outline-secondary"
                             onclick="PF('dlgHistorialCaja').show();">
                         <i class="bi bi-clock-history me-2"></i>
-                        Historial
+                        #{msg['posAdmin.btnHistorial']}
                     </button>
 
                     <button type="button"
                             class="btn btn-outline-secondary"
                             onclick="PF('dlgReporteCaja').show();">
                         <i class="bi bi-bar-chart-line me-2"></i>
-                        Reporte
+                        #{msg['posAdmin.btnReporte']}
                     </button>
 
                     <button type="button"
                             class="btn btn-primary-custom"
                             onclick="PF('dlgBuscarVentaAdmin').show();">
                         <i class="bi bi-search me-2"></i>
-                        Buscar venta
+                        #{msg['posAdmin.btnBuscarVenta']}
                     </button>
 
                 </div>
@@ -336,7 +336,7 @@
                         <div class="d-flex justify-content-between align-items-start">
                             <div>
                                 <span class="text-muted small">
-                                    Ventas de hoy
+                                    #{msg['posAdmin.kpiVentasHoy']}
                                 </span>
                                 <h3 class="fw-bold mt-2 mb-0">
                                     S/ 8,426.80
@@ -348,7 +348,7 @@
                         </div>
                         <small class="text-success d-block mt-2">
                             <i class="bi bi-arrow-up-short"></i>
-                            14.8% respecto a ayer
+                            #{msg['posAdmin.kpiVariacionAyer']}
                         </small>
                     </div>
                 </div>
@@ -358,7 +358,7 @@
                         <div class="d-flex justify-content-between align-items-start">
                             <div>
                                 <span class="text-muted small">
-                                    Operaciones
+                                    #{msg['posAdmin.kpiOperaciones']}
                                 </span>
                                 <h3 class="fw-bold mt-2 mb-0">
                                     57
@@ -369,7 +369,7 @@
                             </div>
                         </div>
                         <small class="text-muted d-block mt-2">
-                            Ventas procesadas hoy
+                            #{msg['posAdmin.kpiVentasProcesadasHoy']}
                         </small>
                     </div>
                 </div>
@@ -380,7 +380,7 @@
                         <div class="d-flex justify-content-between align-items-start">
                             <div>
                                 <span class="text-muted small">
-                                    Pendientes de cobro
+                                    #{msg['posAdmin.kpiPendientesCobro']}
                                 </span>
                                 <h3 class="fw-bold mt-2 mb-0">
                                     08
@@ -391,7 +391,7 @@
                             </div>
                         </div>
                         <small class="text-warning d-block mt-2">
-                            Requieren atención
+                            #{msg['posAdmin.kpiRequierenAtencion']}
                         </small>
                     </div>
                 </div>
@@ -402,7 +402,7 @@
                         <div class="d-flex justify-content-between align-items-start">
                             <div>
                                 <span class="text-muted small">
-                                    Devoluciones / anulaciones
+                                    #{msg['posAdmin.kpiDevoluciones']}
                                 </span>
                                 <h3 class="fw-bold mt-2 mb-0">
                                     03
@@ -413,7 +413,7 @@
                             </div>
                         </div>
                         <small class="text-muted d-block mt-2">
-                            Durante la jornada
+                            #{msg['posAdmin.kpiDuranteJornada']}
                         </small>
                     </div>
                 </div>
@@ -429,21 +429,21 @@
 
                         <div>
                             <h5 class="title-font fw-bold mb-1">
-                                Estado de cajas
+                                #{msg['posAdmin.estadoCajasTitulo']}
                             </h5>
                             <p class="text-muted small mb-0">
-                                Supervisa las cajas y operaciones realizadas por los cajeros.
+                                #{msg['posAdmin.estadoCajasSubtitulo']}
                             </p>
                         </div>
 
                         <div class="d-flex align-items-center gap-2">
                             <span class="badge bg-success-subtle text-success px-3 py-2">
                                 <i class="bi bi-circle-fill me-1" style="font-size:7px;"></i>
-                                3 abiertas
+                                3 #{msg['posAdmin.abiertas']}
                             </span>
 
                             <span class="badge bg-secondary-subtle text-secondary px-3 py-2">
-                                1 cerrada
+                                1 #{msg['posAdmin.cerrada']}
                             </span>
                         </div>
 
@@ -466,7 +466,7 @@
                                         </div>
                                         <div>
                                             <div class="fw-bold">
-                                                Caja 01
+                                                #{msg['posAdmin.caja']} 01
                                             </div>
                                             <small class="text-muted">
                                                 Ana Torres
@@ -474,14 +474,14 @@
                                         </div>
                                     </div>
                                     <span class="badge bg-success-subtle text-success">
-                                        Abierta
+                                        #{msg['posAdmin.abierta']}
                                     </span>
                                 </div>
 
                                 <div class="border-top mt-3 pt-3">
                                     <div class="d-flex justify-content-between mb-2">
                                         <span class="small text-muted">
-                                            Inicio
+                                            #{msg['posAdmin.inicio']}
                                         </span>
                                         <span class="small">
                                             08:02 AM
@@ -489,7 +489,7 @@
                                     </div>
                                     <div class="d-flex justify-content-between mb-2">
                                         <span class="small text-muted">
-                                            Operaciones
+                                            #{msg['posAdmin.operaciones']}
                                         </span>
                                         <span class="small fw-semibold">
                                             21
@@ -497,7 +497,7 @@
                                     </div>
                                     <div class="d-flex justify-content-between">
                                         <span class="small text-muted">
-                                            Recaudado
+                                            #{msg['posAdmin.recaudado']}
                                         </span>
                                         <strong>
                                             S/ 3,240.50
@@ -513,7 +513,7 @@
                                             process="@this"
                                             update=":formDetalleCaja"
                                             oncomplete="PF('dlgDetalleCaja').show();" />
-                                    Ver caja
+                                    #{msg['posAdmin.verCaja']}
                                 </button>
                             </div>
                         </div>
@@ -529,7 +529,7 @@
                                         </div>
                                         <div>
                                             <div class="fw-bold">
-                                                Caja 02
+                                                #{msg['posAdmin.caja']} 02
                                             </div>
                                             <small class="text-muted">
                                                 Luis Ramírez
@@ -537,14 +537,14 @@
                                         </div>
                                     </div>
                                     <span class="badge bg-success-subtle text-success">
-                                        Abierta
+                                        #{msg['posAdmin.abierta']}
                                     </span>
                                 </div>
 
                                 <div class="border-top mt-3 pt-3">
                                     <div class="d-flex justify-content-between mb-2">
                                         <span class="small text-muted">
-                                            Inicio
+                                            #{msg['posAdmin.inicio']}
                                         </span>
                                         <span class="small">
                                             08:15 AM
@@ -552,7 +552,7 @@
                                     </div>
                                     <div class="d-flex justify-content-between mb-2">
                                         <span class="small text-muted">
-                                            Operaciones
+                                            #{msg['posAdmin.operaciones']}
                                         </span>
                                         <span class="small fw-semibold">
                                             18
@@ -560,7 +560,7 @@
                                     </div>
                                     <div class="d-flex justify-content-between">
                                         <span class="small text-muted">
-                                            Recaudado
+                                            #{msg['posAdmin.recaudado']}
                                         </span>
                                         <strong>
                                             S/ 2,814.30
@@ -576,7 +576,7 @@
                                             process="@this"
                                             update=":formDetalleCaja"
                                             oncomplete="PF('dlgDetalleCaja').show();" />
-                                    Ver caja
+                                    #{msg['posAdmin.verCaja']}
                                 </button>
                             </div>
                         </div>
@@ -592,7 +592,7 @@
                                         </div>
                                         <div>
                                             <div class="fw-bold">
-                                                Caja 03
+                                                #{msg['posAdmin.caja']} 03
                                             </div>
                                             <small class="text-muted">
                                                 Carla Mendoza
@@ -600,14 +600,14 @@
                                         </div>
                                     </div>
                                     <span class="badge bg-success-subtle text-success">
-                                        Abierta
+                                        #{msg['posAdmin.abierta']}
                                     </span>
                                 </div>
 
                                 <div class="border-top mt-3 pt-3">
                                     <div class="d-flex justify-content-between mb-2">
                                         <span class="small text-muted">
-                                            Inicio
+                                            #{msg['posAdmin.inicio']}
                                         </span>
                                         <span class="small">
                                             08:30 AM
@@ -615,7 +615,7 @@
                                     </div>
                                     <div class="d-flex justify-content-between mb-2">
                                         <span class="small text-muted">
-                                            Operaciones
+                                            #{msg['posAdmin.operaciones']}
                                         </span>
                                         <span class="small fw-semibold">
                                             18
@@ -623,7 +623,7 @@
                                     </div>
                                     <div class="d-flex justify-content-between">
                                         <span class="small text-muted">
-                                            Recaudado
+                                            #{msg['posAdmin.recaudado']}
                                         </span>
                                         <strong>
                                             S/ 2,372.00
@@ -639,7 +639,7 @@
                                             process="@this"
                                             update=":formDetalleCaja"
                                             oncomplete="PF('dlgDetalleCaja').show();" />
-                                    Ver caja
+                                    #{msg['posAdmin.verCaja']}
                                 </button>
                             </div>
                         </div>
@@ -655,30 +655,30 @@
                                         </div>
                                         <div>
                                             <div class="fw-bold">
-                                                Caja 04
+                                                #{msg['posAdmin.caja']} 04
                                             </div>
                                             <small class="text-muted">
-                                                Sin asignar
+                                                #{msg['posAdmin.sinAsignar']}
                                             </small>
                                         </div>
                                     </div>
                                     <span class="badge bg-secondary-subtle text-secondary">
-                                        Cerrada
+                                        #{msg['posAdmin.cerradaCap']}
                                     </span>
                                 </div>
 
                                 <div class="border-top mt-3 pt-3">
                                     <div class="d-flex justify-content-between mb-2">
                                         <span class="small text-muted">
-                                            Último cierre
+                                            #{msg['posAdmin.ultimoCierre']}
                                         </span>
                                         <span class="small">
-                                            Ayer 22:04
+                                            #{msg['posAdmin.ayer']} 22:04
                                         </span>
                                     </div>
                                     <div class="d-flex justify-content-between mb-2">
                                         <span class="small text-muted">
-                                            Operaciones
+                                            #{msg['posAdmin.operaciones']}
                                         </span>
                                         <span class="small fw-semibold">
                                             32
@@ -686,7 +686,7 @@
                                     </div>
                                     <div class="d-flex justify-content-between">
                                         <span class="small text-muted">
-                                            Total cierre
+                                            #{msg['posAdmin.totalCierre']}
                                         </span>
                                         <strong>
                                             S/ 4,180.90
@@ -698,7 +698,7 @@
                                         class="btn btn-sm btn-primary-custom w-100 mt-3"
                                         onclick="PF('dlgAbrirCaja').show();">
                                     <i class="bi bi-unlock me-1"></i>
-                                    Gestionar caja
+                                    #{msg['posAdmin.gestionarCaja']}
                                 </button>
                             </div>
                         </div>
@@ -723,10 +723,10 @@
 
                                 <div>
                                     <h5 class="title-font fw-bold mb-1">
-                                        Operaciones de venta
+                                        #{msg['posAdmin.operacionesVentaTitulo']}
                                     </h5>
                                     <p class="text-muted small mb-0">
-                                        Consulta y supervisa pedidos pendientes y ventas procesadas.
+                                        #{msg['posAdmin.operacionesVentaSubtitulo']}
                                     </p>
                                 </div>
 
@@ -737,7 +737,7 @@
                                     <h:inputText id="txtBuscarVentaAdminInline"
                                                  value="#{cajaBean.criterioVentaAdmin}"
                                                  styleClass="form-control border-start-0"
-                                                 pt:placeholder="Buscar venta...">
+                                                 pt:placeholder="#{msg['posAdmin.buscarVentaPlaceholder']}">
                                         <p:ajax event="keyup" delay="250" update="panelListaOperacionesPos" />
                                     </h:inputText>
                                 </div>
@@ -751,7 +751,7 @@
                                         jsf:action="#{cajaBean.setFiltroEstadoVentaAdmin('TODAS')}"
                                         class="btn btn-sm #{cajaBean.filtroEstadoVentaAdmin eq 'TODAS' ? 'btn-primary-custom' : 'btn-outline-secondary'}">
                                     <p:ajax event="click" process="@this" update="panelOperacionesPosAdmin" />
-                                    Todas
+                                    #{msg['posAdmin.filtroTodas']}
                                     <span class="badge #{cajaBean.filtroEstadoVentaAdmin eq 'TODAS' ? 'bg-white text-primary' : 'bg-light text-dark'} ms-1">
                                         57
                                     </span>
@@ -762,7 +762,7 @@
                                         jsf:action="#{cajaBean.setFiltroEstadoVentaAdmin('PENDIENTE')}"
                                         class="btn btn-sm #{cajaBean.filtroEstadoVentaAdmin eq 'PENDIENTE' ? 'btn-primary-custom' : 'btn-outline-secondary'}">
                                     <p:ajax event="click" process="@this" update="panelOperacionesPosAdmin" />
-                                    Pendientes
+                                    #{msg['posAdmin.filtroPendientes']}
                                     <span class="badge #{cajaBean.filtroEstadoVentaAdmin eq 'PENDIENTE' ? 'bg-white text-primary' : 'bg-light text-dark'} ms-1">
                                         8
                                     </span>
@@ -773,7 +773,7 @@
                                         jsf:action="#{cajaBean.setFiltroEstadoVentaAdmin('PAGADA')}"
                                         class="btn btn-sm #{cajaBean.filtroEstadoVentaAdmin eq 'PAGADA' ? 'btn-primary-custom' : 'btn-outline-secondary'}">
                                     <p:ajax event="click" process="@this" update="panelOperacionesPosAdmin" />
-                                    Pagadas
+                                    #{msg['posAdmin.filtroPagadas']}
                                     <span class="badge #{cajaBean.filtroEstadoVentaAdmin eq 'PAGADA' ? 'bg-white text-primary' : 'bg-light text-dark'} ms-1">
                                         46
                                     </span>
@@ -784,7 +784,7 @@
                                         jsf:action="#{cajaBean.setFiltroEstadoVentaAdmin('ANULADA')}"
                                         class="btn btn-sm #{cajaBean.filtroEstadoVentaAdmin eq 'ANULADA' ? 'btn-primary-custom' : 'btn-outline-secondary'}">
                                     <p:ajax event="click" process="@this" update="panelOperacionesPosAdmin" />
-                                    Anuladas
+                                    #{msg['posAdmin.filtroAnuladas']}
                                     <span class="badge #{cajaBean.filtroEstadoVentaAdmin eq 'ANULADA' ? 'bg-white text-primary' : 'bg-light text-dark'} ms-1">
                                         3
                                     </span>
@@ -814,11 +814,11 @@
                                                         #PED-00481
                                                     </h6>
                                                     <span class="badge bg-warning-subtle text-warning">
-                                                        Pendiente
+                                                        #{msg['posAdmin.estadoPendiente']}
                                                     </span>
                                                 </div>
                                                 <small class="text-muted">
-                                                    Carlos Mendoza · Vendedor: Diego Pérez
+                                                    Carlos Mendoza · #{msg['posAdmin.vendedorLabel']}: Diego Pérez
                                                 </small>
                                             </div>
 
@@ -827,17 +827,17 @@
                                                     S/ 2,244.50
                                                 </strong>
                                                 <div class="small text-muted">
-                                                    5 productos
+                                                    5 #{msg['posAdmin.productosLabel']}
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div class="d-flex flex-wrap gap-2 mt-3">
                                             <span class="badge bg-light text-dark border">
-                                                Caja pendiente
+                                                #{msg['posAdmin.cajaPendiente']}
                                             </span>
                                             <span class="badge bg-success-subtle text-success">
-                                                Promoción disponible
+                                                #{msg['posAdmin.promocionDisponible']}
                                             </span>
                                         </div>
 
@@ -851,7 +851,7 @@
                                                         update=":formDetalleVentaAdmin"
                                                         oncomplete="PF('dlgDetalleVentaAdmin').show();" />
                                                 <i class="bi bi-eye me-1"></i>
-                                                Ver detalle
+                                                #{msg['posAdmin.verDetalle']}
                                             </button>
 
                                             <button type="button"
@@ -860,7 +860,7 @@
                                                     class="btn btn-sm btn-primary-custom">
                                                 <p:ajax event="click" process="@this" update=":dlgMensajePosAdmin" />
                                                 <i class="bi bi-cash-coin me-1"></i>
-                                                Gestionar cobro
+                                                #{msg['posAdmin.gestionarCobro']}
                                             </button>
                                         </div>
                                     </div>
@@ -885,11 +885,11 @@
                                                         #VTA-01092
                                                     </h6>
                                                     <span class="badge bg-success-subtle text-success">
-                                                        Pagada
+                                                        #{msg['posAdmin.estadoPagada']}
                                                     </span>
                                                 </div>
                                                 <small class="text-muted">
-                                                    María Torres · Caja 02 · Luis Ramírez
+                                                    María Torres · #{msg['posAdmin.caja']} 02 · Luis Ramírez
                                                 </small>
                                             </div>
 
@@ -898,7 +898,7 @@
                                                     S/ 428.00
                                                 </strong>
                                                 <div class="small text-muted">
-                                                    Boleta · Yape
+                                                    #{msg['posAdmin.boleta']} · Yape
                                                 </div>
                                             </div>
                                         </div>
@@ -913,7 +913,7 @@
                                                         update=":formDetalleVentaAdmin"
                                                         oncomplete="PF('dlgDetalleVentaAdmin').show();" />
                                                 <i class="bi bi-eye me-1"></i>
-                                                Ver detalle
+                                                #{msg['posAdmin.verDetalle']}
                                             </button>
 
                                             <button type="button"
@@ -922,7 +922,7 @@
                                                     class="btn btn-sm btn-outline-danger">
                                                 <p:ajax event="click" process="@this" update=":dlgMensajePosAdmin" />
                                                 <i class="bi bi-arrow-counterclockwise me-1"></i>
-                                                Anular
+                                                #{msg['posAdmin.anular']}
                                             </button>
                                         </div>
                                     </div>
@@ -947,11 +947,11 @@
                                                         #VTA-01091
                                                     </h6>
                                                     <span class="badge bg-success-subtle text-success">
-                                                        Pagada
+                                                        #{msg['posAdmin.estadoPagada']}
                                                     </span>
                                                 </div>
                                                 <small class="text-muted">
-                                                    José Ramírez · Caja 01 · Ana Torres
+                                                    José Ramírez · #{msg['posAdmin.caja']} 01 · Ana Torres
                                                 </small>
                                             </div>
 
@@ -960,7 +960,7 @@
                                                     S/ 780.90
                                                 </strong>
                                                 <div class="small text-muted">
-                                                    Factura · Tarjeta + Efectivo
+                                                    #{msg['posAdmin.factura']} · #{msg['posAdmin.tarjetaMasEfectivo']}
                                                 </div>
                                             </div>
                                         </div>
@@ -975,7 +975,7 @@
                                                         update=":formDetalleVentaAdmin"
                                                         oncomplete="PF('dlgDetalleVentaAdmin').show();" />
                                                 <i class="bi bi-eye me-1"></i>
-                                                Ver detalle
+                                                #{msg['posAdmin.verDetalle']}
                                             </button>
 
                                             <button type="button"
@@ -984,7 +984,7 @@
                                                     class="btn btn-sm btn-outline-danger">
                                                 <p:ajax event="click" process="@this" update=":dlgMensajePosAdmin" />
                                                 <i class="bi bi-arrow-counterclockwise me-1"></i>
-                                                Anular
+                                                #{msg['posAdmin.anular']}
                                             </button>
                                         </div>
                                     </div>
@@ -997,7 +997,7 @@
                             <button type="button"
                                     class="btn btn-sm btn-outline-secondary"
                                     onclick="PF('dlgBuscarVentaAdmin').show();">
-                                Ver todas las operaciones
+                                #{msg['posAdmin.verTodasOperaciones']}
                                 <i class="bi bi-chevron-right ms-1"></i>
                             </button>
                         </div>
@@ -1013,10 +1013,10 @@
 
                         <div class="p-4 border-bottom">
                             <h5 class="title-font fw-bold mb-1">
-                                Resumen de pagos
+                                #{msg['posAdmin.resumenPagosTitulo']}
                             </h5>
                             <p class="text-muted small mb-0">
-                                Distribución de los métodos utilizados hoy.
+                                #{msg['posAdmin.resumenPagosSubtitulo']}
                             </p>
                         </div>
 
@@ -1030,10 +1030,10 @@
                                     </div>
                                     <div>
                                         <div class="fw-semibold">
-                                            Efectivo
+                                            #{msg['posAdmin.metodoEfectivo']}
                                         </div>
                                         <small class="text-muted">
-                                            21 operaciones
+                                            21 #{msg['posAdmin.operacionesLower']}
                                         </small>
                                     </div>
                                 </div>
@@ -1050,10 +1050,10 @@
                                     </div>
                                     <div>
                                         <div class="fw-semibold">
-                                            Tarjeta
+                                            #{msg['posAdmin.metodoTarjeta']}
                                         </div>
                                         <small class="text-muted">
-                                            13 operaciones
+                                            13 #{msg['posAdmin.operacionesLower']}
                                         </small>
                                     </div>
                                 </div>
@@ -1073,7 +1073,7 @@
                                             Yape
                                         </div>
                                         <small class="text-muted">
-                                            11 operaciones
+                                            11 #{msg['posAdmin.operacionesLower']}
                                         </small>
                                     </div>
                                 </div>
@@ -1093,7 +1093,7 @@
                                             Plin
                                         </div>
                                         <small class="text-muted">
-                                            6 operaciones
+                                            6 #{msg['posAdmin.operacionesLower']}
                                         </small>
                                     </div>
                                 </div>
@@ -1110,10 +1110,10 @@
                                     </div>
                                     <div>
                                         <div class="fw-semibold">
-                                            Transacción
+                                            #{msg['posAdmin.metodoTransaccion']}
                                         </div>
                                         <small class="text-muted">
-                                            4 operaciones
+                                            4 #{msg['posAdmin.operacionesLower']}
                                         </small>
                                     </div>
                                 </div>
@@ -1133,7 +1133,7 @@
                                             SIP
                                         </div>
                                         <small class="text-muted">
-                                            2 operaciones
+                                            2 #{msg['posAdmin.operacionesLower']}
                                         </small>
                                     </div>
                                 </div>
@@ -1147,7 +1147,7 @@
                         <div class="p-4 border-top">
                             <div class="d-flex justify-content-between">
                                 <span class="fw-semibold">
-                                    Total recaudado
+                                    #{msg['posAdmin.totalRecaudado']}
                                 </span>
                                 <strong class="text-primary fs-5">
                                     S/ 8,426.80
@@ -1180,7 +1180,7 @@
                         <div>
                             <div class="d-flex align-items-center flex-wrap gap-2">
                                 <h5 class="modal-title title-font fw-bold mb-0 modal-pos-titulo">
-                                    Detalle de venta
+                                    #{msg['posAdmin.modalDetalleVentaTitulo']}
                                 </h5>
                                 <span class="badge #{cajaBean.ventaDetalleEstado eq 'Pendiente' ? 'bg-warning-subtle text-warning' : 'bg-success-subtle text-success'}">
                                     #{cajaBean.ventaDetalleEstado}
@@ -1193,7 +1193,7 @@
 
                         <button type="button"
                                 class="btn-close mt-1"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['posAdmin.cerrar']}"
                                 onclick="PF('dlgDetalleVentaAdmin').hide();">
                         </button>
                     </div>
@@ -1205,12 +1205,12 @@
                             <div class="col-12 col-lg-4">
                                 <div class="modal-pos-subcard rounded-3 p-3 h-100">
                                     <h6 class="fw-bold mb-3 modal-pos-titulo">
-                                        Información de operación
+                                        #{msg['posAdmin.infoOperacion']}
                                     </h6>
 
                                     <div class="mb-3">
                                         <small class="text-muted d-block">
-                                            Cliente
+                                            #{msg['posAdmin.cliente']}
                                         </small>
                                         <strong>
                                             #{cajaBean.ventaDetalleCliente}
@@ -1219,7 +1219,7 @@
 
                                     <div class="mb-3">
                                         <small class="text-muted d-block">
-                                            Cajero
+                                            #{msg['posAdmin.cajero']}
                                         </small>
                                         <strong>
                                             #{cajaBean.ventaDetalleCajero}
@@ -1228,7 +1228,7 @@
 
                                     <div class="mb-3">
                                         <small class="text-muted d-block">
-                                            Vendedor
+                                            #{msg['posAdmin.vendedorLabel']}
                                         </small>
                                         <strong>
                                             #{cajaBean.ventaDetalleVendedor}
@@ -1237,7 +1237,7 @@
 
                                     <div class="mb-3">
                                         <small class="text-muted d-block">
-                                            Caja
+                                            #{msg['posAdmin.caja']}
                                         </small>
                                         <strong>
                                             #{cajaBean.ventaDetalleCaja}
@@ -1246,7 +1246,7 @@
 
                                     <div>
                                         <small class="text-muted d-block">
-                                            Comprobante
+                                            #{msg['posAdmin.comprobante']}
                                         </small>
                                         <strong>
                                             #{cajaBean.ventaDetalleComprobante}
@@ -1260,7 +1260,7 @@
                                 <div class="modal-pos-subcard rounded-3 overflow-hidden">
                                     <div class="p-3 border-bottom">
                                         <h6 class="fw-bold mb-0 modal-pos-titulo">
-                                            Productos vendidos
+                                            #{msg['posAdmin.productosVendidos']}
                                         </h6>
                                     </div>
 
@@ -1268,10 +1268,10 @@
                                         <table class="table align-middle mb-0">
                                             <thead>
                                             <tr>
-                                                <th>Producto</th>
-                                                <th class="text-center">Cantidad</th>
-                                                <th class="text-end">P. unitario</th>
-                                                <th class="text-end">Subtotal</th>
+                                                <th>#{msg['posAdmin.colProducto']}</th>
+                                                <th class="text-center">#{msg['posAdmin.colCantidad']}</th>
+                                                <th class="text-end">#{msg['posAdmin.colPrecioUnitario']}</th>
+                                                <th class="text-end">#{msg['posAdmin.colSubtotal']}</th>
                                             </tr>
                                             </thead>
                                             <tbody>
@@ -1342,7 +1342,7 @@
                                 <div class="modal-pos-subcard rounded-3 p-3 mt-3">
                                     <div class="d-flex justify-content-between mb-2">
                                         <span class="text-muted">
-                                            Subtotal
+                                            #{msg['posAdmin.subtotal']}
                                         </span>
                                         <span>
                                             S/ <h:outputText value="#{cajaBean.ventaDetalleTotal + 32.0}">
@@ -1353,16 +1353,16 @@
 
                                     <div class="d-flex justify-content-between mb-2">
                                         <span class="text-muted">
-                                            Promoción
+                                            #{msg['posAdmin.promocion']}
                                         </span>
                                         <span class="text-success">
-                                            - S/ 32.00
+- S/ 32.00
                                         </span>
                                     </div>
 
                                     <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                                         <strong>
-                                            Total
+                                            #{msg['posAdmin.total']}
                                         </strong>
                                         <strong class="fs-5 text-primary">
                                             S/ <h:outputText value="#{cajaBean.ventaDetalleTotal}">
@@ -1380,7 +1380,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary"
                                 onclick="PF('dlgDetalleVentaAdmin').hide();">
-                            Cerrar
+                            #{msg['posAdmin.cerrar']}
                         </button>
 
                         <button type="button"
@@ -1392,14 +1392,14 @@
                                     update=":dlgMensajePosAdmin"
                                     oncomplete="PF('dlgDetalleVentaAdmin').hide();" />
                             <i class="bi bi-arrow-counterclockwise me-1"></i>
-                            Anular venta
+                            #{msg['posAdmin.anularVenta']}
                         </button>
 
                         <button type="button"
                                 class="btn btn-primary-custom"
                                 onclick="window.print();">
                             <i class="bi bi-printer me-1"></i>
-                            Imprimir comprobante
+                            #{msg['posAdmin.imprimirComprobante']}
                         </button>
                     </div>
 
@@ -1423,16 +1423,16 @@
                     <div class="modal-header modal-pos-header p-4 d-flex justify-content-between align-items-start gap-2">
                         <div>
                             <h5 class="modal-title title-font fw-bold mb-0 modal-pos-titulo">
-                                Historial de cajas
+                                #{msg['posAdmin.modalHistorialTitulo']}
                             </h5>
                             <small class="text-muted">
-                                Consulta aperturas, cierres y movimientos de caja.
+                                #{msg['posAdmin.modalHistorialSubtitulo']}
                             </small>
                         </div>
 
                         <button type="button"
                                 class="btn-close mt-1"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['posAdmin.cerrar']}"
                                 onclick="PF('dlgHistorialCaja').hide();">
                         </button>
                     </div>
@@ -1441,7 +1441,7 @@
                         <div class="row g-3 mb-3">
                             <div class="col-12 col-sm-6 col-md-4">
                                 <label class="form-label small fw-semibold">
-                                    Fecha inicial
+                                    #{msg['posAdmin.fechaInicial']}
                                 </label>
                                 <h:inputText value="#{cajaBean.fechaHistorialInicio}"
                                              styleClass="form-control"
@@ -1450,7 +1450,7 @@
 
                             <div class="col-12 col-sm-6 col-md-4">
                                 <label class="form-label small fw-semibold">
-                                    Fecha final
+                                    #{msg['posAdmin.fechaFinal']}
                                 </label>
                                 <h:inputText value="#{cajaBean.fechaHistorialFin}"
                                              styleClass="form-control"
@@ -1459,10 +1459,10 @@
 
                             <div class="col-12 col-md-4">
                                 <label class="form-label small fw-semibold">
-                                    Cajero
+                                    #{msg['posAdmin.cajero']}
                                 </label>
                                 <h:selectOneMenu value="#{cajaBean.cajeroHistorialFiltro}" styleClass="form-select">
-                                    <f:selectItem itemValue="Todos" itemLabel="Todos" />
+                                    <f:selectItem itemValue="Todos" itemLabel="#{msg['posAdmin.todos']}" />
                                     <f:selectItem itemValue="Ana Torres" itemLabel="Ana Torres" />
                                     <f:selectItem itemValue="Luis Ramírez" itemLabel="Luis Ramírez" />
                                     <f:selectItem itemValue="Carla Mendoza" itemLabel="Carla Mendoza" />
@@ -1475,54 +1475,54 @@
                                 <table class="table align-middle mb-0">
                                     <thead>
                                     <tr>
-                                        <th>Fecha</th>
-                                        <th>Caja</th>
-                                        <th>Cajero</th>
-                                        <th>Apertura</th>
-                                        <th>Cierre</th>
-                                        <th class="text-end">Total</th>
-                                        <th>Estado</th>
+                                        <th>#{msg['posAdmin.colFecha']}</th>
+                                        <th>#{msg['posAdmin.colCaja']}</th>
+                                        <th>#{msg['posAdmin.colCajero']}</th>
+                                        <th>#{msg['posAdmin.colApertura']}</th>
+                                        <th>#{msg['posAdmin.colCierre']}</th>
+                                        <th class="text-end">#{msg['posAdmin.colTotal']}</th>
+                                        <th>#{msg['posAdmin.colEstado']}</th>
                                     </tr>
                                     </thead>
                                     <tbody>
                                     <tr>
                                         <td>10/09/2026</td>
-                                        <td class="fw-semibold">Caja 01</td>
+                                        <td class="fw-semibold">#{msg['posAdmin.caja']} 01</td>
                                         <td>Ana Torres</td>
                                         <td>08:02</td>
                                         <td>--</td>
                                         <td class="text-end fw-semibold">S/ 3,240.50</td>
                                         <td>
                                             <span class="badge bg-success-subtle text-success">
-                                                Abierta
+                                                #{msg['posAdmin.abierta']}
                                             </span>
                                         </td>
                                     </tr>
 
                                     <tr>
                                         <td>10/09/2026</td>
-                                        <td class="fw-semibold">Caja 02</td>
+                                        <td class="fw-semibold">#{msg['posAdmin.caja']} 02</td>
                                         <td>Luis Ramírez</td>
                                         <td>08:15</td>
                                         <td>--</td>
                                         <td class="text-end fw-semibold">S/ 2,814.30</td>
                                         <td>
                                             <span class="badge bg-success-subtle text-success">
-                                                Abierta
+                                                #{msg['posAdmin.abierta']}
                                             </span>
                                         </td>
                                     </tr>
 
                                     <tr>
                                         <td>09/09/2026</td>
-                                        <td class="fw-semibold">Caja 04</td>
+                                        <td class="fw-semibold">#{msg['posAdmin.caja']} 04</td>
                                         <td>Carla Mendoza</td>
                                         <td>08:00</td>
                                         <td>22:04</td>
                                         <td class="text-end fw-semibold">S/ 4,180.90</td>
                                         <td>
                                             <span class="badge bg-secondary-subtle text-secondary">
-                                                Cerrada
+                                                #{msg['posAdmin.cerradaCap']}
                                             </span>
                                         </td>
                                     </tr>
@@ -1536,7 +1536,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary"
                                 onclick="PF('dlgHistorialCaja').hide();">
-                            Cerrar
+                            #{msg['posAdmin.cerrar']}
                         </button>
                     </div>
 
@@ -1560,16 +1560,16 @@
                     <div class="modal-header modal-pos-header p-4 d-flex justify-content-between align-items-start gap-2">
                         <div>
                             <h5 class="modal-title title-font fw-bold mb-0 modal-pos-titulo">
-                                Reporte de caja
+                                #{msg['posAdmin.modalReporteTitulo']}
                             </h5>
                             <small class="text-muted">
-                                Resumen financiero de la jornada.
+                                #{msg['posAdmin.modalReporteSubtitulo']}
                             </small>
                         </div>
 
                         <button type="button"
                                 class="btn-close mt-1"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['posAdmin.cerrar']}"
                                 onclick="PF('dlgReporteCaja').hide();">
                         </button>
                     </div>
@@ -1579,13 +1579,13 @@
                             <div class="col-12 col-sm-6">
                                 <div class="modal-pos-subcard rounded-3 p-3 h-100">
                                     <small class="text-muted">
-                                        Total ventas
+                                        #{msg['posAdmin.totalVentas']}
                                     </small>
                                     <h4 class="fw-bold mt-2 mb-1 modal-pos-titulo">
                                         S/ 8,426.80
                                     </h4>
                                     <small class="text-success">
-                                        57 operaciones
+                                        57 #{msg['posAdmin.operacionesLower']}
                                     </small>
                                 </div>
                             </div>
@@ -1593,13 +1593,13 @@
                             <div class="col-12 col-sm-6">
                                 <div class="modal-pos-subcard rounded-3 p-3 h-100">
                                     <small class="text-muted">
-                                        Promedio por venta
+                                        #{msg['posAdmin.promedioPorVenta']}
                                     </small>
                                     <h4 class="fw-bold mt-2 mb-1 modal-pos-titulo">
                                         S/ 147.84
                                     </h4>
                                     <small class="text-muted">
-                                        Ticket promedio
+                                        #{msg['posAdmin.ticketPromedio']}
                                     </small>
                                 </div>
                             </div>
@@ -1607,16 +1607,16 @@
                             <div class="col-12">
                                 <div class="modal-pos-subcard rounded-3 p-3">
                                     <h6 class="fw-bold mb-3 modal-pos-titulo">
-                                        Métodos de pago
+                                        #{msg['posAdmin.metodosPago']}
                                     </h6>
 
                                     <div class="d-flex justify-content-between py-2 border-bottom">
-                                        <span class="modal-pos-texto">Efectivo</span>
+                                        <span class="modal-pos-texto">#{msg['posAdmin.metodoEfectivo']}</span>
                                         <strong>S/ 2,840.50</strong>
                                     </div>
 
                                     <div class="d-flex justify-content-between py-2 border-bottom">
-                                        <span class="modal-pos-texto">Tarjeta</span>
+                                        <span class="modal-pos-texto">#{msg['posAdmin.metodoTarjeta']}</span>
                                         <strong>S/ 2,145.00</strong>
                                     </div>
 
@@ -1631,7 +1631,7 @@
                                     </div>
 
                                     <div class="d-flex justify-content-between py-2 border-bottom">
-                                        <span class="modal-pos-texto">Transacción</span>
+                                        <span class="modal-pos-texto">#{msg['posAdmin.metodoTransaccion']}</span>
                                         <strong>S/ 736.00</strong>
                                     </div>
 
@@ -1648,7 +1648,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary"
                                 onclick="PF('dlgReporteCaja').hide();">
-                            Cerrar
+                            #{msg['posAdmin.cerrar']}
                         </button>
 
                         <button type="button"
@@ -1660,7 +1660,7 @@
                                     update=":dlgMensajePosAdmin"
                                     oncomplete="PF('dlgReporteCaja').hide();" />
                             <i class="bi bi-download me-1"></i>
-                            Exportar reporte
+                            #{msg['posAdmin.exportarReporte']}
                         </button>
                     </div>
 
@@ -1688,17 +1688,17 @@
                                     #{cajaBean.cajaDetalleNombre}
                                 </h5>
                                 <span class="badge bg-success-subtle text-success">
-                                    Abierta
+                                    #{msg['posAdmin.abierta']}
                                 </span>
                             </div>
                             <small class="text-muted">
-                                Cajero: #{cajaBean.cajaDetalleCajero}
+                                #{msg['posAdmin.cajero']}: #{cajaBean.cajaDetalleCajero}
                             </small>
                         </div>
 
                         <button type="button"
                                 class="btn-close mt-1"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['posAdmin.cerrar']}"
                                 onclick="PF('dlgDetalleCaja').hide();">
                         </button>
                     </div>
@@ -1708,7 +1708,7 @@
                             <div class="col-12 col-sm-4">
                                 <div class="modal-pos-subcard rounded-3 p-3 h-100">
                                     <small class="text-muted">
-                                        Fondo inicial
+                                        #{msg['posAdmin.fondoInicial']}
                                     </small>
                                     <h5 class="fw-bold mt-2 mb-0 modal-pos-titulo">
                                         S/ <h:outputText value="#{cajaBean.cajaDetalleFondo}">
@@ -1721,7 +1721,7 @@
                             <div class="col-12 col-sm-4">
                                 <div class="modal-pos-subcard rounded-3 p-3 h-100">
                                     <small class="text-muted">
-                                        Ventas
+                                        #{msg['posAdmin.ventas']}
                                     </small>
                                     <h5 class="fw-bold mt-2 mb-0 modal-pos-titulo">
                                         S/ <h:outputText value="#{cajaBean.cajaDetalleVentas}">
@@ -1734,7 +1734,7 @@
                             <div class="col-12 col-sm-4">
                                 <div class="modal-pos-subcard rounded-3 p-3 h-100">
                                     <small class="text-muted">
-                                        Efectivo esperado
+                                        #{msg['posAdmin.efectivoEsperado']}
                                     </small>
                                     <h5 class="fw-bold mt-2 mb-0 text-primary">
                                         S/ <h:outputText value="#{cajaBean.cajaDetalleEfectivo}">
@@ -1748,7 +1748,7 @@
                         <div class="modal-pos-subcard rounded-3 overflow-hidden">
                             <div class="p-3 border-bottom">
                                 <h6 class="fw-bold mb-0 modal-pos-titulo">
-                                    Últimas operaciones
+                                    #{msg['posAdmin.ultimasOperaciones']}
                                 </h6>
                             </div>
 
@@ -1756,10 +1756,10 @@
                                 <table class="table align-middle mb-0">
                                     <thead>
                                     <tr>
-                                        <th>Venta</th>
-                                        <th>Cliente</th>
-                                        <th>Método</th>
-                                        <th class="text-end">Monto</th>
+                                        <th>#{msg['posAdmin.colVenta']}</th>
+                                        <th>#{msg['posAdmin.colCliente']}</th>
+                                        <th>#{msg['posAdmin.colMetodo']}</th>
+                                        <th class="text-end">#{msg['posAdmin.colMonto']}</th>
                                     </tr>
                                     </thead>
                                     <tbody>
@@ -1772,13 +1772,13 @@
                                     <tr>
                                         <td class="fw-semibold">#VTA-01091</td>
                                         <td>José Ramírez</td>
-                                        <td>Tarjeta + efectivo</td>
+                                        <td>#{msg['posAdmin.tarjetaMasEfectivoLower']}</td>
                                         <td class="text-end fw-semibold">S/ 780.90</td>
                                     </tr>
                                     <tr>
                                         <td class="fw-semibold">#VTA-01090</td>
                                         <td>Andrea Flores</td>
-                                        <td>Efectivo</td>
+                                        <td>#{msg['posAdmin.metodoEfectivo']}</td>
                                         <td class="text-end fw-semibold">S/ 210.00</td>
                                     </tr>
                                     </tbody>
@@ -1797,13 +1797,13 @@
                                     update=":dlgMensajePosAdmin"
                                     oncomplete="PF('dlgDetalleCaja').hide();" />
                             <i class="bi bi-lock me-1"></i>
-                            Cerrar caja
+                            #{msg['posAdmin.cerrarCaja']}
                         </button>
 
                         <button type="button"
                                 class="btn btn-primary-custom"
                                 onclick="PF('dlgDetalleCaja').hide(); PF('dlgHistorialCaja').show();">
-                            Ver movimientos
+                            #{msg['posAdmin.verMovimientos']}
                         </button>
                     </div>
 
@@ -1827,16 +1827,16 @@
                     <div class="modal-header modal-pos-header p-4 d-flex justify-content-between align-items-start gap-2">
                         <div>
                             <h5 class="modal-title title-font fw-bold mb-0 modal-pos-titulo">
-                                Gestionar caja
+                                #{msg['posAdmin.modalGestionarCajaTitulo']}
                             </h5>
                             <small class="text-muted">
-                                Asigna un cajero y administra el estado de la caja.
+                                #{msg['posAdmin.modalGestionarCajaSubtitulo']}
                             </small>
                         </div>
 
                         <button type="button"
                                 class="btn-close mt-1"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['posAdmin.cerrar']}"
                                 onclick="PF('dlgAbrirCaja').hide();">
                         </button>
                     </div>
@@ -1844,22 +1844,22 @@
                     <div class="modal-body p-4 modal-pos-scroll">
                         <div class="mb-3">
                             <label class="form-label fw-semibold">
-                                Caja
+                                #{msg['posAdmin.caja']}
                             </label>
                             <h:selectOneMenu value="#{cajaBean.cajaGestionSeleccionada}" styleClass="form-select">
-                                <f:selectItem itemValue="Caja 04" itemLabel="Caja 04" />
-                                <f:selectItem itemValue="Caja 01" itemLabel="Caja 01" />
-                                <f:selectItem itemValue="Caja 02" itemLabel="Caja 02" />
-                                <f:selectItem itemValue="Caja 03" itemLabel="Caja 03" />
+                                <f:selectItem itemValue="Caja 04" itemLabel="#{msg['posAdmin.caja']} 04" />
+                                <f:selectItem itemValue="Caja 01" itemLabel="#{msg['posAdmin.caja']} 01" />
+                                <f:selectItem itemValue="Caja 02" itemLabel="#{msg['posAdmin.caja']} 02" />
+                                <f:selectItem itemValue="Caja 03" itemLabel="#{msg['posAdmin.caja']} 03" />
                             </h:selectOneMenu>
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label fw-semibold">
-                                Cajero responsable
+                                #{msg['posAdmin.cajeroResponsable']}
                             </label>
                             <h:selectOneMenu value="#{cajaBean.cajeroGestionSeleccionado}" styleClass="form-select">
-                                <f:selectItem itemValue="" itemLabel="Seleccionar cajero" />
+                                <f:selectItem itemValue="" itemLabel="#{msg['posAdmin.seleccionarCajero']}" />
                                 <f:selectItem itemValue="Ana Torres" itemLabel="Ana Torres" />
                                 <f:selectItem itemValue="Luis Ramírez" itemLabel="Luis Ramírez" />
                                 <f:selectItem itemValue="Carla Mendoza" itemLabel="Carla Mendoza" />
@@ -1868,7 +1868,7 @@
 
                         <div class="mb-3">
                             <label class="form-label fw-semibold">
-                                Fondo inicial
+                                #{msg['posAdmin.fondoInicial']}
                             </label>
                             <div class="input-group">
                                 <span class="input-group-text">
@@ -1886,8 +1886,7 @@
                             <div class="d-flex align-items-start gap-2">
                                 <i class="bi bi-info-circle text-warning fs-5"></i>
                                 <small>
-                                    La apertura de una caja quedará registrada con el usuario administrador,
-                                    fecha y hora de la operación.
+                                    #{msg['posAdmin.notaAperturaCaja']}
                                 </small>
                             </div>
                         </div>
@@ -1897,7 +1896,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary"
                                 onclick="PF('dlgAbrirCaja').hide();">
-                            Cancelar
+                            #{msg['posAdmin.cancelar']}
                         </button>
 
                         <button type="button"
@@ -1906,7 +1905,7 @@
                                 class="btn btn-primary-custom">
                             <p:ajax event="click" process="@form" update=":dlgMensajePosAdmin" />
                             <i class="bi bi-unlock me-1"></i>
-                            Abrir caja
+                            #{msg['posAdmin.abrirCaja']}
                         </button>
                     </div>
 
@@ -1930,16 +1929,16 @@
                     <div class="modal-header modal-pos-header p-4 d-flex justify-content-between align-items-start gap-2">
                         <div>
                             <h5 class="modal-title title-font fw-bold mb-0 modal-pos-titulo">
-                                Buscar venta
+                                #{msg['posAdmin.modalBuscarVentaTitulo']}
                             </h5>
                             <small class="text-muted">
-                                El administrador puede consultar cualquier operación de la sede.
+                                #{msg['posAdmin.modalBuscarVentaSubtitulo']}
                             </small>
                         </div>
 
                         <button type="button"
                                 class="btn-close mt-1"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['posAdmin.cerrar']}"
                                 onclick="PF('dlgBuscarVentaAdmin').hide();">
                         </button>
                     </div>
@@ -1951,12 +1950,12 @@
                             </span>
                             <h:inputText value="#{cajaBean.criterioModalVenta}"
                                          styleClass="form-control"
-                                         pt:placeholder="N.º de venta, pedido, cliente, DNI o comprobante..." />
+                                         pt:placeholder="#{msg['posAdmin.buscarModalPlaceholder']}" />
                             <button type="button"
                                     jsf:id="btnBuscarVentaModalAdmin"
                                     class="btn btn-primary-custom">
                                 <p:ajax event="click" process="@form" update="listaResultadosVentaModal" />
-                                Buscar
+                                #{msg['posAdmin.btnBuscar']}
                             </button>
                         </div>
 
@@ -1976,7 +1975,7 @@
                                                 #VTA-01092
                                             </div>
                                             <small class="text-muted">
-                                                María Torres · Caja 02 · Luis Ramírez
+                                                María Torres · #{msg['posAdmin.caja']} 02 · Luis Ramírez
                                             </small>
                                         </div>
                                         <div class="text-sm-end">
@@ -1985,7 +1984,7 @@
                                             </strong>
                                             <div>
                                                 <span class="badge bg-success-subtle text-success">
-                                                    Pagada
+                                                    #{msg['posAdmin.estadoPagada']}
                                                 </span>
                                             </div>
                                         </div>
@@ -2008,7 +2007,7 @@
                                                 #VTA-01091
                                             </div>
                                             <small class="text-muted">
-                                                José Ramírez · Caja 01 · Ana Torres
+                                                José Ramírez · #{msg['posAdmin.caja']} 01 · Ana Torres
                                             </small>
                                         </div>
                                         <div class="text-sm-end">
@@ -2017,7 +2016,7 @@
                                             </strong>
                                             <div>
                                                 <span class="badge bg-success-subtle text-success">
-                                                    Pagada
+                                                    #{msg['posAdmin.estadoPagada']}
                                                 </span>
                                             </div>
                                         </div>
@@ -2069,7 +2068,7 @@
                     <button type="button"
                             class="btn btn-primary-custom fw-bold w-100"
                             onclick="PF('dlgMensajePosAdmin').hide();">
-                        Aceptar
+                        #{msg['posAdmin.aceptar']}
                     </button>
 
                 </div>

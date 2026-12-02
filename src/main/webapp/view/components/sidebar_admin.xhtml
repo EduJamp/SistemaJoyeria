@@ -11,9 +11,9 @@
                 <i class="bi bi-person-fill"></i>
             </div>
             <div class="user-info overflow-hidden">
-                <h6 class="mb-0 text-truncate fw-bold">Usuario</h6>
+                <h6 class="mb-0 text-truncate fw-bold">#{msg['sidebar.usuario']}</h6>
                 <small class="text-muted d-block text-truncate">@user.admin</small>
-                <span class="badge badge-role mt-1">ADMIN</span>
+                <span class="badge badge-role mt-1">#{msg['sidebar.rolAdmin']}</span>
             </div>
         </div>
 
@@ -21,8 +21,8 @@
         <div class="sede-card mb-4 d-flex align-items-center gap-2">
             <i class="bi bi-geo-alt-fill text-primary-custom"></i>
             <div class="overflow-hidden">
-                <small class="d-block fw-bold text-truncate" style="font-size: 0.7rem;">SEDE CONECTADA</small>
-                <span class="text-truncate d-block" style="font-size: 0.85rem;">Sede Central - Centro de Lima</span>
+                <small class="d-block fw-bold text-truncate" style="font-size: 0.7rem;">#{msg['sidebar.sedeConectada']}</small>
+                <span class="text-truncate d-block" style="font-size: 0.85rem;">#{msg['sidebar.sedeCentralDetalle']}</span>
             </div>
             <span class="active-dot ms-auto"></span>
         </div>
@@ -34,32 +34,32 @@
             <li class="menu-item">
                 <a href="#" class="menu-link view-link active" data-view="dashboard">
                     <i class="bi bi-house-door"></i>
-                    <span>Dashboard</span>
+                    <span>#{msg['sidebar.dashboard']}</span>
                 </a>
             </li>
 
             <!-- MAESTRAS -->
-            <li class="menu-header mt-3">MAESTRAS</li>
+            <li class="menu-header mt-3">#{msg['sidebar.headerMaestras']}</li>
 
             <!-- INVENTARIO -->
             <li class="menu-item">
                 <a href="#menuInventario" data-bs-toggle="collapse" class="menu-link has-arrow text-nowrap" aria-expanded="false">
                     <i class="bi bi-box-seam"></i>
-                    <span>Inventario</span>
+                    <span>#{msg['sidebar.inventario']}</span>
                 </a>
                 <div class="collapse" id="menuInventario">
                     <ul class="list-unstyled submenu">
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=productos" class="submenu-link view-link" data-view="productos">Productos</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=productos" class="submenu-link view-link" data-view="productos">#{msg['sidebar.productos']}</a>
                         </li>
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=categorias" class="submenu-link view-link" data-view="categorias">Categorías</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=categorias" class="submenu-link view-link" data-view="categorias">#{msg['sidebar.categorias']}</a>
                         </li>
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=metodospago" class="submenu-link view-link" data-view="metodospago">Metodos de Pago</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=metodospago" class="submenu-link view-link" data-view="metodospago">#{msg['sidebar.metodosPago']}</a>
                         </li>
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=auditoria-inventario" class="submenu-link view-link" data-view="auditoria-inventario">Auditoria de Inventario</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=auditoria-inventario" class="submenu-link view-link" data-view="auditoria-inventario">#{msg['sidebar.auditoriaInventario']}</a>
                         </li>
                     </ul>
                 </div>
@@ -69,15 +69,15 @@
             <li class="menu-item">
                 <a href="#menuAsignaciones" data-bs-toggle="collapse" class="menu-link has-arrow text-nowrap" aria-expanded="false">
                     <i class="bi bi-diagram-3"></i>
-                    <span>Asignaciones</span>
+                    <span>#{msg['sidebar.asignaciones']}</span>
                 </a>
                 <div class="collapse" id="menuAsignaciones">
                     <ul class="list-unstyled submenu">
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=sedes" class="submenu-link view-link" data-view="sedes">Sedes</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=sedes" class="submenu-link view-link" data-view="sedes">#{msg['sidebar.sedes']}</a>
                         </li>
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=empleados" class="submenu-link view-link" data-view="empleados">Empleados</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=empleados" class="submenu-link view-link" data-view="empleados">#{msg['sidebar.empleados']}</a>
                         </li>
                     </ul>
                 </div>
@@ -87,18 +87,18 @@
             <li class="menu-item">
                 <a href="#menuVentas" data-bs-toggle="collapse" class="menu-link has-arrow text-nowrap" aria-expanded="false">
                     <i class="bi bi-bag-check"></i>
-                    <span>Ventas</span>
+                    <span>#{msg['sidebar.ventas']}</span>
                 </a>
                 <div class="collapse" id="menuVentas">
                     <ul class="list-unstyled submenu">
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=nueva-venta" class="submenu-link view-link" data-view="nueva-venta">Nueva Venta</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=nueva-venta" class="submenu-link view-link" data-view="nueva-venta">#{msg['sidebar.nuevaVenta']}</a>
                         </li>
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=mis-ventas" class="submenu-link view-link" data-view="mis-ventas">Mis Ventas</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=mis-ventas" class="submenu-link view-link" data-view="mis-ventas">#{msg['sidebar.misVentas']}</a>
                         </li>
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=detalle-ventas" class="submenu-link view-link" data-view="detalle-ventas">Detalle de Ventas</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=detalle-ventas" class="submenu-link view-link" data-view="detalle-ventas">#{msg['sidebar.detalleVentas']}</a>
                         </li>
                     </ul>
                 </div>
@@ -108,18 +108,18 @@
             <li class="menu-item">
                 <a href="#menuCaja" data-bs-toggle="collapse" class="menu-link has-arrow text-nowrap" aria-expanded="false">
                     <i class="bi bi-calculator"></i>
-                    <span>Caja</span>
+                    <span>#{msg['sidebar.caja']}</span>
                 </a>
                 <div class="collapse" id="menuCaja">
                     <ul class="list-unstyled submenu">
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=apertura" class="submenu-link view-link" data-view="apertura">Apertura de Caja</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=apertura" class="submenu-link view-link" data-view="apertura">#{msg['sidebar.aperturaCaja']}</a>
                         </li>
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=pos" class="submenu-link view-link" data-view="pos">Punto de Venta</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=pos" class="submenu-link view-link" data-view="pos">#{msg['sidebar.puntoVenta']}</a>
                         </li>
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=cierre-caja" class="submenu-link view-link" data-view="cierre-caja">Cierre de Caja</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=cierre-caja" class="submenu-link view-link" data-view="cierre-caja">#{msg['sidebar.cierreCaja']}</a>
                         </li>
                     </ul>
                 </div>
@@ -129,28 +129,28 @@
             <li class="menu-item">
                 <a href="#menuGestion" data-bs-toggle="collapse" class="menu-link has-arrow text-nowrap" aria-expanded="false">
                     <i class="bi bi-sliders"></i>
-                    <span>Gestion</span>
+                    <span>#{msg['sidebar.gestion']}</span>
                 </a>
                 <div class="collapse" id="menuGestion">
                     <ul class="list-unstyled submenu">
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=clientes" class="submenu-link view-link" data-view="clientes">Clientes</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=clientes" class="submenu-link view-link" data-view="clientes">#{msg['sidebar.clientes']}</a>
                         </li>
                         <li>
-                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=promociones" class="submenu-link view-link" data-view="promociones">Promociones</a>
+                            <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=promociones" class="submenu-link view-link" data-view="promociones">#{msg['sidebar.promociones']}</a>
                         </li>
                     </ul>
                 </div>
             </li>
 
             <!-- SEGURIDAD -->
-            <li class="menu-header mt-3">SEGURIDAD</li>
+            <li class="menu-header mt-3">#{msg['sidebar.headerSeguridad']}</li>
 
             <!-- USUARIOS -->
             <li class="menu-item">
                 <a href="#{request.contextPath}/view/admin_vista.xhtml?vistaActiva=usuarios" class="menu-link view-link" data-view="usuarios">
                     <i class="bi bi-people"></i>
-                    <span>Usuarios</span>
+                    <span>#{msg['sidebar.usuarios']}</span>
                 </a>
             </li>
 

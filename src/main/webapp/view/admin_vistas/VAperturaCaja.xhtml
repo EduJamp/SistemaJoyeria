@@ -75,15 +75,15 @@
 
             <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
                 <div>
-                    <h3 class="fw-bold title-font mb-1">Apertura de Caja</h3>
-                    <p class="text-muted mb-0">Registra el monto inicial con el que abres la caja del turno.</p>
+                    <h3 class="fw-bold title-font mb-1">#{msg['apertura.titulo']}</h3>
+                    <p class="text-muted mb-0">#{msg['apertura.subtitulo']}</p>
                 </div>
 
                 <h:panelGroup rendered="#{cajaBean.cajaAbierta}">
-                    <span class="badge" style="background-color:#22c55e;">CAJA ABIERTA</span>
+                    <span class="badge" style="background-color:#22c55e;">#{msg['apertura.cajaAbierta']}</span>
                 </h:panelGroup>
                 <h:panelGroup rendered="#{not cajaBean.cajaAbierta}">
-                    <span class="badge" style="background-color:#ef4444;">CAJA CERRADA</span>
+                    <span class="badge" style="background-color:#ef4444;">#{msg['apertura.cajaCerrada']}</span>
                 </h:panelGroup>
             </div>
 
@@ -91,32 +91,32 @@
                 <div class="col-lg-7">
                     <div class="custom-card card border-0">
                         <div class="card-body p-4">
-                            <h5 class="fw-bold mb-4 title-font">Datos de apertura</h5>
+                            <h5 class="fw-bold mb-4 title-font">#{msg['apertura.datosApertura']}</h5>
 
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">SEDE</label>
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['apertura.sede']}</label>
                                     <h:selectOneMenu id="sede"
                                                      value="#{cajaBean.sede}"
                                                      styleClass="form-select"
                                                      disabled="#{cajaBean.cajaAbierta}">
-                                        <f:selectItem itemValue="Sede Central" itemLabel="Sede Central" />
-                                        <f:selectItem itemValue="Miraflores" itemLabel="Miraflores" />
-                                        <f:selectItem itemValue="San Isidro" itemLabel="San Isidro" />
+                                        <f:selectItem itemValue="Sede Central" itemLabel="#{msg['apertura.sedeCentral']}" />
+                                        <f:selectItem itemValue="Miraflores" itemLabel="#{msg['apertura.miraflores']}" />
+                                        <f:selectItem itemValue="San Isidro" itemLabel="#{msg['apertura.sanIsidro']}" />
                                     </h:selectOneMenu>
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">RESPONSABLE</label>
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['apertura.responsable']}</label>
                                     <h:inputText id="responsable"
                                                  value="#{cajaBean.responsable}"
                                                  styleClass="form-control"
-                                                 pt:placeholder="Nombre del responsable"
+                                                 pt:placeholder="#{msg['apertura.responsablePlaceholder']}"
                                                  readonly="#{cajaBean.cajaAbierta}" />
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">MONTO INICIAL (S/)</label>
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['apertura.montoInicial']}</label>
                                     <h:inputText id="montoInicial"
                                                  value="#{cajaBean.montoInicial}"
                                                  styleClass="form-control"
@@ -128,21 +128,21 @@
                                 </div>
 
                                 <div class="col-md-6">
-                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA Y HORA</label>
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['apertura.fechaHora']}</label>
                                     <h:inputText id="fechaApertura"
                                                  value="#{cajaBean.cajaAbierta ? cajaBean.cajaActual.fechaApertura : ''}"
                                                  styleClass="form-control"
-                                                 pt:placeholder="Se genera automáticamente"
+                                                 pt:placeholder="#{msg['apertura.fechaPlaceholder']}"
                                                  disabled="true" />
                                 </div>
 
                                 <div class="col-12">
-                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">OBSERVACIONES (OPCIONAL)</label>
+                                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['apertura.observaciones']}</label>
                                     <h:inputTextarea id="observaciones"
                                                      value="#{cajaBean.observaciones}"
                                                      styleClass="form-control"
                                                      rows="3"
-                                                     pt:placeholder="Ej: billetes revisados..."
+                                                     pt:placeholder="#{msg['apertura.observacionesPlaceholder']}"
                                                      disabled="#{cajaBean.cajaAbierta}" />
                                 </div>
                             </div>
@@ -153,7 +153,7 @@
                                     class="btn btn-primary-custom fw-bold mt-4"
                                     disabled="#{cajaBean.cajaAbierta ? 'disabled' : null}">
                                 <p:ajax process="@form" update="@form :dlgMensajeCaja" />
-                                <i class="bi bi-unlock-fill"></i> Aperturar caja
+                                <i class="bi bi-unlock-fill"></i> #{msg['apertura.btnAperturar']}
                             </button>
                         </div>
                     </div>
@@ -162,12 +162,12 @@
                 <div class="col-lg-5">
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-4">
-                            <h5 class="fw-bold mb-3 title-font">Antes de empezar</h5>
+                            <h5 class="fw-bold mb-3 title-font">#{msg['apertura.antesEmpezar']}</h5>
                             <ul class="text-muted" style="font-size: 0.9rem; padding-left: 18px;">
-                                <li class="mb-2">Cuenta el efectivo físico disponible en caja.</li>
-                                <li class="mb-2">Verifica que el monto coincida con el cierre anterior.</li>
-                                <li class="mb-2">Registra cualquier diferencia en observaciones.</li>
-                                <li>Una vez aperturada, podrás usar el Punto de Venta.</li>
+                                <li class="mb-2">#{msg['apertura.consejo1']}</li>
+                                <li class="mb-2">#{msg['apertura.consejo2']}</li>
+                                <li class="mb-2">#{msg['apertura.consejo3']}</li>
+                                <li>#{msg['apertura.consejo4']}</li>
                             </ul>
                         </div>
                     </div>
@@ -214,7 +214,7 @@
                     <button type="button"
                             class="btn btn-primary-custom fw-bold w-100"
                             onclick="PF('dlgMensajeCaja').hide();">
-                        Aceptar
+                        #{msg['apertura.aceptar']}
                     </button>
 
                 </div>

@@ -131,10 +131,10 @@
 
         <div class="mb-4">
             <h3 class="fw-bold title-font mb-1">
-                Sedes
+                #{msg['sede.titulo']}
             </h3>
             <p class="text-muted">
-                Administración de las sedes de Liamy Import.
+                #{msg['sede.subtitulo']}
             </p>
         </div>
 
@@ -148,7 +148,7 @@
                         <h:inputText id="txtBuscarSede"
                                      value="#{sedeBean.criterio}"
                                      styleClass="form-control"
-                                     pt:placeholder="Buscar sedes...">
+                                     pt:placeholder="#{msg['sede.buscarPlaceholder']}">
                             <p:ajax event="keyup"
                                     delay="350"
                                     listener="#{sedeBean.cargarSedes}"
@@ -175,7 +175,7 @@
                                     update=":formNuevaSede"
                                     oncomplete="PF('nuevaSedeModal').show();" />
                             <i class="bi bi-plus-lg me-1"></i>
-                            Nuevo
+                            #{msg['sede.btnNuevo']}
                         </button>
                     </h:form>
                 </div>
@@ -186,13 +186,13 @@
                         <table class="table custom-table table-hover align-middle text-nowrap mb-0">
                             <thead>
                             <tr>
-                                <th>Principal</th>
-                                <th>Nombre <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
-                                <th>Dirección <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
-                                <th>Ciudad <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
-                                <th>Teléfono <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
-                                <th>Estado</th>
-                                <th class="text-end">Acciones</th>
+                                <th>#{msg['sede.colPrincipal']}</th>
+                                <th>#{msg['sede.colNombre']} <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th>#{msg['sede.colDireccion']} <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th>#{msg['sede.colCiudad']} <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th>#{msg['sede.colTelefono']} <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th>#{msg['sede.colEstado']}</th>
+                                <th class="text-end">#{msg['sede.colAcciones']}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -204,10 +204,10 @@
                                 <tr>
                                     <td>
                                         <h:panelGroup rendered="#{s.esPrincipal}">
-                                            <span class="badge bg-pink-light text-primary-custom">Sí</span>
+                                            <span class="badge bg-pink-light text-primary-custom">#{msg['sede.si']}</span>
                                         </h:panelGroup>
                                         <h:panelGroup rendered="#{not s.esPrincipal}">
-                                            <span class="text-muted">No</span>
+                                            <span class="text-muted">#{msg['sede.no']}</span>
                                         </h:panelGroup>
                                     </td>
                                     <td class="fw-semibold">#{s.nombre}</td>
@@ -216,7 +216,7 @@
                                     <td>#{empty s.telefono ? '-' : s.telefono}</td>
                                     <td>
                                         <span class="badge" style="background-color: #{colorBadge};">
-                                            #{nombreEstado}
+                                            #{isActivo ? msg['sede.estadoActivo'] : msg['sede.estadoInactivo']}
                                         </span>
                                     </td>
                                     <td class="text-end">
@@ -225,7 +225,7 @@
                                                 jsf:id="btnEditarSede"
                                                 jsf:action="#{sedeBean.prepararEdicion(s)}"
                                                 class="btn btn-link text-primary-custom p-0 me-2"
-                                                title="Editar">
+                                                title="#{msg['sede.editar']}">
                                             <p:ajax event="click"
                                                     process="@this"
                                                     update=":formEditarSede"
@@ -238,7 +238,7 @@
                                                 jsf:id="btnEliminarSede"
                                                 jsf:action="#{sedeBean.prepararEdicion(s)}"
                                                 class="btn btn-link text-danger p-0 border-0 bg-transparent"
-                                                title="Eliminar">
+                                                title="#{msg['sede.eliminar']}">
                                             <p:ajax event="click"
                                                     process="@this"
                                                     update=":formEliminarSede"
@@ -254,8 +254,8 @@
                                     <td colspan="7" class="text-center py-5">
                                         <div class="d-flex flex-column align-items-center justify-content-center text-muted">
                                             <i class="bi bi-inbox fs-1 mb-2"></i>
-                                            <h6 class="fw-semibold mb-0">No hay registros disponibles</h6>
-                                            <small>No se encontraron datos para mostrar en esta tabla.</small>
+                                            <h6 class="fw-semibold mb-0">#{msg['sede.sinRegistrosTitulo']}</h6>
+                                            <small>#{msg['sede.sinRegistrosSubtitulo']}</small>
                                         </div>
                                     </td>
                                 </tr>
@@ -281,59 +281,59 @@
             <h:form id="formNuevaSede" prependId="false">
                 <div class="modal-content custom-card border-0 modal-sede-box">
                     <div class="modal-sede-header">
-                        <h5 class="modal-title fw-bold title-font mb-0">Nueva Sede</h5>
+                        <h5 class="modal-title fw-bold title-font mb-0">#{msg['sede.modalNuevoTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['sede.cerrar']}"
                                 onclick="PF('nuevaSedeModal').hide();"></button>
                     </div>
 
                     <div class="modal-sede-scroll">
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['sede.labelNombre']}</label>
                             <h:inputText id="nsNombre"
                                          value="#{sedeBean.nombre}"
                                          styleClass="form-control"
-                                         pt:placeholder="Ej: Sede Norte"
+                                         pt:placeholder="#{msg['sede.placeholderNombre']}"
                                          required="true" />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DIRECCIÓN</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['sede.labelDireccion']}</label>
                             <h:inputText id="nsDireccion"
                                          value="#{sedeBean.direccion}"
                                          styleClass="form-control"
-                                         pt:placeholder="Ej: Av. Los Pinos 123"
+                                         pt:placeholder="#{msg['sede.placeholderDireccion']}"
                                          required="true" />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CIUDAD</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['sede.labelCiudad']}</label>
                             <h:inputText id="nsCiudad"
                                          value="#{sedeBean.ciudad}"
                                          styleClass="form-control"
-                                         pt:placeholder="Ej: Chimbote"
+                                         pt:placeholder="#{msg['sede.placeholderCiudad']}"
                                          required="true" />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['sede.labelTelefono']}</label>
                             <h:inputText id="nsTelefono"
                                          value="#{sedeBean.telefono}"
                                          styleClass="form-control"
-                                         pt:placeholder="Ej: 987654321" />
+                                         pt:placeholder="#{msg['sede.placeholderTelefono']}" />
                         </div>
                         <div class="mb-3 form-check">
                             <h:selectBooleanCheckbox id="checkPrincipal"
                                                      value="#{sedeBean.esPrincipal}"
                                                      styleClass="form-check-input" />
-                            <label class="form-check-label fw-semibold" for="checkPrincipal" style="font-size: 0.85rem;">¿Es sede principal?</label>
+                            <label class="form-check-label fw-semibold" for="checkPrincipal" style="font-size: 0.85rem;">#{msg['sede.esSedePrincipal']}</label>
                         </div>
                         <div class="mb-0">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['sede.labelEstado']}</label>
                             <h:selectOneMenu id="nsEstado"
                                              value="#{sedeBean.estado}"
                                              styleClass="form-select"
                                              required="true">
-                                <f:selectItem itemValue="activo" itemLabel="Activo" />
-                                <f:selectItem itemValue="inactivo" itemLabel="Inactivo" />
+                                <f:selectItem itemValue="activo" itemLabel="#{msg['sede.estadoActivo']}" />
+                                <f:selectItem itemValue="inactivo" itemLabel="#{msg['sede.estadoInactivo']}" />
                             </h:selectOneMenu>
                         </div>
                     </div>
@@ -342,7 +342,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold"
                                 onclick="PF('nuevaSedeModal').hide();">
-                            Cancelar
+                            #{msg['sede.cancelar']}
                         </button>
                         <button type="button"
                                 jsf:id="btnGuardarNuevaSede"
@@ -352,7 +352,7 @@
                                     process="@form"
                                     update=":panelTablaSedes :formNuevaSede :growlSedes"
                                     oncomplete="if (!args.validationFailed) { PF('nuevaSedeModal').hide(); }" />
-                            <i class="bi bi-check2-circle"></i> Guardar sede
+                            <i class="bi bi-check2-circle"></i> #{msg['sede.guardarSede']}
                         </button>
                     </div>
                 </div>
@@ -372,38 +372,38 @@
             <h:form id="formEditarSede" prependId="false">
                 <div class="modal-content custom-card border-0 modal-sede-box">
                     <div class="modal-sede-header">
-                        <h5 class="modal-title fw-bold title-font mb-0">Editar Sede</h5>
+                        <h5 class="modal-title fw-bold title-font mb-0">#{msg['sede.modalEditarTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['sede.cerrar']}"
                                 onclick="PF('modalEditarSede').hide();"></button>
                     </div>
 
                     <div class="modal-sede-scroll">
                         <h:inputHidden id="esId" value="#{sedeBean.id}" />
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['sede.labelNombre']}</label>
                             <h:inputText id="esNombre"
                                          value="#{sedeBean.nombre}"
                                          styleClass="form-control"
                                          required="true" />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DIRECCIÓN</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['sede.labelDireccion']}</label>
                             <h:inputText id="esDireccion"
                                          value="#{sedeBean.direccion}"
                                          styleClass="form-control"
                                          required="true" />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CIUDAD</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['sede.labelCiudad']}</label>
                             <h:inputText id="esCiudad"
                                          value="#{sedeBean.ciudad}"
                                          styleClass="form-control"
                                          required="true" />
                         </div>
                         <div class="mb-3">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['sede.labelTelefono']}</label>
                             <h:inputText id="esTelefono"
                                          value="#{sedeBean.telefono}"
                                          styleClass="form-control" />
@@ -412,16 +412,16 @@
                             <h:selectBooleanCheckbox id="checkPrincipalEdit"
                                                      value="#{sedeBean.esPrincipal}"
                                                      styleClass="form-check-input" />
-                            <label class="form-check-label fw-semibold" for="checkPrincipalEdit" style="font-size: 0.85rem;">¿Es sede principal?</label>
+                            <label class="form-check-label fw-semibold" for="checkPrincipalEdit" style="font-size: 0.85rem;">#{msg['sede.esSedePrincipal']}</label>
                         </div>
                         <div class="mb-0">
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['sede.labelEstado']}</label>
                             <h:selectOneMenu id="esEstado"
                                              value="#{sedeBean.estado}"
                                              styleClass="form-select"
                                              required="true">
-                                <f:selectItem itemValue="activo" itemLabel="Activo" />
-                                <f:selectItem itemValue="inactivo" itemLabel="Inactivo" />
+                                <f:selectItem itemValue="activo" itemLabel="#{msg['sede.estadoActivo']}" />
+                                <f:selectItem itemValue="inactivo" itemLabel="#{msg['sede.estadoInactivo']}" />
                             </h:selectOneMenu>
                         </div>
                     </div>
@@ -430,7 +430,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold"
                                 onclick="PF('modalEditarSede').hide();">
-                            Cancelar
+                            #{msg['sede.cancelar']}
                         </button>
                         <button type="button"
                                 jsf:id="btnActualizarSede"
@@ -440,7 +440,7 @@
                                     process="@form"
                                     update=":panelTablaSedes :growlSedes"
                                     oncomplete="if (!args.validationFailed) { PF('modalEditarSede').hide(); }" />
-                            <i class="bi bi-check2-circle"></i> Guardar cambios
+                            <i class="bi bi-check2-circle"></i> #{msg['sede.guardarCambios']}
                         </button>
                     </div>
                 </div>
@@ -462,15 +462,15 @@
                     <div class="modal-sede-header pb-0 justify-content-end">
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['sede.cerrar']}"
                                 onclick="PF('modalEliminarSede').hide();"></button>
                     </div>
 
                     <div class="modal-sede-scroll pt-2">
                         <i class="bi bi-exclamation-circle text-danger mb-3" style="font-size: 3.5rem;"></i>
-                        <h4 class="fw-bold mb-2">¿Eliminar sede?</h4>
+                        <h4 class="fw-bold mb-2">#{msg['sede.modalEliminarPregunta']}</h4>
                         <p class="text-muted mb-0">
-                            Estás a punto de eliminar <strong>#{sedeBean.nombre}</strong>. Esta acción es permanente y no se puede deshacer.
+                            #{msg['sede.modalEliminarParte1']} <strong>#{sedeBean.nombre}</strong>. #{msg['sede.modalEliminarParte2']}
                         </p>
                     </div>
 
@@ -478,7 +478,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold px-4"
                                 onclick="PF('modalEliminarSede').hide();">
-                            Cancelar
+                            #{msg['sede.cancelar']}
                         </button>
                         <button type="button"
                                 jsf:id="btnConfirmarEliminarSede"
@@ -489,7 +489,7 @@
                                     process="@this"
                                     update=":panelTablaSedes :growlSedes"
                                     oncomplete="PF('modalEliminarSede').hide();" />
-                            <i class="bi bi-trash"></i> Sí, eliminar
+                            <i class="bi bi-trash"></i> #{msg['sede.siEliminar']}
                         </button>
                     </div>
                 </div>

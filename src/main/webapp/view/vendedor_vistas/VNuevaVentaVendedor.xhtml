@@ -124,8 +124,8 @@
              class="view-section #{vistaActiva eq 'nueva-venta' or param.vistaActiva eq 'nueva-venta' or param.view eq 'nueva-venta' or (empty vistaActiva and empty param.vistaActiva and empty param.view and ventaBean.vistaActiva eq 'nueva-venta') ? 'active' : ''}">
 
         <div class="mb-4">
-            <h3 class="fw-bold title-font mb-1" style="color: var(--text-color);">Nueva Venta</h3>
-            <p class="mb-0" style="color: var(--text-color); opacity: 0.75;">Registra una nueva venta y agrega los productos al carrito.</p>
+            <h3 class="fw-bold title-font mb-1" style="color: var(--text-color);">#{msg['nuevaVenta.titulo']}</h3>
+            <p class="mb-0" style="color: var(--text-color); opacity: 0.75;">#{msg['nuevaVenta.subtitulo']}</p>
         </div>
 
         <h:form id="formNuevaVenta" prependId="false">
@@ -139,7 +139,7 @@
                     <div class="custom-card card border-0 mb-4">
                         <div class="card-body p-4">
 
-                            <h5 class="fw-bold mb-4 title-font" style="color: var(--text-color);">Datos de la venta</h5>
+                            <h5 class="fw-bold mb-4 title-font" style="color: var(--text-color);">#{msg['nuevaVenta.datosVentaTitulo']}</h5>
 
                             <div class="row g-3">
 
@@ -147,7 +147,7 @@
                                 <div class="col-md-7">
 
                                     <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
-                                        CLIENTE
+                                        #{msg['nuevaVenta.labelCliente']}
                                     </label>
 
                                     <div class="position-relative">
@@ -156,12 +156,12 @@
                                             <h:inputText id="clienteBuscador"
                                                          value="#{ventaBean.cliente}"
                                                          styleClass="form-control"
-                                                         pt:placeholder="Buscar cliente por nombre o DNI..."
+                                                         pt:placeholder="#{msg['nuevaVenta.placeholderBuscarCliente']}"
                                                          autocomplete="off" />
                                             <button type="button"
                                                     id="btnNuevoCliente"
                                                     class="btn btn-outline-secondary"
-                                                    title="Registrar cliente nuevo"
+                                                    title="#{msg['nuevaVenta.titleRegistrarCliente']}"
                                                     onclick="PF('nuevoClienteVentaModal').show();">
                                                 <i class="bi bi-person-plus"></i>
                                             </button>
@@ -179,7 +179,7 @@
                                         <button type="button"
                                                 id="btnQuitarCliente"
                                                 class="chip-close"
-                                                title="Quitar cliente"
+                                                title="#{msg['nuevaVenta.titleQuitarCliente']}"
                                                 onclick="quitarClienteNuevaVenta();">
                                             <i class="bi bi-x"></i>
                                         </button>
@@ -190,25 +190,25 @@
                                 <!-- TIPO DE COMPROBANTE -->
                                 <div class="col-md-2">
                                     <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
-                                        COMPROBANTE
+                                        #{msg['nuevaVenta.labelComprobante']}
                                     </label>
                                     <h:selectOneMenu id="ventaComprobante"
                                                      value="#{ventaBean.comprobante}"
                                                      styleClass="form-select">
-                                        <f:selectItem itemValue="Boleta" itemLabel="Boleta" />
-                                        <f:selectItem itemValue="Factura" itemLabel="Factura" />
+                                        <f:selectItem itemValue="Boleta" itemLabel="#{msg['nuevaVenta.compBoleta']}" />
+                                        <f:selectItem itemValue="Factura" itemLabel="#{msg['nuevaVenta.compFactura']}" />
                                     </h:selectOneMenu>
                                 </div>
 
                                 <!-- SEDE -->
                                 <div class="col-md-3">
                                     <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
-                                        SEDE
+                                        #{msg['nuevaVenta.labelSede']}
                                     </label>
                                     <div class="locked-field">
                                         <i class="bi bi-geo-alt-fill text-primary-custom"></i>
-                                        <span id="ventaSedeFija">Sede Central</span>
-                                        <i class="bi bi-lock-fill locked-icon" title="La sede se toma de tu sesión activa"></i>
+                                        <span id="ventaSedeFija">#{msg['nuevaVenta.sedeCentral']}</span>
+                                        <i class="bi bi-lock-fill locked-icon" title="#{msg['nuevaVenta.titleSedeSesion']}"></i>
                                     </div>
                                 </div>
 
@@ -221,7 +221,7 @@
                     <div class="custom-card card border-0 mb-4">
                         <div class="card-body p-4">
 
-                            <h5 class="fw-bold mb-3 title-font" style="color: var(--text-color);">Agregar producto</h5>
+                            <h5 class="fw-bold mb-3 title-font" style="color: var(--text-color);">#{msg['nuevaVenta.agregarProductoTitulo']}</h5>
 
                             <div class="position-relative mb-3">
 
@@ -232,7 +232,7 @@
                                     <input type="text"
                                            id="productoBuscador"
                                            class="form-control"
-                                           placeholder="Busca por nombre o código de barras..."
+                                           placeholder="#{msg['nuevaVenta.placeholderBuscarProducto']}"
                                            autocomplete="off" />
                                 </div>
 
@@ -259,7 +259,7 @@
                                             id="btnQuitarProducto"
                                             class="btn btn-link p-0"
                                             style="color: var(--text-color); opacity: 0.7;"
-                                            title="Cambiar producto"
+                                            title="#{msg['nuevaVenta.titleCambiarProducto']}"
                                             onclick="quitarProductoNuevaVenta();">
                                         <i class="bi bi-x-circle fs-5"></i>
                                     </button>
@@ -268,35 +268,35 @@
 
                                 <!-- Tabla de precios por volumen (NO editable) -->
                                 <label class="form-label fw-bold mb-2" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
-                                    PRECIOS POR VOLUMEN
+                                    #{msg['nuevaVenta.labelPreciosVolumen']}
                                 </label>
 
                                 <div class="row g-2 mb-4" id="tablaTarifas">
 
                                     <div class="col-6 col-md-3">
                                         <div class="tarifa-box" data-tier="unidad">
-                                            <small class="d-block" style="font-size:0.65rem; color: var(--text-color); opacity: 0.7;">UNIDAD</small>
+                                            <small class="d-block" style="font-size:0.65rem; color: var(--text-color); opacity: 0.7;">#{msg['nuevaVenta.tierUnidad']}</small>
                                             <span class="fw-bold tarifa-precio" data-precio-tier="unidad">S/ 0.00</span>
                                         </div>
                                     </div>
 
                                     <div class="col-6 col-md-3">
                                         <div class="tarifa-box" data-tier="cuarto">
-                                            <small class="d-block" style="font-size:0.65rem; color: var(--text-color); opacity: 0.7;">1/4 DOCENA (3+)</small>
+                                            <small class="d-block" style="font-size:0.65rem; color: var(--text-color); opacity: 0.7;">#{msg['nuevaVenta.tierCuartoDocena']}</small>
                                             <span class="fw-bold tarifa-precio" data-precio-tier="cuarto">S/ 0.00</span>
                                         </div>
                                     </div>
 
                                     <div class="col-6 col-md-3">
                                         <div class="tarifa-box" data-tier="media">
-                                            <small class="d-block" style="font-size:0.65rem; color: var(--text-color); opacity: 0.7;">1/2 DOCENA (6+)</small>
+                                            <small class="d-block" style="font-size:0.65rem; color: var(--text-color); opacity: 0.7;">#{msg['nuevaVenta.tierMediaDocena']}</small>
                                             <span class="fw-bold tarifa-precio" data-precio-tier="media">S/ 0.00</span>
                                         </div>
                                     </div>
 
                                     <div class="col-6 col-md-3">
                                         <div class="tarifa-box" data-tier="docena">
-                                            <small class="d-block" style="font-size:0.65rem; color: var(--text-color); opacity: 0.7;">DOCENA A MÁS (12+)</small>
+                                            <small class="d-block" style="font-size:0.65rem; color: var(--text-color); opacity: 0.7;">#{msg['nuevaVenta.tierDocenaMas']}</small>
                                             <span class="fw-bold tarifa-precio" data-precio-tier="docena">S/ 0.00</span>
                                         </div>
                                     </div>
@@ -306,19 +306,19 @@
                                 <div class="row g-3 align-items-end">
 
                                     <div class="col-md-3">
-                                        <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">CANTIDAD</label>
+                                        <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['nuevaVenta.labelCantidad']}</label>
                                         <input type="number" id="productoCantidad" class="form-control" min="1" value="1" />
                                     </div>
 
                                     <div class="col-md-4">
-                                        <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">TARIFA APLICADA</label>
+                                        <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['nuevaVenta.labelTarifaAplicada']}</label>
                                         <div class="locked-field">
-                                            <span id="tarifaAplicadaNombre" class="fw-semibold">Unidad</span>
+                                            <span id="tarifaAplicadaNombre" class="fw-semibold">#{msg['nuevaVenta.tarifaUnidad']}</span>
                                         </div>
                                     </div>
 
                                     <div class="col-md-3">
-                                        <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">PRECIO UNIT.</label>
+                                        <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['nuevaVenta.labelPrecioUnit']}</label>
                                         <div class="locked-field justify-content-center">
                                             <span id="precioAplicado" class="fw-bold text-primary-custom">S/ 0.00</span>
                                         </div>
@@ -337,7 +337,7 @@
                             <!-- Estado vacío antes de elegir un producto -->
                             <div id="productoVacioMensaje" class="text-center py-4" style="color: var(--text-color); opacity: 0.7;">
                                 <i class="bi bi-search fs-3 d-block mb-2"></i>
-                                Busca un producto arriba para ver sus precios y agregarlo.
+                                #{msg['nuevaVenta.sinProductoSeleccionado']}
                             </div>
 
                         </div>
@@ -347,24 +347,24 @@
                     <div class="custom-card card border-0">
                         <div class="card-body p-4">
 
-                            <h5 class="fw-bold mb-4 title-font" style="color: var(--text-color);">Productos agregados</h5>
+                            <h5 class="fw-bold mb-4 title-font" style="color: var(--text-color);">#{msg['nuevaVenta.productosAgregadosTitulo']}</h5>
 
                             <div class="table-responsive">
                                 <table class="table custom-table align-middle mb-0">
                                     <thead>
                                     <tr>
-                                        <th>PRODUCTO</th>
-                                        <th>CANTIDAD</th>
-                                        <th>TARIFA</th>
-                                        <th>PRECIO UNIT.</th>
-                                        <th>SUBTOTAL</th>
-                                        <th class="text-end">ACCIÓN</th>
+                                        <th>#{msg['nuevaVenta.colProducto']}</th>
+                                        <th>#{msg['nuevaVenta.colCantidad']}</th>
+                                        <th>#{msg['nuevaVenta.colTarifa']}</th>
+                                        <th>#{msg['nuevaVenta.colPrecioUnit']}</th>
+                                        <th>#{msg['nuevaVenta.colSubtotal']}</th>
+                                        <th class="text-end">#{msg['nuevaVenta.colAccion']}</th>
                                     </tr>
                                     </thead>
                                     <tbody id="carritoBody">
                                     <tr id="carritoVacio">
                                         <td colspan="6" class="text-center py-4" style="color: var(--text-color); opacity: 0.7;">
-                                            Aún no agregaste productos a esta venta.
+                                            #{msg['nuevaVenta.carritoVacio']}
                                         </td>
                                     </tr>
                                     </tbody>
@@ -382,27 +382,27 @@
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-4 d-flex flex-column">
 
-                            <h5 class="fw-bold mb-4 title-font" style="color: var(--text-color);">Resumen</h5>
+                            <h5 class="fw-bold mb-4 title-font" style="color: var(--text-color);">#{msg['nuevaVenta.resumenTitulo']}</h5>
 
                             <div class="d-flex justify-content-between mb-2">
-                                <span style="color: var(--text-color); opacity: 0.75;">Items</span>
+                                <span style="color: var(--text-color); opacity: 0.75;">#{msg['nuevaVenta.resumenItems']}</span>
                                 <span id="resumenItems" class="fw-semibold">0</span>
                             </div>
 
                             <div class="d-flex justify-content-between mb-2">
-                                <span style="color: var(--text-color); opacity: 0.75;">Subtotal</span>
+                                <span style="color: var(--text-color); opacity: 0.75;">#{msg['nuevaVenta.resumenSubtotal']}</span>
                                 <span id="resumenSubtotal" class="fw-semibold">S/ 0.00</span>
                             </div>
 
                             <div class="d-flex justify-content-between mb-3">
-                                <span style="color: var(--text-color); opacity: 0.75;">Ahorro por mayoreo</span>
+                                <span style="color: var(--text-color); opacity: 0.75;">#{msg['nuevaVenta.resumenAhorroMayoreo']}</span>
                                 <span id="resumenAhorro" class="fw-semibold" style="color:#22c55e;">S/ 0.00</span>
                             </div>
 
                             <hr style="border-color: var(--border-color);" />
 
                             <div class="d-flex justify-content-between mb-4">
-                                <span class="fw-bold title-font" style="color: var(--text-color);">Total a pagar</span>
+                                <span class="fw-bold title-font" style="color: var(--text-color);">#{msg['nuevaVenta.resumenTotalPagar']}</span>
                                 <span id="resumenTotal" class="fw-bold title-font fs-4 text-primary-custom">S/ 0.00</span>
                             </div>
 
@@ -411,7 +411,7 @@
                                     jsf:action="#{ventaBean.registrarVenta}"
                                     class="btn btn-primary-custom fw-bold mt-auto">
                                 <i class="bi bi-check2-circle"></i>
-                                Registrar venta
+                                #{msg['nuevaVenta.btnRegistrarVenta']}
                             </button>
 
                         </div>
@@ -437,10 +437,10 @@
                 <div class="modal-content custom-card border-0 modal-nv-box">
 
                     <div class="modal-nv-header">
-                        <h5 class="modal-title fw-bold title-font mb-0" style="color: var(--text-color);">Registrar cliente</h5>
+                        <h5 class="modal-title fw-bold title-font mb-0" style="color: var(--text-color);">#{msg['nuevaVenta.modalClienteTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['nuevaVenta.cerrar']}"
                                 onclick="PF('nuevoClienteVentaModal').hide();"></button>
                     </div>
 
@@ -449,17 +449,17 @@
                         <div class="row g-3">
 
                             <div class="col-md-5">
-                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">DOCUMENTO</label>
-                                <input type="text" id="ncvDocumento" class="form-control" placeholder="DNI o RUC" />
+                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['nuevaVenta.modalLabelDocumento']}</label>
+                                <input type="text" id="ncvDocumento" class="form-control" placeholder="#{msg['nuevaVenta.modalPlaceholderDocumento']}" />
                             </div>
 
                             <div class="col-md-7">
-                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">NOMBRE / RAZÓN SOCIAL</label>
-                                <input type="text" id="ncvNombre" class="form-control" placeholder="Nombre completo" />
+                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['nuevaVenta.modalLabelNombre']}</label>
+                                <input type="text" id="ncvNombre" class="form-control" placeholder="#{msg['nuevaVenta.modalPlaceholderNombre']}" />
                             </div>
 
                             <div class="col-md-12">
-                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">TELÉFONO (OPCIONAL)</label>
+                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['nuevaVenta.modalLabelTelefono']}</label>
                                 <input type="text" id="ncvTelefono" class="form-control" placeholder="987 654 321" />
                             </div>
 
@@ -471,14 +471,14 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold"
                                 onclick="PF('nuevoClienteVentaModal').hide();">
-                            Cancelar
+                            #{msg['nuevaVenta.cancelar']}
                         </button>
                         <button type="button"
                                 id="btnGuardarClienteVenta"
                                 class="btn btn-primary-custom fw-bold"
                                 onclick="guardarClienteVentaModal();">
                             <i class="bi bi-check2-circle"></i>
-                            Guardar y usar en esta venta
+                            #{msg['nuevaVenta.guardarYUsar']}
                         </button>
                     </div>
 

@@ -129,10 +129,10 @@
 
                 <div>
                     <h3 class="fw-bold title-font mb-1" style="color: var(--text-color);">
-                        Clientes
+                        #{msg['clientesVendedor.titulo']}
                     </h3>
                     <p class="mb-0" style="color: var(--text-color); opacity: 0.75;">
-                        Consulta el historial y los datos de contacto de tus clientes.
+                        #{msg['clientesVendedor.subtitulo']}
                     </p>
                 </div>
 
@@ -146,7 +146,7 @@
                             update=":formNuevoClienteView"
                             resetValues="true"
                             oncomplete="limpiarModalNuevoClienteView(); PF('dlgNuevoClienteView').show();" />
-                    <i class="bi bi-plus-lg"></i> Nuevo cliente
+                    <i class="bi bi-plus-lg"></i> #{msg['clientesVendedor.btnNuevoCliente']}
                 </button>
 
             </div>
@@ -157,7 +157,7 @@
                     <h:inputText id="clientesBuscadorView"
                                  value="#{clienteBean.criterio}"
                                  styleClass="form-control"
-                                 pt:placeholder="Buscar por nombre, DNI/RUC o teléfono..."
+                                 pt:placeholder="#{msg['clientesVendedor.placeholderBuscar']}"
                                  onkeypress="if (event.keyCode === 13) { document.getElementById('btnBuscarClientesView').click(); return false; }"
                                  style="background-color: transparent; color: var(--text-color); border-color: var(--border-color);">
                         <p:ajax event="keyup"
@@ -190,13 +190,13 @@
 
                             <thead>
                             <tr style="color: var(--text-color); opacity: 0.8;">
-                                <th>CLIENTE</th>
-                                <th>DOC. IDENTIDAD</th>
-                                <th>TELÉFONO</th>
-                                <th>TIPO CLIENTE</th>
-                                <th class="text-center">N° COMPRAS</th>
-                                <th>TOTAL COMPRADO</th>
-                                <th class="text-end">ACCIÓN</th>
+                                <th>#{msg['clientesVendedor.colCliente']}</th>
+                                <th>#{msg['clientesVendedor.colDocIdentidad']}</th>
+                                <th>#{msg['clientesVendedor.colTelefono']}</th>
+                                <th>#{msg['clientesVendedor.colTipoCliente']}</th>
+                                <th class="text-center">#{msg['clientesVendedor.colNumCompras']}</th>
+                                <th>#{msg['clientesVendedor.colTotalComprado']}</th>
+                                <th class="text-end">#{msg['clientesVendedor.colAccion']}</th>
                             </tr>
                             </thead>
 
@@ -235,7 +235,7 @@
                                     </td>
                                     <td>
                                         <span class="badge bg-light text-dark border">
-                                            #{not empty c.tipoCliente ? c.tipoCliente.trim().toUpperCase() : 'NATURAL'}
+                                            #{not empty c.tipoCliente ? c.tipoCliente.trim().toUpperCase() : msg['clientesVendedor.tipoNaturalMayus']}
                                         </span>
                                     </td>
 
@@ -253,7 +253,7 @@
                                         <!-- Vinculado dinámicamente con el índice del cliente -->
                                         <button type="button"
                                                 class="btn btn-link text-primary-custom p-0"
-                                                title="Ver detalle"
+                                                title="#{msg['clientesVendedor.verDetalle']}"
                                                 onclick="PF('dlgClienteDetalleView_#{loop.index}').show();">
                                             <i class="bi bi-eye fs-5"></i>
                                         </button>
@@ -264,7 +264,7 @@
                             <h:panelGroup rendered="#{empty clienteBean.clientes}">
                                 <tr>
                                     <td colspan="7" class="text-center py-4" style="color: var(--text-color); opacity: 0.7;">
-                                        No hay clientes registrados aún.
+                                        #{msg['clientesVendedor.sinClientes']}
                                     </td>
                                 </tr>
                             </h:panelGroup>
@@ -299,56 +299,56 @@
                                      oncomplete="manejarRespuestaApiClienteView(xhr, status, args);" />
 
                     <div class="modal-header border-0 pb-0 modal-cv-header">
-                        <h5 class="modal-title fw-bold title-font" style="color: var(--text-color);">Registrar Cliente</h5>
+                        <h5 class="modal-title fw-bold title-font" style="color: var(--text-color);">#{msg['clientesVendedor.modalRegistrarTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['clientesVendedor.cerrar']}"
                                 onclick="PF('dlgNuevoClienteView').hide();"></button>
                     </div>
 
                     <div class="modal-body p-4 modal-cv-scroll">
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">TIPO DE CLIENTE</label>
+                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['clientesVendedor.labelTipoCliente']}</label>
                                 <h:selectOneMenu id="cvCrearTipoCliente"
                                                  value="#{clienteBean.tipoCliente}"
                                                  styleClass="form-select"
                                                  pt:required="required">
-                                    <f:selectItem itemValue="natural" itemLabel="Natural" />
-                                    <f:selectItem itemValue="empresa" itemLabel="Empresa" />
+                                    <f:selectItem itemValue="natural" itemLabel="#{msg['clientesVendedor.tipoNatural']}" />
+                                    <f:selectItem itemValue="empresa" itemLabel="#{msg['clientesVendedor.tipoEmpresa']}" />
                                 </h:selectOneMenu>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">TIPO DE DOCUMENTO</label>
+                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['clientesVendedor.labelTipoDocumento']}</label>
                                 <h:selectOneMenu id="cvCrearTipoDocumento"
                                                  value="#{clienteBean.tipoDocumento}"
                                                  styleClass="form-select"
                                                  pt:required="required">
                                     <f:selectItem itemValue="DNI" itemLabel="DNI" />
                                     <f:selectItem itemValue="RUC" itemLabel="RUC" />
-                                    <f:selectItem itemValue="CE" itemLabel="Carné de extranjería" />
+                                    <f:selectItem itemValue="CE" itemLabel="#{msg['clientesVendedor.docCarnetExtranjeria']}" />
                                 </h:selectOneMenu>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">NÚMERO DE DOCUMENTO</label>
+                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['clientesVendedor.labelNumeroDocumento']}</label>
                                 <h:inputText id="cvCrearNumeroDocumento"
                                              value="#{clienteBean.numeroDocumento}"
                                              styleClass="form-control"
                                              pt:inputmode="numeric"
                                              pt:maxlength="8"
-                                             pt:placeholder="Ej: 75849635"
+                                             pt:placeholder="#{msg['clientesVendedor.placeholderDocDni']}"
                                              pt:required="required" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">NOMBRE COMPLETO / RAZÓN SOCIAL</label>
+                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['clientesVendedor.labelNombreCompleto']}</label>
                                 <input type="text"
                                        id="cvCrearNombreCompleto"
                                        class="form-control"
-                                       placeholder="Ej: Edu Caceres"
+                                       placeholder="#{msg['clientesVendedor.placeholderNombreEjemplo']}"
                                        required="required" />
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">TELÉFONO</label>
+                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['clientesVendedor.labelTelefono']}</label>
                                 <h:inputText id="cvCrearTelefono"
                                              value="#{clienteBean.telefono}"
                                              styleClass="form-control"
@@ -358,20 +358,20 @@
                                              pt:required="required" />
                             </div>
                             <div class="col-md-8">
-                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">CORREO ELECTRÓNICO</label>
+                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['clientesVendedor.labelCorreo']}</label>
                                 <h:inputText id="cvCrearCorreo"
                                              value="#{clienteBean.correo}"
                                              styleClass="form-control"
                                              pt:type="email"
-                                             pt:placeholder="cliente@correo.com"
+                                             pt:placeholder="#{msg['clientesVendedor.placeholderCorreo']}"
                                              pt:required="required" />
                             </div>
                             <div class="col-md-12">
-                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">DIRECCIÓN</label>
+                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">#{msg['clientesVendedor.labelDireccion']}</label>
                                 <h:inputText id="cvCrearDireccion"
                                              value="#{clienteBean.direccion}"
                                              styleClass="form-control"
-                                             pt:placeholder="Av. Ejemplo 123, distrito"
+                                             pt:placeholder="#{msg['clientesVendedor.placeholderDireccion']}"
                                              pt:required="required" />
                             </div>
                         </div>
@@ -381,7 +381,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-bold"
                                 onclick="PF('dlgNuevoClienteView').hide();">
-                            Cancelar
+                            #{msg['clientesVendedor.cancelar']}
                         </button>
                         <button type="button"
                                 jsf:id="btnGuardarNuevoClienteView"
@@ -393,7 +393,7 @@
                                     onstart="limpiarModalesDetalleView();"
                                     update=":panelTablaClientesView :panelModalesDetalleClientesView :growlClientesView"
                                     oncomplete="if (!args || !args.validationFailed) { PF('dlgNuevoClienteView').hide(); limpiarModalNuevoClienteView(); }" />
-                            Guardar Cliente
+                            #{msg['clientesVendedor.guardarCliente']}
                         </button>
                     </div>
                 </div>
@@ -415,10 +415,10 @@
                     <div class="modal-content custom-card border-0 modal-cv-box" style="background-color: var(--card-bg); color: var(--text-color);">
 
                         <div class="modal-header border-0 pb-0 modal-cv-header">
-                            <h5 class="modal-title fw-bold title-font" style="color: var(--text-color);">Detalle del cliente</h5>
+                            <h5 class="modal-title fw-bold title-font" style="color: var(--text-color);">#{msg['clientesVendedor.modalDetalleTitulo']}</h5>
                             <button type="button"
                                     class="btn-close"
-                                    aria-label="Cerrar"
+                                    aria-label="#{msg['clientesVendedor.cerrar']}"
                                     onclick="PF('dlgClienteDetalleView_#{loop.index}').hide();"></button>
                         </div>
 
@@ -445,7 +445,7 @@
                                         #{c.nombre}#{not empty c.apellido ? ' '.concat(c.apellido) : ''}
                                     </h4>
                                     <small style="color: var(--text-color); opacity: 0.7;">
-                                        Tipo: #{not empty c.tipoCliente ? c.tipoCliente.trim().toUpperCase() : 'NATURAL'}
+                                        #{msg['clientesVendedor.tipoEtiqueta']}: #{not empty c.tipoCliente ? c.tipoCliente.trim().toUpperCase() : msg['clientesVendedor.tipoNaturalMayus']}
                                     </small>
                                 </div>
                             </div>
@@ -457,24 +457,24 @@
                                 </div>
 
                                 <div class="col-md-3">
-                                    <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">TELÉFONO</small>
+                                    <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">#{msg['clientesVendedor.colTelefono']}</small>
                                     <span class="fw-semibold" style="color: var(--text-color);">#{empty c.telefono or c.telefono eq '0' ? '-' : c.telefono}</span>
                                 </div>
 
                                 <div class="col-md-6">
-                                    <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">CORREO</small>
-                                    <span class="fw-semibold" style="color: var(--text-color);">#{empty c.email ? 'No registrado' : c.email}</span>
+                                    <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">#{msg['clientesVendedor.detalleCorreo']}</small>
+                                    <span class="fw-semibold" style="color: var(--text-color);">#{empty c.email ? msg['clientesVendedor.noRegistrado'] : c.email}</span>
                                 </div>
 
                                 <div class="col-md-12">
-                                    <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">DIRECCIÓN</small>
+                                    <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">#{msg['clientesVendedor.labelDireccion']}</small>
                                     <span class="fw-semibold" style="color: var(--text-color);">#{empty c.direccion ? '-' : c.direccion}</span>
                                 </div>
                             </div>
 
                             <div class="row g-3 mb-4">
                                 <div class="col-md-4">
-                                    <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">TOTAL COMPRADO</small>
+                                    <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">#{msg['clientesVendedor.colTotalComprado']}</small>
                                     <span class="fw-bold fs-5 text-primary-custom">
                                         S/ <h:outputText value="#{c.totalComprado}">
                                             <f:convertNumber pattern="#,##0.00" locale="en_US" />
@@ -483,12 +483,12 @@
                                 </div>
 
                                 <div class="col-md-4">
-                                    <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">N° DE COMPRAS</small>
+                                    <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">#{msg['clientesVendedor.detalleNumCompras']}</small>
                                     <span class="fw-bold fs-5" style="color: var(--text-color);">#{c.numeroCompras}</span>
                                 </div>
 
                                 <div class="col-md-4">
-                                    <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">TICKET PROMEDIO</small>
+                                    <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">#{msg['clientesVendedor.detalleTicketPromedio']}</small>
                                     <span class="fw-bold fs-5" style="color: var(--text-color);">
                                         S/ <h:outputText value="#{c.numeroCompras gt 0 ? (c.totalComprado / c.numeroCompras) : 0}">
                                             <f:convertNumber pattern="#,##0.00" locale="en_US" />
@@ -499,21 +499,21 @@
 
                             <hr style="border-color: var(--border-color);" />
 
-                            <h6 class="fw-bold mb-3" style="color: var(--text-color);">Historial de compras (Demostrativo)</h6>
+                            <h6 class="fw-bold mb-3" style="color: var(--text-color);">#{msg['clientesVendedor.historialComprasDemo']}</h6>
 
                             <div class="table-responsive">
                                 <table class="table custom-table align-middle mb-0" style="color: var(--text-color);">
                                     <thead>
                                     <tr style="color: var(--text-color); opacity: 0.8;">
-                                        <th>FECHA</th>
-                                        <th>COMPROBANTE</th>
-                                        <th>TOTAL</th>
+                                        <th>#{msg['clientesVendedor.histColFecha']}</th>
+                                        <th>#{msg['clientesVendedor.histColComprobante']}</th>
+                                        <th>#{msg['clientesVendedor.histColTotal']}</th>
                                     </tr>
                                     </thead>
                                     <tbody>
                                     <tr>
                                         <td colspan="3" class="text-center py-3" style="color: var(--text-color); opacity: 0.7;">
-                                            No hay compras registradas para este cliente.
+                                            #{msg['clientesVendedor.sinComprasCliente']}
                                         </td>
                                     </tr>
                                     </tbody>
@@ -526,7 +526,7 @@
                             <button type="button"
                                     class="btn btn-primary-custom fw-bold"
                                     onclick="PF('dlgClienteDetalleView_#{loop.index}').hide();">
-                                Cerrar
+                                #{msg['clientesVendedor.cerrar']}
                             </button>
                         </div>
 
@@ -556,13 +556,13 @@
             inputNumeroDoc.classList.remove("is-valid", "is-invalid");
 
             if (tipoDoc === "DNI") {
-                inputNumeroDoc.placeholder = "Ej: 75849635";
+                inputNumeroDoc.placeholder = "#{msg['clientesVendedor.placeholderDocDni']}";
                 inputNumeroDoc.maxLength = 8;
             } else if (tipoDoc === "RUC") {
-                inputNumeroDoc.placeholder = "Ej: 20514680401";
+                inputNumeroDoc.placeholder = "#{msg['clientesVendedor.placeholderDocRuc']}";
                 inputNumeroDoc.maxLength = 11;
             } else {
-                inputNumeroDoc.placeholder = "Ej: 001234567";
+                inputNumeroDoc.placeholder = "#{msg['clientesVendedor.placeholderDocCe']}";
                 inputNumeroDoc.maxLength = 20;
             }
         }

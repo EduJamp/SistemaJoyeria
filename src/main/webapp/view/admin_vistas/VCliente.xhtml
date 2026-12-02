@@ -202,8 +202,8 @@
 
             <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
                 <div>
-                    <h3 class="fw-bold title-font mb-1">Clientes</h3>
-                    <p class="text-muted mb-0">Administra la base de clientes del negocio.</p>
+                    <h3 class="fw-bold title-font mb-1">#{msg['cliente.titulo']}</h3>
+                    <p class="text-muted mb-0">#{msg['cliente.subtitulo']}</p>
                 </div>
                 <button type="button"
                         jsf:id="btnNuevoClienteModal"
@@ -214,7 +214,7 @@
                             update=":formNuevoCliente"
                             resetValues="true"
                             oncomplete="limpiarModalNuevoCliente(); PF('dlgNuevoCliente').show();" />
-                    <i class="bi bi-plus-lg"></i> Nuevo cliente
+                    <i class="bi bi-plus-lg"></i> #{msg['cliente.btnNuevo']}
                 </button>
             </div>
 
@@ -223,7 +223,7 @@
                 <div class="col-6 col-lg-3">
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-3">
-                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">TOTAL CLIENTES</small>
+                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['cliente.kpiTotal']}</small>
                             <span id="kpiTotalClientes" class="fw-bold fs-5">
                                 #{not empty clienteBean.clientes ? clienteBean.clientes.size() : 0}
                             </span>
@@ -233,7 +233,7 @@
                 <div class="col-6 col-lg-3">
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-3">
-                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">CLIENTES ACTIVOS</small>
+                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['cliente.kpiActivos']}</small>
                             <span id="kpiClientesActivos" class="fw-bold fs-5" style="color:#22c55e;">
                                 #{not empty clienteBean.clientes ? clienteBean.clientes.size() : 0}
                             </span>
@@ -243,7 +243,7 @@
                 <div class="col-6 col-lg-3">
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-3">
-                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">EMPRESAS (RUC)</small>
+                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['cliente.kpiEmpresas']}</small>
                             <span class="fw-bold fs-5">0</span>
                         </div>
                     </div>
@@ -252,7 +252,7 @@
                     <div class="custom-card card border-0 kpi-card position-relative overflow-hidden h-100">
                         <div class="card-body p-3">
                             <div class="kpi-decor bg-pink-light"></div>
-                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">FACTURADO TOTAL</small>
+                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['cliente.kpiFacturado']}</small>
                             <span class="fw-bold fs-5 text-primary-custom">S/ 8,915.50</span>
                         </div>
                     </div>
@@ -264,12 +264,12 @@
                 <div class="row g-3 align-items-end">
 
                     <div class="col-md-4">
-                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">BUSCAR</label>
+                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.filtroBuscar']}</label>
                         <div class="input-group">
                             <h:inputText id="clientesBuscador"
                                          value="#{clienteBean.criterio}"
                                          styleClass="form-control"
-                                         pt:placeholder="Nombre, DNI/RUC...">
+                                         pt:placeholder="#{msg['cliente.buscarPlaceholder']}">
                                 <p:ajax event="keyup"
                                         delay="300"
                                         listener="#{clienteBean.cargarClientes}"
@@ -288,27 +288,27 @@
                     </div>
 
                     <div class="col-md-3">
-                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DE CLIENTE</label>
+                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.filtroTipo']}</label>
                         <select class="form-select">
-                            <option value="">Todos</option>
-                            <option value="natural">Persona natural</option>
-                            <option value="empresa">Empresa</option>
+                            <option value="">#{msg['cliente.opcionTodos']}</option>
+                            <option value="natural">#{msg['cliente.personaNatural']}</option>
+                            <option value="empresa">#{msg['cliente.empresa']}</option>
                         </select>
                     </div>
 
                     <div class="col-md-3">
-                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">SEDE</label>
+                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.filtroSede']}</label>
                         <select class="form-select">
-                            <option value="">Todas</option>
-                            <option>Sede Central</option>
+                            <option value="">#{msg['cliente.opcionTodas']}</option>
+                            <option>#{msg['cliente.sedeCentral']}</option>
                         </select>
                     </div>
 
                     <div class="col-md-2">
-                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.filtroEstado']}</label>
                         <select class="form-select">
-                            <option value="">Todos</option>
-                            <option>Activo</option>
+                            <option value="">#{msg['cliente.opcionTodos']}</option>
+                            <option>#{msg['cliente.estadoActivo']}</option>
                         </select>
                     </div>
 
@@ -319,12 +319,12 @@
             <div class="custom-card card border-0">
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h5 class="fw-bold title-font mb-0">Listado de clientes</h5>
+                        <h5 class="fw-bold title-font mb-0">#{msg['cliente.listadoTitulo']}</h5>
                         <button type="button"
                                 id="btnExportarCsvClientes"
                                 onclick="exportarClientesCsv();"
                                 class="btn btn-outline-secondary btn-sm fw-semibold">
-                            <i class="bi bi-download"></i> Exportar CSV
+                            <i class="bi bi-download"></i> #{msg['cliente.exportarCsv']}
                         </button>
                     </div>
 
@@ -332,15 +332,15 @@
                         <table class="table custom-table table-hover align-middle text-nowrap mb-0" id="tablaClientes">
                             <thead>
                             <tr>
-                                <th>CLIENTE</th>
-                                <th>DOC.</th>
-                                <th>TELÉFONO</th>
-                                <th>CORREO</th>
-                                <th class="text-center">N° COMPRAS</th>
-                                <th>TOTAL COMPRADO</th>
-                                <th>ÚLTIMA COMPRA</th>
-                                <th>ESTADO</th>
-                                <th class="text-end">ACCIONES</th>
+                                <th>#{msg['cliente.colCliente']}</th>
+                                <th>#{msg['cliente.colDoc']}</th>
+                                <th>#{msg['cliente.colTelefono']}</th>
+                                <th>#{msg['cliente.colCorreo']}</th>
+                                <th class="text-center">#{msg['cliente.colNumCompras']}</th>
+                                <th>#{msg['cliente.colTotalComprado']}</th>
+                                <th>#{msg['cliente.colUltimaCompra']}</th>
+                                <th>#{msg['cliente.colEstado']}</th>
+                                <th class="text-end">#{msg['cliente.colAcciones']}</th>
                             </tr>
                             </thead>
                             <tbody id="clientesBody">
@@ -359,7 +359,7 @@
                                     </td>
                                     <td>#{c.tipoDocumento} #{c.numeroDocumento}</td>
                                     <td>#{empty c.telefono or c.telefono eq '0' ? '-' : c.telefono}</td>
-                                    <td>#{empty c.email ? 'Sin correo' : c.email}</td>
+                                    <td>#{empty c.email ? msg['cliente.sinCorreo'] : c.email}</td>
                                     <td class="text-center fw-bold">#{c.numeroCompras}</td>
 
                                     <td class="fw-bold text-primary-custom">
@@ -372,7 +372,7 @@
                                     <td>
                                         <span class="badge"
                                               style="background-color:#{c.estado != null and (c.estado.name() eq 'ACTIVO' or c.estado.name() eq 'activo' or c.estado.name() eq 'Activo') ? '#22c55e' : '#ef4444'};">
-                                            #{c.estado != null ? c.estado.name() : 'ACTIVO'}
+                                            #{c.estado != null ? c.estado.name() : msg['cliente.estadoActivoBadge']}
                                         </span>
                                     </td>
                                     <td class="text-end">
@@ -380,7 +380,7 @@
                                                 jsf:id="btnVerDetalleCliente"
                                                 jsf:action="#{clienteBean.prepararEdicion(c)}"
                                                 class="btn btn-link text-primary-custom p-0 me-2"
-                                                title="Ver detalle">
+                                                title="#{msg['cliente.verDetalle']}">
                                             <p:ajax event="click"
                                                     process="@this"
                                                     update=":formDetalleCliente"
@@ -392,7 +392,7 @@
                                                 jsf:id="btnEditarCliente"
                                                 jsf:action="#{clienteBean.prepararEdicion(c)}"
                                                 class="btn btn-link text-muted p-0"
-                                                title="Editar">
+                                                title="#{msg['cliente.editar']}">
                                             <p:ajax event="click"
                                                     process="@this"
                                                     update=":formEditarCliente"
@@ -408,7 +408,7 @@
                                     <td colspan="9" class="text-center py-5">
                                         <div class="d-flex flex-column align-items-center justify-content-center text-muted">
                                             <i class="bi bi-inbox fs-1 mb-2"></i>
-                                            <h6 class="fw-semibold mb-0">No hay clientes registrados</h6>
+                                            <h6 class="fw-semibold mb-0">#{msg['cliente.sinRegistros']}</h6>
                                         </div>
                                     </td>
                                 </tr>
@@ -444,54 +444,54 @@
                                      oncomplete="manejarRespuestaApiCliente(xhr, status, args);" />
 
                     <div class="modal-header modal-clientes-header">
-                        <h5 class="modal-title fw-bold title-font">Nuevo cliente</h5>
+                        <h5 class="modal-title fw-bold title-font">#{msg['cliente.modalNuevoTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['cliente.cerrar']}"
                                 onclick="PF('dlgNuevoCliente').hide();"></button>
                     </div>
 
                     <div class="modal-body modal-clientes-scroll">
                         <div class="row g-3">
                             <div class="col-md-4">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DE CLIENTE</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelTipoCliente']}</label>
                                 <h:selectOneMenu id="crearTipoCliente"
                                                  value="#{clienteBean.tipoCliente}"
                                                  styleClass="form-select">
-                                    <f:selectItem itemValue="natural" itemLabel="Persona natural" />
-                                    <f:selectItem itemValue="empresa" itemLabel="Empresa" />
+                                    <f:selectItem itemValue="natural" itemLabel="#{msg['cliente.personaNatural']}" />
+                                    <f:selectItem itemValue="empresa" itemLabel="#{msg['cliente.empresa']}" />
                                 </h:selectOneMenu>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DE DOCUMENTO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelTipoDocumento']}</label>
                                 <h:selectOneMenu id="crearTipoDocumento"
                                                  value="#{clienteBean.tipoDocumento}"
                                                  styleClass="form-select">
                                     <f:selectItem itemValue="DNI" itemLabel="DNI" />
                                     <f:selectItem itemValue="RUC" itemLabel="RUC" />
-                                    <f:selectItem itemValue="CE" itemLabel="Carné de extranjería" />
+                                    <f:selectItem itemValue="CE" itemLabel="#{msg['cliente.carnetExtranjeria']}" />
                                 </h:selectOneMenu>
                             </div>
                             <div class="col-md-5">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">N° DE DOCUMENTO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelNumeroDocumento']}</label>
                                 <h:inputText id="crearNumeroDocumento"
                                              value="#{clienteBean.numeroDocumento}"
                                              styleClass="form-control"
                                              pt:inputmode="numeric"
                                              pt:maxlength="8"
-                                             pt:placeholder="Ej: 75849635"
+                                             pt:placeholder="#{msg['cliente.placeholderDni']}"
                                              pt:required="required" />
                             </div>
                             <div class="col-md-12">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRES COMPLETOS / RAZÓN SOCIAL</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelNombresCompletos']}</label>
                                 <input type="text"
                                        id="crearNombreCompleto"
                                        class="form-control"
-                                       placeholder="Ej: Rosa Fernández / Importadora Vega SAC"
+                                       placeholder="#{msg['cliente.placeholderNombreCompleto']}"
                                        required="required" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelTelefono']}</label>
                                 <h:inputText id="crearTelefono"
                                              value="#{clienteBean.telefono}"
                                              styleClass="form-control"
@@ -501,27 +501,27 @@
                                              pt:required="required" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CORREO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelCorreo']}</label>
                                 <h:inputText id="crearCorreo"
                                              value="#{clienteBean.correo}"
                                              styleClass="form-control"
                                              pt:type="email"
-                                             pt:placeholder="cliente@correo.com"
+                                             pt:placeholder="#{msg['cliente.placeholderCorreo']}"
                                              pt:required="required" />
                             </div>
                             <div class="col-md-12">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DIRECCIÓN</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelDireccion']}</label>
                                 <h:inputText id="crearDireccion"
                                              value="#{clienteBean.direccion}"
                                              styleClass="form-control"
-                                             pt:placeholder="Av. Ejemplo 123, distrito" />
+                                             pt:placeholder="#{msg['cliente.placeholderDireccion']}" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">SEDE</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelSede']}</label>
                                 <select name="sede" class="form-select">
-                                    <option>Sede Central</option>
-                                    <option>Miraflores</option>
-                                    <option>San Isidro</option>
+                                    <option>#{msg['cliente.sedeCentral']}</option>
+                                    <option>#{msg['cliente.miraflores']}</option>
+                                    <option>#{msg['cliente.sanIsidro']}</option>
                                 </select>
                             </div>
                         </div>
@@ -531,7 +531,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold"
                                 onclick="PF('dlgNuevoCliente').hide();">
-                            Cancelar
+                            #{msg['cliente.cancelar']}
                         </button>
                         <button type="button"
                                 jsf:id="btnGuardarNuevoCliente"
@@ -542,7 +542,7 @@
                                     process="@form"
                                     update=":panelTablaClientes :panelKpisClientes :growlClientes"
                                     oncomplete="if (!args || !args.validationFailed) { PF('dlgNuevoCliente').hide(); limpiarModalNuevoCliente(); }" />
-                            <i class="bi bi-check2-circle"></i> Guardar cliente
+                            <i class="bi bi-check2-circle"></i> #{msg['cliente.guardarCliente']}
                         </button>
                     </div>
                 </div>
@@ -562,10 +562,10 @@
             <h:form id="formDetalleCliente" prependId="false">
                 <div class="modal-content custom-card modal-clientes-box">
                     <div class="modal-header modal-clientes-header">
-                        <h5 class="modal-title fw-bold title-font">Detalle del cliente</h5>
+                        <h5 class="modal-title fw-bold title-font">#{msg['cliente.modalDetalleTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['cliente.cerrar']}"
                                 onclick="PF('dlgDetalleCliente').hide();"></button>
                     </div>
 
@@ -579,7 +579,7 @@
                                     <h4 class="fw-bold title-font mb-0">
                                         #{clienteBean.nombre}#{not empty clienteBean.apellido ? ' '.concat(clienteBean.apellido) : ''}
                                     </h4>
-                                    <small class="text-muted">Cliente registrado recientemente</small>
+                                    <small class="text-muted">#{msg['cliente.registradoRecientemente']}</small>
                                 </div>
                             </div>
                             <span class="badge"
@@ -594,39 +594,39 @@
                                 <span class="fw-semibold">#{clienteBean.numeroDocumento}</span>
                             </div>
                             <div class="col-md-3">
-                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">TELÉFONO</small>
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">#{msg['cliente.labelTelefono']}</small>
                                 <span class="fw-semibold">#{empty clienteBean.telefono or clienteBean.telefono eq '0' ? '-' : clienteBean.telefono}</span>
                             </div>
                             <div class="col-md-6">
-                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">CORREO</small>
-                                <span class="fw-semibold">#{empty clienteBean.correo ? 'Sin correo' : clienteBean.correo}</span>
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">#{msg['cliente.labelCorreo']}</small>
+                                <span class="fw-semibold">#{empty clienteBean.correo ? msg['cliente.sinCorreo'] : clienteBean.correo}</span>
                             </div>
                         </div>
 
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">DIRECCIÓN</small>
-                                <span class="fw-semibold">#{empty clienteBean.direccion ? 'Sin dirección registrada' : clienteBean.direccion}</span>
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">#{msg['cliente.labelDireccion']}</small>
+                                <span class="fw-semibold">#{empty clienteBean.direccion ? msg['cliente.sinDireccion'] : clienteBean.direccion}</span>
                             </div>
                             <div class="col-md-3">
-                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">TIPO</small>
-                                <span class="fw-semibold">#{clienteBean.tipoCliente eq 'empresa' ? 'Empresa' : 'Persona natural'}</span>
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">#{msg['cliente.labelTipo']}</small>
+                                <span class="fw-semibold">#{clienteBean.tipoCliente eq 'empresa' ? msg['cliente.empresa'] : msg['cliente.personaNatural']}</span>
                             </div>
                         </div>
 
                         <div class="row g-3 mb-2">
                             <div class="col-md-4">
-                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">TOTAL COMPRADO</small>
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">#{msg['cliente.colTotalComprado']}</small>
                                 <span class="fw-bold fs-5 text-primary-custom">
                                     S/ 0.00
                                 </span>
                             </div>
                             <div class="col-md-4">
-                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">N° DE COMPRAS</small>
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">#{msg['cliente.labelNumCompras']}</small>
                                 <span class="fw-bold fs-5">0</span>
                             </div>
                             <div class="col-md-4">
-                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">TICKET PROMEDIO</small>
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">#{msg['cliente.labelTicketPromedio']}</small>
                                 <span class="fw-bold fs-5">S/ 0.00</span>
                             </div>
                         </div>
@@ -636,19 +636,19 @@
                         <button type="button"
                                 jsf:id="btnDesactivarClienteModal"
                                 jsf:action="#{clienteBean.eliminarCliente}"
-                                onclick="if (!confirm('¿Estás seguro de desactivar/eliminar a este cliente?')) return false;"
+                                onclick="if (!confirm('#{msg['cliente.confirmarDesactivar']}')) return false;"
                                 class="btn btn-outline-danger fw-semibold me-auto">
                             <p:ajax event="click"
                                     process="@this"
                                     update=":panelTablaClientes :panelKpisClientes :growlClientes"
                                     oncomplete="PF('dlgDetalleCliente').hide();" />
-                            <i class="bi bi-slash-circle"></i> Desactivar cliente
+                            <i class="bi bi-slash-circle"></i> #{msg['cliente.desactivarCliente']}
                         </button>
 
                         <button type="button"
                                 class="btn btn-primary-custom fw-bold"
                                 onclick="PF('dlgDetalleCliente').hide();">
-                            Cerrar
+                            #{msg['cliente.cerrar']}
                         </button>
                     </div>
                 </div>
@@ -671,36 +671,36 @@
                     <h:inputHidden id="editarApellido" value="#{clienteBean.apellido}" />
 
                     <div class="modal-header modal-clientes-header">
-                        <h5 class="modal-title fw-bold title-font">Editar cliente</h5>
+                        <h5 class="modal-title fw-bold title-font">#{msg['cliente.modalEditarTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['cliente.cerrar']}"
                                 onclick="PF('dlgEditarCliente').hide();"></button>
                     </div>
 
                     <div class="modal-body modal-clientes-scroll">
                         <div class="row g-3">
                             <div class="col-md-4">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DE CLIENTE</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelTipoCliente']}</label>
                                 <h:selectOneMenu id="editarTipoCliente"
                                                  value="#{clienteBean.tipoCliente}"
                                                  styleClass="form-select">
-                                    <f:selectItem itemValue="natural" itemLabel="Persona natural" />
-                                    <f:selectItem itemValue="empresa" itemLabel="Empresa" />
+                                    <f:selectItem itemValue="natural" itemLabel="#{msg['cliente.personaNatural']}" />
+                                    <f:selectItem itemValue="empresa" itemLabel="#{msg['cliente.empresa']}" />
                                 </h:selectOneMenu>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DOC.</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelTipoDocCorto']}</label>
                                 <h:selectOneMenu id="editarTipoDocumento"
                                                  value="#{clienteBean.tipoDocumento}"
                                                  styleClass="form-select">
                                     <f:selectItem itemValue="DNI" itemLabel="DNI" />
                                     <f:selectItem itemValue="RUC" itemLabel="RUC" />
-                                    <f:selectItem itemValue="CE" itemLabel="Carné de extranjería" />
+                                    <f:selectItem itemValue="CE" itemLabel="#{msg['cliente.carnetExtranjeria']}" />
                                 </h:selectOneMenu>
                             </div>
                             <div class="col-md-5">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">N° DE DOCUMENTO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelNumeroDocumento']}</label>
                                 <h:inputText id="editarNumeroDocumento"
                                              value="#{clienteBean.numeroDocumento}"
                                              styleClass="form-control"
@@ -708,7 +708,7 @@
                                              pt:required="required" />
                             </div>
                             <div class="col-md-12">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRES COMPLETOS / RAZÓN SOCIAL</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelNombresCompletos']}</label>
                                 <input type="text"
                                        id="editarNombreCompleto"
                                        class="form-control"
@@ -716,7 +716,7 @@
                                        required="required" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelTelefono']}</label>
                                 <h:inputText id="editarTelefono"
                                              value="#{clienteBean.telefono}"
                                              styleClass="form-control"
@@ -724,7 +724,7 @@
                                              pt:required="required" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CORREO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelCorreo']}</label>
                                 <h:inputText id="editarCorreo"
                                              value="#{clienteBean.correo}"
                                              styleClass="form-control"
@@ -732,18 +732,18 @@
                                              pt:required="required" />
                             </div>
                             <div class="col-md-9">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DIRECCIÓN</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.labelDireccion']}</label>
                                 <h:inputText id="editarDireccion"
                                              value="#{clienteBean.direccion}"
                                              styleClass="form-control" />
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cliente.filtroEstado']}</label>
                                 <h:selectOneMenu id="editarEstado"
                                                  value="#{clienteBean.estado}"
                                                  styleClass="form-select">
-                                    <f:selectItem itemValue="ACTIVO" itemLabel="Activo" />
-                                    <f:selectItem itemValue="INACTIVO" itemLabel="Inactivo" />
+                                    <f:selectItem itemValue="ACTIVO" itemLabel="#{msg['cliente.estadoActivo']}" />
+                                    <f:selectItem itemValue="INACTIVO" itemLabel="#{msg['cliente.estadoInactivo']}" />
                                 </h:selectOneMenu>
                             </div>
                         </div>
@@ -753,7 +753,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold"
                                 onclick="PF('dlgEditarCliente').hide();">
-                            Cancelar
+                            #{msg['cliente.cancelar']}
                         </button>
                         <button type="button"
                                 jsf:id="btnGuardarEdicionCliente"
@@ -764,7 +764,7 @@
                                     process="@form"
                                     update=":panelTablaClientes :panelKpisClientes :growlClientes"
                                     oncomplete="if (!args || !args.validationFailed) { PF('dlgEditarCliente').hide(); }" />
-                            <i class="bi bi-check2-circle"></i> Guardar cambios
+                            <i class="bi bi-check2-circle"></i> #{msg['cliente.guardarCambios']}
                         </button>
                     </div>
                 </div>
@@ -786,13 +786,13 @@
             inputNumeroDoc.classList.remove("is-valid", "is-invalid");
 
             if (tipoDoc === "DNI") {
-                inputNumeroDoc.placeholder = "Ej: 75849635";
+                inputNumeroDoc.placeholder = "#{msg['cliente.placeholderDni']}";
                 inputNumeroDoc.maxLength = 8;
             } else if (tipoDoc === "RUC") {
-                inputNumeroDoc.placeholder = "Ej: 20514680401";
+                inputNumeroDoc.placeholder = "#{msg['cliente.placeholderRuc']}";
                 inputNumeroDoc.maxLength = 11;
             } else {
-                inputNumeroDoc.placeholder = "Ej: 001234567";
+                inputNumeroDoc.placeholder = "#{msg['cliente.placeholderCe']}";
                 inputNumeroDoc.maxLength = 20;
             }
         }
@@ -991,12 +991,12 @@
             if (filas.length === 0) {
                 if (typeof PF === "function" && PF("growlClientes")) {
                     PF("growlClientes").renderMessage({
-                        summary: "Sin datos",
-                        detail: "No hay clientes en la tabla para exportar.",
+                        summary: "#{msg['cliente.csvSinDatosTitulo']}",
+                        detail: "#{msg['cliente.csvSinDatosDetalle']}",
                         severity: "warn"
                     });
                 } else {
-                    alert("No hay clientes en la tabla para exportar.");
+                    alert("#{msg['cliente.csvSinDatosDetalle']}");
                 }
                 return;
             }
@@ -1027,7 +1027,7 @@
             const fechaHoy = new Date().toISOString().slice(0, 10);
             const enlace = document.createElement("a");
             enlace.href = url;
-            enlace.download = "clientes_" + fechaHoy + ".csv";
+            enlace.download = "#{msg['cliente.csvNombreArchivo']}_" + fechaHoy + ".csv";
             document.body.appendChild(enlace);
             enlace.click();
             document.body.removeChild(enlace);
