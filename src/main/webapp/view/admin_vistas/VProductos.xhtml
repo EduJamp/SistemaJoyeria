@@ -134,8 +134,8 @@
 
         <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
             <div>
-                <h3 class="fw-bold title-font mb-1">Productos</h3>
-                <p class="text-muted mb-0">Gestión de productos del inventario.</p>
+                <h3 class="fw-bold title-font mb-1">#{msg['producto.titulo']}</h3>
+                <p class="text-muted mb-0">#{msg['producto.subtitulo']}</p>
             </div>
 
             <h:form id="formAbrirNuevoProducto" styleClass="m-0">
@@ -148,7 +148,7 @@
                             update=":formNuevoProducto"
                             oncomplete="PF('nuevoProductoModal').show();" />
                     <i class="bi bi-plus-lg"></i>
-                    Nuevo producto
+                    #{msg['producto.btnNuevo']}
                 </button>
             </h:form>
         </div>
@@ -158,7 +158,7 @@
             <div class="col-6 col-lg-3">
                 <div class="custom-card card border-0 h-100">
                     <div class="card-body p-3">
-                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">TOTAL PRODUCTOS</small>
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['producto.kpiTotal']}</small>
                         <span class="fw-bold fs-5">
                             <h:outputText value="#{not empty productoBean.productos ? productoBean.productos.size() : 0}" />
                         </span>
@@ -169,7 +169,7 @@
             <div class="col-6 col-lg-3">
                 <div class="custom-card card border-0 h-100">
                     <div class="card-body p-3">
-                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">ACTIVOS</small>
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['producto.kpiActivos']}</small>
                         <span class="fw-bold fs-5" style="color:#22c55e;">
                             <h:outputText value="#{productoBean.totalProductosActivos}" />
                         </span>
@@ -180,7 +180,7 @@
             <div class="col-6 col-lg-3">
                 <div class="custom-card card border-0 h-100">
                     <div class="card-body p-3">
-                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">STOCK BAJO</small>
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['producto.kpiStockBajo']}</small>
                         <span class="fw-bold fs-5" style="color:#eab308;">
                             <h:outputText value="#{productoBean.totalProductosStockBajo}" />
                         </span>
@@ -192,7 +192,7 @@
                 <div class="custom-card card border-0 kpi-card position-relative overflow-hidden h-100">
                     <div class="card-body p-3">
                         <div class="kpi-decor bg-pink-light"></div>
-                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">VALOR EN INVENTARIO</small>
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['producto.kpiValorInventario']}</small>
                         <span class="fw-bold fs-5 text-primary-custom">
                             S/ <h:outputText value="#{productoBean.valorTotalInventario}">
                                 <f:convertNumber pattern="#,##0.00" locale="en_US" />
@@ -207,12 +207,12 @@
         <div class="custom-card card border-0 mb-4 p-3">
             <h:form id="formBuscarProductos" styleClass="row g-3 align-items-end">
                 <div class="col-md-5">
-                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">BUSCAR</label>
+                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelBuscar']}</label>
                     <div class="input-group">
                         <h:inputText id="txtBuscarProducto"
                                      value="#{productoBean.criterio}"
                                      styleClass="form-control"
-                                     pt:placeholder="Nombre o código de barras...">
+                                     pt:placeholder="#{msg['producto.buscarPlaceholder']}">
                             <p:ajax event="keyup"
                                     delay="350"
                                     listener="#{productoBean.cargarProductos}"
@@ -231,11 +231,11 @@
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CATEGORÍA</label>
+                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelCategoria']}</label>
                     <h:selectOneMenu id="filtroCategoriaProd"
                                      value="#{productoBean.idCategoria}"
                                      styleClass="form-select">
-                        <f:selectItem itemValue="#{null}" itemLabel="Todas" />
+                        <f:selectItem itemValue="#{null}" itemLabel="#{msg['producto.todas']}" />
                         <f:selectItems value="#{productoBean.categorias}"
                                        var="cat"
                                        itemValue="#{cat.id()}"
@@ -247,13 +247,13 @@
                 </div>
 
                 <div class="col-md-2">
-                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelEstado']}</label>
                     <h:selectOneMenu id="filtroEstadoProd"
                                      value="#{productoBean.estado}"
                                      styleClass="form-select">
-                        <f:selectItem itemValue="" itemLabel="Todos" />
-                        <f:selectItem itemValue="activo" itemLabel="Activo" />
-                        <f:selectItem itemValue="inactivo" itemLabel="Inactivo" />
+                        <f:selectItem itemValue="" itemLabel="#{msg['producto.todos']}" />
+                        <f:selectItem itemValue="activo" itemLabel="#{msg['producto.estadoActivo']}" />
+                        <f:selectItem itemValue="inactivo" itemLabel="#{msg['producto.estadoInactivo']}" />
                         <p:ajax event="change"
                                 listener="#{productoBean.cargarProductos}"
                                 update=":panelKpisProductos :panelTablaProductos" />
@@ -261,12 +261,12 @@
                 </div>
 
                 <div class="col-md-2">
-                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">STOCK</label>
+                    <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelStock']}</label>
                     <select class="form-select">
-                        <option value="">Todos</option>
-                        <option>Con stock</option>
-                        <option>Stock bajo</option>
-                        <option>Agotado</option>
+                        <option value="">#{msg['producto.todos']}</option>
+                        <option>#{msg['producto.conStock']}</option>
+                        <option>#{msg['producto.stockBajo']}</option>
+                        <option>#{msg['producto.agotado']}</option>
                     </select>
                 </div>
             </h:form>
@@ -279,14 +279,14 @@
                     <thead>
                     <tr>
                         <th></th>
-                        <th>PRODUCTO</th>
-                        <th>CÓD. BARRAS</th>
-                        <th>CATEGORÍA</th>
-                        <th class="text-end">PRECIO UNIDAD</th>
-                        <th class="text-end">DESDE (MAYOREO)</th>
-                        <th class="text-center">STOCK</th>
-                        <th>ESTADO</th>
-                        <th class="text-end">ACCIONES</th>
+                        <th>#{msg['producto.colProducto']}</th>
+                        <th>#{msg['producto.colCodigoBarras']}</th>
+                        <th>#{msg['producto.colCategoria']}</th>
+                        <th class="text-end">#{msg['producto.colPrecioUnidad']}</th>
+                        <th class="text-end">#{msg['producto.colDesdeMayoreo']}</th>
+                        <th class="text-center">#{msg['producto.colStock']}</th>
+                        <th>#{msg['producto.colEstado']}</th>
+                        <th class="text-end">#{msg['producto.colAcciones']}</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -319,7 +319,7 @@
                             <td class="text-center fw-bold">#{p.cantidad}</td>
                             <td>
                                 <span class="badge" style="background-color: #{esActivoProd ? '#22c55e' : '#ef4444'};">
-                                    #{p.estado}
+                                    #{esActivoProd ? msg['producto.estadoActivoLower'] : msg['producto.estadoInactivoLower']}
                                 </span>
                             </td>
                             <td class="text-end">
@@ -328,7 +328,7 @@
                                         jsf:id="btnEditarProducto"
                                         jsf:action="#{productoBean.prepararEdicion(p)}"
                                         class="btn btn-link text-primary-custom p-0 me-2"
-                                        title="Editar">
+                                        title="#{msg['producto.editar']}">
                                     <p:ajax event="click"
                                             process="@this"
                                             update=":formEditarProducto"
@@ -341,7 +341,7 @@
                                         jsf:id="btnEliminarProducto"
                                         jsf:action="#{productoBean.prepararEdicion(p)}"
                                         class="btn btn-link text-danger p-0 border-0 bg-transparent"
-                                        title="Eliminar">
+                                        title="#{msg['producto.eliminar']}">
                                     <p:ajax event="click"
                                             process="@this"
                                             update=":formEliminarProducto"
@@ -354,7 +354,7 @@
 
                     <h:panelGroup rendered="#{empty productoBean.productos}">
                         <tr>
-                            <td colspan="9" class="text-center py-4 text-muted">No se encontraron productos registrados.</td>
+                            <td colspan="9" class="text-center py-4 text-muted">#{msg['producto.sinRegistros']}</td>
                         </tr>
                     </h:panelGroup>
                     </tbody>
@@ -375,17 +375,17 @@
             <h:form id="formNuevoProducto">
                 <div class="modal-content custom-card border-0 modal-prod-box">
                     <div class="modal-prod-header">
-                        <h5 class="modal-title fw-bold title-font mb-0">Nuevo producto</h5>
+                        <h5 class="modal-title fw-bold title-font mb-0">#{msg['producto.modalNuevoTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['producto.cerrar']}"
                                 onclick="PF('nuevoProductoModal').hide();"></button>
                     </div>
 
                     <div class="modal-prod-scroll">
                         <div class="row g-3">
                             <div class="col-md-4">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">IMAGEN</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelImagen']}</label>
                                 <div class="d-flex align-items-center justify-content-center mb-2" style="height: 140px; background-color: var(--bg-primary); border-radius: 12px; border: 1.5px dashed var(--border-color);">
                                     <i class="bi bi-image text-muted" style="font-size: 2rem;"></i>
                                 </div>
@@ -395,7 +395,7 @@
                             <div class="col-md-8">
                                 <div class="row g-3">
                                     <div class="col-md-6">
-                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CÓDIGO DE BARRAS</label>
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelCodigoBarras']}</label>
                                         <h:inputText id="npCodigoBarrasInput"
                                                      value="#{productoBean.codigoBarras}"
                                                      styleClass="form-control"
@@ -403,12 +403,12 @@
                                                      required="true" />
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CATEGORÍA</label>
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelCategoria']}</label>
                                         <h:selectOneMenu id="npIdCategoriaInput"
                                                          value="#{productoBean.idCategoria}"
                                                          styleClass="form-select"
                                                          required="true">
-                                            <f:selectItem itemValue="#{null}" itemLabel="Seleccione una categoría..." noSelectionOption="true" />
+                                            <f:selectItem itemValue="#{null}" itemLabel="#{msg['producto.seleccioneCategoria']}" noSelectionOption="true" />
                                             <f:selectItems value="#{productoBean.categorias}"
                                                            var="cat"
                                                            itemValue="#{cat.id()}"
@@ -416,20 +416,20 @@
                                         </h:selectOneMenu>
                                     </div>
                                     <div class="col-md-12">
-                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE</label>
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelNombre']}</label>
                                         <h:inputText id="npNombreInput"
                                                      value="#{productoBean.nombre}"
                                                      styleClass="form-control"
-                                                     pt:placeholder="Ej: Aretes de Plata 950 Gota"
+                                                     pt:placeholder="#{msg['producto.placeholderNombre']}"
                                                      required="true" />
                                     </div>
                                     <div class="col-md-12">
-                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DESCRIPCIÓN</label>
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelDescripcion']}</label>
                                         <h:inputTextarea id="npDescripcionInput"
                                                          value="#{productoBean.descripcion}"
                                                          styleClass="form-control"
                                                          rows="2"
-                                                         pt:placeholder="Detalle del producto..." />
+                                                         pt:placeholder="#{msg['producto.placeholderDescripcion']}" />
                                     </div>
                                 </div>
                             </div>
@@ -437,10 +437,10 @@
 
                         <hr style="border-color: var(--border-color);" />
 
-                        <label class="form-label text-muted fw-bold mb-2" style="font-size: 0.75rem;">PRECIOS POR VOLUMEN</label>
+                        <label class="form-label text-muted fw-bold mb-2" style="font-size: 0.75rem;">#{msg['producto.labelPreciosVolumen']}</label>
                         <div class="row g-3 mb-3">
                             <div class="col-6 col-md">
-                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">UNIDAD</small>
+                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">#{msg['producto.precioUnidad']}</small>
                                 <h:inputText id="npPrecioUnidadInput"
                                              value="#{productoBean.precioUnidad}"
                                              styleClass="form-control"
@@ -451,7 +451,7 @@
                                              required="true" />
                             </div>
                             <div class="col-6 col-md">
-                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">X3</small>
+                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">#{msg['producto.precioX3']}</small>
                                 <h:inputText id="npPrecio3Input"
                                              value="#{productoBean.precio3}"
                                              styleClass="form-control"
@@ -462,7 +462,7 @@
                                              required="true" />
                             </div>
                             <div class="col-6 col-md">
-                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">X6</small>
+                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">#{msg['producto.precioX6']}</small>
                                 <h:inputText id="npPrecio6Input"
                                              value="#{productoBean.precio6}"
                                              styleClass="form-control"
@@ -473,7 +473,7 @@
                                              required="true" />
                             </div>
                             <div class="col-6 col-md">
-                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">X12</small>
+                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">#{msg['producto.precioX12']}</small>
                                 <h:inputText id="npPrecio12Input"
                                              value="#{productoBean.precio12}"
                                              styleClass="form-control"
@@ -484,7 +484,7 @@
                                              required="true" />
                             </div>
                             <div class="col-6 col-md">
-                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">PAQUETE</small>
+                                <small class="text-muted d-block mb-1" style="font-size:0.65rem;">#{msg['producto.precioPaquete']}</small>
                                 <h:inputText id="npPrecioPaqueteInput"
                                              value="#{productoBean.precioPaquete}"
                                              styleClass="form-control"
@@ -498,7 +498,7 @@
 
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CANTIDAD INICIAL (STOCK)</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelCantidadInicial']}</label>
                                 <h:inputText id="npCantidadInput"
                                              value="#{productoBean.cantidad}"
                                              styleClass="form-control"
@@ -508,13 +508,13 @@
                                              required="true" />
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelEstado']}</label>
                                 <h:selectOneMenu id="npEstadoInput"
                                                  value="#{productoBean.estado}"
                                                  styleClass="form-select"
                                                  required="true">
-                                    <f:selectItem itemValue="activo" itemLabel="Activo" />
-                                    <f:selectItem itemValue="inactivo" itemLabel="Inactivo" />
+                                    <f:selectItem itemValue="activo" itemLabel="#{msg['producto.estadoActivo']}" />
+                                    <f:selectItem itemValue="inactivo" itemLabel="#{msg['producto.estadoInactivo']}" />
                                 </h:selectOneMenu>
                             </div>
                         </div>
@@ -524,7 +524,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold"
                                 onclick="PF('nuevoProductoModal').hide();">
-                            Cancelar
+                            #{msg['producto.cancelar']}
                         </button>
                         <button type="button"
                                 jsf:id="btnGuardarNuevoProducto"
@@ -535,7 +535,7 @@
                                     update=":panelKpisProductos :panelTablaProductos :formNuevoProducto :growlProductos"
                                     oncomplete="if (!args.validationFailed) { PF('nuevoProductoModal').hide(); }" />
                             <i class="bi bi-check2-circle"></i>
-                            Guardar producto
+                            #{msg['producto.guardarProducto']}
                         </button>
                     </div>
                 </div>
@@ -556,12 +556,12 @@
                 <div class="modal-content custom-card border-0 modal-prod-box">
                     <div class="modal-prod-header">
                         <div>
-                            <h5 class="modal-title fw-bold title-font mb-0">Editar producto</h5>
-                            <small class="text-muted">Modifica la información del producto</small>
+                            <h5 class="modal-title fw-bold title-font mb-0">#{msg['producto.modalEditarTitulo']}</h5>
+                            <small class="text-muted">#{msg['producto.modalEditarSubtitulo']}</small>
                         </div>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['producto.cerrar']}"
                                 onclick="PF('modalEditarProducto').hide();"></button>
                     </div>
 
@@ -570,13 +570,13 @@
                         <div class="row g-4">
                             <!-- COLUMNA IZQUIERDA: IMAGEN -->
                             <div class="col-md-4">
-                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">IMAGEN</label>
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelImagen']}</label>
                                 <div class="d-flex align-items-center justify-content-center mb-2" style="height: 140px; background-color: var(--bg-primary); border-radius: 12px; border: 1.5px dashed var(--border-color);">
                                     <i class="bi bi-image text-muted" style="font-size: 2rem;"></i>
                                 </div>
                                 <input type="file" name="imagenEditFile" class="form-control" accept="image/*" />
                                 <h:panelGroup rendered="#{not empty productoBean.imagen}">
-                                    <small class="text-muted d-block mt-1" style="font-size: 0.65rem;">Actual: #{productoBean.imagen}</small>
+                                    <small class="text-muted d-block mt-1" style="font-size: 0.65rem;">#{msg['producto.imagenActual']} #{productoBean.imagen}</small>
                                 </h:panelGroup>
                             </div>
 
@@ -584,20 +584,20 @@
                             <div class="col-md-8">
                                 <div class="row g-3">
                                     <div class="col-md-4">
-                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CÓDIGO DE BARRAS</label>
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelCodigoBarras']}</label>
                                         <h:inputText id="epCodigoBarrasInput"
                                                      value="#{productoBean.codigoBarras}"
                                                      styleClass="form-control" />
                                     </div>
                                     <div class="col-md-8">
-                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE</label>
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelNombre']}</label>
                                         <h:inputText id="epNombreInput"
                                                      value="#{productoBean.nombre}"
                                                      styleClass="form-control"
                                                      required="true" />
                                     </div>
                                     <div class="col-md-4">
-                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CATEGORÍA</label>
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelCategoria']}</label>
                                         <h:selectOneMenu id="epIdCategoriaInput"
                                                          value="#{productoBean.idCategoria}"
                                                          styleClass="form-select"
@@ -609,7 +609,7 @@
                                         </h:selectOneMenu>
                                     </div>
                                     <div class="col-12">
-                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DESCRIPCIÓN</label>
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelDescripcion']}</label>
                                         <h:inputTextarea id="epDescripcionInput"
                                                          value="#{productoBean.descripcion}"
                                                          styleClass="form-control"
@@ -619,10 +619,10 @@
 
                                 <hr style="border-color: var(--border-color);" />
 
-                                <label class="form-label text-muted fw-bold mb-2" style="font-size: 0.75rem;">PRECIOS POR VOLUMEN</label>
+                                <label class="form-label text-muted fw-bold mb-2" style="font-size: 0.75rem;">#{msg['producto.labelPreciosVolumen']}</label>
                                 <div class="row g-2 mb-3">
                                     <div class="col-6 col-md">
-                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">UNIDAD</small>
+                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">#{msg['producto.precioUnidad']}</small>
                                         <h:inputText id="epPrecioUnidadInput"
                                                      value="#{productoBean.precioUnidad}"
                                                      styleClass="form-control"
@@ -632,7 +632,7 @@
                                                      required="true" />
                                     </div>
                                     <div class="col-6 col-md">
-                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">X3</small>
+                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">#{msg['producto.precioX3']}</small>
                                         <h:inputText id="epPrecio3Input"
                                                      value="#{productoBean.precio3}"
                                                      styleClass="form-control"
@@ -642,7 +642,7 @@
                                                      required="true" />
                                     </div>
                                     <div class="col-6 col-md">
-                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">X6</small>
+                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">#{msg['producto.precioX6']}</small>
                                         <h:inputText id="epPrecio6Input"
                                                      value="#{productoBean.precio6}"
                                                      styleClass="form-control"
@@ -652,7 +652,7 @@
                                                      required="true" />
                                     </div>
                                     <div class="col-6 col-md">
-                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">X12</small>
+                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">#{msg['producto.precioX12']}</small>
                                         <h:inputText id="epPrecio12Input"
                                                      value="#{productoBean.precio12}"
                                                      styleClass="form-control"
@@ -662,7 +662,7 @@
                                                      required="true" />
                                     </div>
                                     <div class="col-6 col-md">
-                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">PAQUETE</small>
+                                        <small class="text-muted d-block mb-1" style="font-size:0.65rem;">#{msg['producto.precioPaquete']}</small>
                                         <h:inputText id="epPrecioPaqueteInput"
                                                      value="#{productoBean.precioPaquete}"
                                                      styleClass="form-control"
@@ -675,7 +675,7 @@
 
                                 <div class="row g-3">
                                     <div class="col-md-6">
-                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CANTIDAD (STOCK)</label>
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelCantidad']}</label>
                                         <h:inputText id="epCantidadInput"
                                                      value="#{productoBean.cantidad}"
                                                      styleClass="form-control"
@@ -684,13 +684,13 @@
                                                      required="true" />
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['producto.labelEstado']}</label>
                                         <h:selectOneMenu id="epEstadoInput"
                                                          value="#{productoBean.estado}"
                                                          styleClass="form-select"
                                                          required="true">
-                                            <f:selectItem itemValue="activo" itemLabel="Activo" />
-                                            <f:selectItem itemValue="inactivo" itemLabel="Inactivo" />
+                                            <f:selectItem itemValue="activo" itemLabel="#{msg['producto.estadoActivo']}" />
+                                            <f:selectItem itemValue="inactivo" itemLabel="#{msg['producto.estadoInactivo']}" />
                                         </h:selectOneMenu>
                                     </div>
                                 </div>
@@ -702,7 +702,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary fw-semibold me-auto"
                                 onclick="PF('modalEditarProducto').hide();">
-                            Cancelar
+                            #{msg['producto.cancelar']}
                         </button>
                         <button type="button"
                                 jsf:id="btnActualizarProducto"
@@ -712,7 +712,7 @@
                                     process="@form"
                                     update=":panelKpisProductos :panelTablaProductos :growlProductos"
                                     oncomplete="if (!args.validationFailed) { PF('modalEditarProducto').hide(); }" />
-                            <i class="bi bi-check2-circle"></i> Guardar cambios
+                            <i class="bi bi-check2-circle"></i> #{msg['producto.guardarCambios']}
                         </button>
                     </div>
                 </div>
@@ -735,15 +735,15 @@
                         <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:60px;height:60px;background:rgba(220,53,69,.1);">
                             <i class="bi bi-trash text-danger fs-4"></i>
                         </div>
-                        <h5 class="fw-bold title-font">¿Eliminar producto?</h5>
+                        <h5 class="fw-bold title-font">#{msg['producto.modalEliminarTitulo']}</h5>
                         <p class="text-muted mb-4">
-                            Estás a punto de eliminar el producto <strong>#{productoBean.nombre}</strong>. Esta acción es permanente.
+                            #{msg['producto.modalEliminarParte1']} <strong>#{productoBean.nombre}</strong>. #{msg['producto.modalEliminarParte2']}
                         </p>
                         <div class="d-flex justify-content-center gap-2">
                             <button type="button"
                                     class="btn btn-outline-secondary"
                                     onclick="PF('modalEliminarProducto').hide();">
-                                Cancelar
+                                #{msg['producto.cancelar']}
                             </button>
                             <button type="button"
                                     jsf:id="btnConfirmarEliminarProducto"
@@ -753,7 +753,7 @@
                                         process="@this"
                                         update=":panelKpisProductos :panelTablaProductos :growlProductos"
                                         oncomplete="PF('modalEliminarProducto').hide();" />
-                                <i class="bi bi-trash me-1"></i> Eliminar
+                                <i class="bi bi-trash me-1"></i> #{msg['producto.eliminar']}
                             </button>
                         </div>
                     </div>

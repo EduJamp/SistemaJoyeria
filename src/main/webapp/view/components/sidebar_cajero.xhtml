@@ -11,9 +11,9 @@
                 <i class="bi bi-person-fill"></i>
             </div>
             <div class="user-info overflow-hidden">
-                <h6 class="mb-0 text-truncate fw-bold" style="color: var(--text-color);">Usuario</h6>
+                <h6 class="mb-0 text-truncate fw-bold" style="color: var(--text-color);">#{msg['sidebarCajero.usuario']}</h6>
                 <small class="d-block text-truncate" style="color: var(--text-color); opacity: 0.75;">@user.cajero</small>
-                <span class="badge badge-role mt-1">CAJERO</span>
+                <span class="badge badge-role mt-1">#{msg['sidebarCajero.rol']}</span>
             </div>
         </div>
 
@@ -25,11 +25,11 @@
             <div class="overflow-hidden">
 
                 <small class="d-block fw-bold text-truncate" style="font-size: 0.7rem;">
-                    SEDE CONECTADA
+                    #{msg['sidebarCajero.sedeConectada']}
                 </small>
 
                 <span class="text-truncate d-block" style="font-size: 0.85rem;">
-                    Sede Central - Centro de Lima
+                    #{msg['sidebarCajero.sedeCentralDetalle']}
                 </span>
 
             </div>
@@ -45,20 +45,20 @@
             <li class="menu-item">
                 <a href="#" class="menu-link view-link active" data-view="dashboard">
                     <i class="bi bi-house-door"></i>
-                    <span> Dashboard </span>
+                    <span> #{msg['sidebarCajero.dashboard']} </span>
                 </a>
             </li>
 
             <!-- MAESTRAS -->
             <li class="menu-header mt-3">
-                MAESTRAS
+                #{msg['sidebarCajero.maestras']}
             </li>
 
             <!-- CONTEO DE PRODUCTOS (KARDEX) -->
             <li class="menu-item">
                 <a href="#{request.contextPath}/view/cajero_vista.xhtml?vistaActiva=conteo-productos" class="menu-link view-link" data-view="conteo-productos">
                     <i class="bi bi-file-earmark-spreadsheet"></i>
-                    <span> Kardex </span>
+                    <span> #{msg['sidebarCajero.kardex']} </span>
                 </a>
             </li>
 
@@ -67,7 +67,7 @@
 
                 <a href="#menuCaja" data-bs-toggle="collapse" class="menu-link has-arrow text-nowrap" aria-expanded="false">
                     <i class="bi bi-calculator"></i>
-                    <span> Caja </span>
+                    <span> #{msg['sidebarCajero.caja']} </span>
                 </a>
 
                 <div class="collapse" id="menuCaja">
@@ -77,21 +77,21 @@
                         <!-- APERTURA DE CAJA -->
                         <li>
                             <a href="#{request.contextPath}/view/cajero_vista.xhtml?vistaActiva=apertura" class="submenu-link view-link" data-view="apertura">
-                                Apertura de Caja
+                                #{msg['sidebarCajero.aperturaCaja']}
                             </a>
                         </li>
 
                         <!-- POS -->
                         <li>
                             <a href="#{request.contextPath}/view/cajero_vista.xhtml?vistaActiva=pos" class="submenu-link view-link" data-view="pos">
-                                Punto de Venta
+                                #{msg['sidebarCajero.puntoVenta']}
                             </a>
                         </li>
 
                         <!-- CIERRE DE CAJA -->
                         <li>
                             <a href="#{request.contextPath}/view/cajero_vista.xhtml?vistaActiva=cierre-caja" class="submenu-link view-link" data-view="cierre-caja">
-                                Cierre de Caja
+                                #{msg['sidebarCajero.cierreCaja']}
                             </a>
                         </li>
 
@@ -105,7 +105,7 @@
             <li class="menu-item">
                 <a href="#{request.contextPath}/view/cajero_vista.xhtml?vistaActiva=clientes" class="menu-link view-link" data-view="clientes_view">
                     <i class="bi bi-house-door"></i>
-                    <span> Clientes </span>
+                    <span> #{msg['sidebarCajero.clientes']} </span>
                 </a>
             </li>
 
@@ -113,7 +113,7 @@
             <li class="menu-item">
                 <a href="#{request.contextPath}/view/cajero_vista.xhtml?vistaActiva=promociones" class="menu-link view-link" data-view="promociones">
                     <i class="bi bi-house-door"></i>
-                    <span> Promociones </span>
+                    <span> #{msg['sidebarCajero.promociones']} </span>
                 </a>
             </li>
 

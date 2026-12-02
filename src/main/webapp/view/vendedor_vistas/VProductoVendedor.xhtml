@@ -110,10 +110,10 @@
         <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
             <div>
                 <h3 class="fw-bold title-font mb-1" style="color: var(--text-color);">
-                    Productos
+                    #{msg['productosVendedor.titulo']}
                 </h3>
                 <p class="mb-0" style="color: var(--text-color); opacity: 0.75;">
-                    Consulta el catálogo de bijouterie y su disponibilidad en almacén.
+                    #{msg['productosVendedor.subtitulo']}
                 </p>
             </div>
         </div>
@@ -123,13 +123,13 @@
             <h:form id="formBuscarCatalogoProd" styleClass="row g-3 align-items-end">
                 <div class="col-md-6">
                     <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
-                        BUSCAR PRODUCTO
+                        #{msg['productosVendedor.labelBuscarProducto']}
                     </label>
                     <div class="input-group">
                         <h:inputText id="txtBuscarCatalogoProd"
                                      value="#{productoBean.criterio}"
                                      styleClass="form-control"
-                                     pt:placeholder="Nombre o código de barras...">
+                                     pt:placeholder="#{msg['productosVendedor.placeholderBuscar']}">
                             <p:ajax event="keyup"
                                     delay="350"
                                     listener="#{productoBean.cargarProductos}"
@@ -149,24 +149,24 @@
 
                 <div class="col-md-3">
                     <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
-                        LÍNEA
+                        #{msg['productosVendedor.labelLinea']}
                     </label>
                     <select class="form-select">
-                        <option>Todas</option>
-                        <option>Dama</option>
-                        <option>Caballero</option>
+                        <option>#{msg['productosVendedor.lineaTodas']}</option>
+                        <option>#{msg['productosVendedor.lineaDama']}</option>
+                        <option>#{msg['productosVendedor.lineaCaballero']}</option>
                     </select>
                 </div>
 
                 <div class="col-md-3">
                     <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
-                        DISPONIBILIDAD
+                        #{msg['productosVendedor.labelDisponibilidad']}
                     </label>
                     <select class="form-select">
-                        <option>Todos</option>
-                        <option>Con stock</option>
-                        <option>Stock bajo</option>
-                        <option>Agotado</option>
+                        <option>#{msg['productosVendedor.dispTodos']}</option>
+                        <option>#{msg['productosVendedor.dispConStock']}</option>
+                        <option>#{msg['productosVendedor.dispStockBajo']}</option>
+                        <option>#{msg['productosVendedor.dispAgotado']}</option>
                     </select>
                 </div>
             </h:form>
@@ -179,7 +179,7 @@
                     <ui:repeat var="p" value="#{productoBean.productos}">
                         <ui:param name="stockColor" value="#{p.cantidad gt 5 ? '#22c55e' : '#eab308'}" />
                         <ui:param name="nombreCategoria"
-                                  value="#{not empty p.categoria and not empty p.categoria.nombre ? p.categoria.nombre : ('Categoría ID: ' += (not empty p.categoria ? p.categoria.id : ''))}" />
+                                  value="#{not empty p.categoria and not empty p.categoria.nombre ? p.categoria.nombre : (msg['productosVendedor.categoriaIdPrefijo'].concat(' ').concat(not empty p.categoria ? p.categoria.id : ''))}" />
 
                         <div class="col-sm-6 col-lg-4 col-xl-3">
                             <div class="custom-card card border-0 h-100">
@@ -194,7 +194,7 @@
                                         #{p.nombre}
                                     </h6>
                                     <small class="d-block mb-2" style="color: var(--text-color); opacity: 0.7;">
-                                        Cód. barras: #{p.codigoBarras}
+                                        #{msg['productosVendedor.codBarrasAbrev']}: #{p.codigoBarras}
                                     </small>
                                     <div class="d-flex justify-content-between align-items-center mb-3">
                                         <span class="fw-bold text-primary-custom fs-6">
@@ -203,7 +203,7 @@
                                             </h:outputText>
                                         </span>
                                         <span class="badge" style="background-color: #{stockColor}; color: #000;">
-                                            #{p.cantidad} en stock
+                                            #{p.cantidad} #{msg['productosVendedor.enStockSuffix']}
                                         </span>
                                     </div>
 
@@ -215,7 +215,7 @@
                                                     process="@this"
                                                     update=":formDetalleProducto"
                                                     oncomplete="PF('detalleProductoModal').show();" />
-                                            <i class="bi bi-eye"></i> Ver detalle
+                                            <i class="bi bi-eye"></i> #{msg['productosVendedor.verDetalle']}
                                         </button>
                                     </div>
                                 </div>
@@ -225,7 +225,7 @@
 
                     <h:panelGroup rendered="#{empty productoBean.productos}">
                         <div class="col-12 text-center py-5">
-                            <p style="color: var(--text-color); opacity: 0.7;">No hay productos registrados todavía o no coinciden con la búsqueda.</p>
+                            <p style="color: var(--text-color); opacity: 0.7;">#{msg['productosVendedor.sinProductos']}</p>
                         </div>
                     </h:panelGroup>
                 </div>
@@ -245,10 +245,10 @@
             <h:form id="formDetalleProducto">
                 <div class="modal-content custom-card border-0 modal-det-prod-box">
                     <div class="modal-det-prod-header">
-                        <h5 class="modal-title fw-bold title-font mb-0" style="color: var(--text-color);">Detalle del producto</h5>
+                        <h5 class="modal-title fw-bold title-font mb-0" style="color: var(--text-color);">#{msg['productosVendedor.modalDetalleTitulo']}</h5>
                         <button type="button"
                                 class="btn-close"
-                                aria-label="Cerrar"
+                                aria-label="#{msg['productosVendedor.cerrar']}"
                                 onclick="PF('detalleProductoModal').hide();"></button>
                     </div>
                     <div class="modal-det-prod-scroll">
@@ -260,15 +260,15 @@
                             </div>
                             <div class="col-md-7">
                                 <span class="badge bg-pink-light text-primary-custom mb-2">
-                                    <h:outputText value="#{not empty productoBean.idCategoria ? 'Categoría ID: ' += productoBean.idCategoria : 'General'}" />
+                                    <h:outputText value="#{not empty productoBean.idCategoria ? msg['productosVendedor.categoriaIdPrefijo'].concat(' ').concat(productoBean.idCategoria) : msg['productosVendedor.categoriaGeneral']}" />
                                 </span>
                                 <h4 class="fw-bold title-font mb-2" style="color: var(--text-color);">#{productoBean.nombre}</h4>
                                 <p class="mb-3" style="font-size: 0.9rem; color: var(--text-color); opacity: 0.8;">
-                                    <h:outputText value="#{not empty productoBean.descripcion ? productoBean.descripcion : 'Sin descripción disponible para este producto.'}" />
+                                    <h:outputText value="#{not empty productoBean.descripcion ? productoBean.descripcion : msg['productosVendedor.sinDescripcion']}" />
                                 </p>
                                 <div class="row g-3">
                                     <div class="col-6">
-                                        <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">PRECIO UNIDAD</small>
+                                        <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">#{msg['productosVendedor.detallePrecioUnidad']}</small>
                                         <span class="fw-bold fs-5 text-primary-custom">
                                             S/ <h:outputText value="#{productoBean.precioUnidad}">
                                                 <f:convertNumber pattern="#,##0.00" locale="en_US" />
@@ -276,17 +276,17 @@
                                         </span>
                                     </div>
                                     <div class="col-6">
-                                        <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">STOCK DISPONIBLE</small>
-                                        <span class="fw-bold fs-5" style="color: var(--text-color);">#{productoBean.cantidad} unidades</span>
+                                        <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">#{msg['productosVendedor.detalleStockDisponible']}</small>
+                                        <span class="fw-bold fs-5" style="color: var(--text-color);">#{productoBean.cantidad} #{msg['productosVendedor.unidadesSuffix']}</span>
                                     </div>
                                     <div class="col-6">
-                                        <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">ESTADO</small>
+                                        <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">#{msg['productosVendedor.detalleEstado']}</small>
                                         <span class="fw-semibold" style="color: var(--text-color);">
-                                            <h:outputText value="#{not empty productoBean.estado ? productoBean.estado : 'N/A'}" />
+                                            <h:outputText value="#{not empty productoBean.estado ? productoBean.estado : msg['productosVendedor.noDisponible']}" />
                                         </span>
                                     </div>
                                     <div class="col-6">
-                                        <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">PRECIO PAQUETE</small>
+                                        <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">#{msg['productosVendedor.detallePrecioPaquete']}</small>
                                         <span class="fw-semibold" style="color: var(--text-color);">
                                             S/ <h:outputText value="#{productoBean.precioPaquete}">
                                                 <f:convertNumber pattern="#,##0.00" locale="en_US" />
@@ -295,7 +295,7 @@
                                     </div>
                                 </div>
                                 <hr style="border-color: var(--border-color);" />
-                                <small class="fw-bold d-block mb-2" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">CÓDIGO DE BARRAS</small>
+                                <small class="fw-bold d-block mb-2" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">#{msg['productosVendedor.detalleCodigoBarras']}</small>
                                 <div class="d-inline-block px-3 py-2" style="background:var(--bg-primary); border-radius:10px;">
                                     <span class="fw-bold" style="color: var(--text-color);">#{productoBean.codigoBarras}</span>
                                 </div>
@@ -305,7 +305,7 @@
                     <div class="modal-det-prod-footer">
                         <button type="button"
                                 class="btn btn-primary-custom fw-bold"
-                                onclick="PF('detalleProductoModal').hide();">Cerrar</button>
+                                onclick="PF('detalleProductoModal').hide();">#{msg['productosVendedor.cerrar']}</button>
                     </div>
                 </div>
             </h:form>

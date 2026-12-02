@@ -77,15 +77,15 @@
                           styleClass="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
                 <div>
                     <h3 class="fw-bold title-font mb-1" style="color: var(--text-color);">
-                        Conteo de Inventario
+                        #{msg['kardexCajero.titulo']}
                     </h3>
                     <p class="mb-0" style="color: var(--text-color); opacity: 0.75;">
-                        Registra la cantidad física que encuentres de cada producto.
+                        #{msg['kardexCajero.subtitulo']}
                     </p>
                 </div>
 
                 <span id="conteoProgreso" class="badge bg-pink-light text-primary-custom fw-semibold">
-                    #{auditoriaInventarioBean.productosContados} de #{auditoriaInventarioBean.totalProductos} productos contados
+                    #{auditoriaInventarioBean.productosContados} #{msg['kardexCajero.de']} #{auditoriaInventarioBean.totalProductos} #{msg['kardexCajero.productosContadosSuffix']}
                 </span>
             </h:panelGroup>
 
@@ -94,13 +94,13 @@
                 <div class="row g-3 align-items-end">
                     <div class="col-md-9">
                         <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
-                            BUSCAR PRODUCTO
+                            #{msg['kardexCajero.labelBuscarProducto']}
                         </label>
                         <div class="input-group">
                             <h:inputText id="criterioKardex"
                                          value="#{auditoriaInventarioBean.criterio}"
                                          styleClass="form-control"
-                                         pt:placeholder="Nombre o código de barras..." />
+                                         pt:placeholder="#{msg['kardexCajero.placeholderBuscar']}" />
                             <button type="submit"
                                     jsf:id="btnBuscarKardex"
                                     jsf:action="#{auditoriaInventarioBean.cargarAuditorias}"
@@ -118,7 +118,7 @@
                                 class="btn btn-outline-secondary w-100 fw-semibold">
                             <p:ajax process="@this"
                                     update="criterioKardex panelHeaderKardex panelResumenKardex panelTablaKardex :dlgMensajeKardex" />
-                            <i class="bi bi-arrow-counterclockwise"></i> Limpiar
+                            <i class="bi bi-arrow-counterclockwise"></i> #{msg['kardexCajero.btnLimpiar']}
                         </button>
                     </div>
                 </div>
@@ -129,7 +129,7 @@
                 <div class="col-6 col-lg-4">
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-3">
-                            <small class="fw-bold d-block mb-1" style="font-size: 0.65rem; color: var(--text-color); opacity: 0.7;">PRODUCTOS CONTADOS</small>
+                            <small class="fw-bold d-block mb-1" style="font-size: 0.65rem; color: var(--text-color); opacity: 0.7;">#{msg['kardexCajero.resumenContados']}</small>
                             <span id="resumenContados" class="fw-bold fs-5" style="color: var(--text-color);">
                                 #{auditoriaInventarioBean.productosContados} / #{auditoriaInventarioBean.totalProductos}
                             </span>
@@ -140,7 +140,7 @@
                 <div class="col-6 col-lg-4">
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-3">
-                            <small class="fw-bold d-block mb-1" style="font-size: 0.65rem; color: var(--text-color); opacity: 0.7;">UNIDADES REGISTRADAS</small>
+                            <small class="fw-bold d-block mb-1" style="font-size: 0.65rem; color: var(--text-color); opacity: 0.7;">#{msg['kardexCajero.resumenUnidades']}</small>
                             <span id="resumenUnidades" class="fw-bold fs-5" style="color: var(--text-color);">
                                 #{auditoriaInventarioBean.unidadesRegistradas}
                             </span>
@@ -151,7 +151,7 @@
                 <div class="col-6 col-lg-4">
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-3">
-                            <small class="fw-bold d-block mb-1" style="font-size: 0.65rem; color: var(--text-color); opacity: 0.7;">PENDIENTES</small>
+                            <small class="fw-bold d-block mb-1" style="font-size: 0.65rem; color: var(--text-color); opacity: 0.7;">#{msg['kardexCajero.resumenPendientes']}</small>
                             <span id="resumenPendientes" class="fw-bold fs-5" style="color:#eab308;">
                                 #{auditoriaInventarioBean.productosPendientes}
                             </span>
@@ -166,7 +166,7 @@
 
                     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
                         <h5 class="fw-bold title-font mb-0" style="color: var(--text-color);">
-                            Detalle del conteo
+                            #{msg['kardexCajero.detalleConteo']}
                         </h5>
 
                         <button type="submit"
@@ -176,7 +176,7 @@
                             <p:ajax process="panelTablaKardex"
                                     update="panelHeaderKardex panelResumenKardex panelTablaKardex :dlgMensajeKardex" />
                             <i class="bi bi-save2"></i>
-                            Guardar conteo
+                            #{msg['kardexCajero.btnGuardarConteo']}
                         </button>
                     </div>
 
@@ -184,11 +184,11 @@
                         <table class="table custom-table align-middle mb-0" id="tablaConteo" style="color: var(--text-color);">
                             <thead>
                             <tr>
-                                <th>CÓDIGO DE BARRAS</th>
-                                <th>PRODUCTO</th>
-                                <th>SEDE</th>
-                                <th class="text-center">STOCK SISTEMA</th>
-                                <th class="text-center" style="min-width:160px;">CANTIDAD CONTADA</th>
+                                <th>#{msg['kardexCajero.colCodigoBarras']}</th>
+                                <th>#{msg['kardexCajero.colProducto']}</th>
+                                <th>#{msg['kardexCajero.colSede']}</th>
+                                <th class="text-center">#{msg['kardexCajero.colStockSistema']}</th>
+                                <th class="text-center" style="min-width:160px;">#{msg['kardexCajero.colCantidadContada']}</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -198,10 +198,10 @@
                                         #{not empty inv.codigoBarras ? inv.codigoBarras : '-'}
                                     </td>
                                     <td class="fw-semibold" style="color: var(--text-color);">
-                                        #{not empty inv.nombreProducto ? inv.nombreProducto : 'Producto #'.concat(inv.idProducto)}
+                                        #{not empty inv.nombreProducto ? inv.nombreProducto : msg['kardexCajero.productoPrefijo'].concat(' #').concat(inv.idProducto)}
                                     </td>
                                     <td style="color: var(--text-color); opacity: 0.8;">
-                                        #{not empty inv.nombreSede ? inv.nombreSede : 'Sede Principal'}
+                                        #{not empty inv.nombreSede ? inv.nombreSede : msg['kardexCajero.sedePrincipal']}
                                     </td>
                                     <td class="text-center fw-bold" style="color: var(--text-color);">
                                         #{inv.stockSistema}
@@ -211,8 +211,8 @@
                                                      styleClass="form-control text-center input-conteo"
                                                      pt:type="number"
                                                      pt:min="0"
-                                                     pt:placeholder="Cantidad..."
-                                                     converterMessage="Ingrese una cantidad numérica válida." />
+                                                     pt:placeholder="#{msg['kardexCajero.placeholderCantidad']}"
+                                                     converterMessage="#{msg['kardexCajero.msgCantidadInvalida']}" />
                                     </td>
                                 </tr>
                             </ui:repeat>
@@ -220,7 +220,7 @@
                             <h:panelGroup rendered="#{empty auditoriaInventarioBean.auditoriaList}">
                                 <tr>
                                     <td colspan="5" class="text-center py-4" style="color: var(--text-color); opacity: 0.7;">
-                                        No hay registros de inventario disponibles.
+                                        #{msg['kardexCajero.sinRegistros']}
                                     </td>
                                 </tr>
                             </h:panelGroup>
@@ -271,7 +271,7 @@
                     <button type="button"
                             class="btn btn-primary-custom fw-bold w-100"
                             onclick="PF('dlgMensajeKardex').hide();">
-                        Aceptar
+                        #{msg['kardexCajero.aceptar']}
                     </button>
 
                 </div>

@@ -72,8 +72,8 @@
              class="view-section #{param.vistaActiva eq 'cierre-caja' or param.view eq 'cierre-caja' ? 'active' : ''}">
 
         <div class="mb-4">
-            <h3 class="fw-bold title-font mb-1">Cierre de Caja</h3>
-            <p class="text-muted">Cuadra el efectivo físico contra lo registrado en el sistema.</p>
+            <h3 class="fw-bold title-font mb-1">#{msg['cierre.titulo']}</h3>
+            <p class="text-muted">#{msg['cierre.subtitulo']}</p>
         </div>
 
         <h:form id="formCierreCaja" prependId="false">
@@ -82,11 +82,11 @@
                 <div class="col-lg-7">
                     <div class="custom-card card border-0">
                         <div class="card-body p-4">
-                            <h5 class="fw-bold mb-4 title-font">Cuadre de caja</h5>
+                            <h5 class="fw-bold mb-4 title-font">#{msg['cierre.cuadreCaja']}</h5>
 
                             <div class="row g-3 mb-3">
                                 <div class="col-md-6">
-                                    <small class="text-muted d-block fw-bold" style="font-size: 0.7rem;">MONTO DE APERTURA</small>
+                                    <small class="text-muted d-block fw-bold" style="font-size: 0.7rem;">#{msg['cierre.montoApertura']}</small>
                                     <span class="fw-bold fs-5">
                                         S/ <h:outputText value="#{cajaBean.cajaAbierta ? cajaBean.cajaActual.montoInicial : 0.0}">
                                             <f:convertNumber pattern="#,##0.00" locale="en_US" />
@@ -95,7 +95,7 @@
                                 </div>
 
                                 <div class="col-md-6">
-                                    <small class="text-muted d-block fw-bold" style="font-size: 0.7rem;">VENTAS DEL TURNO</small>
+                                    <small class="text-muted d-block fw-bold" style="font-size: 0.7rem;">#{msg['cierre.ventasTurno']}</small>
                                     <span class="fw-bold fs-5">
                                         S/ <h:outputText value="#{cajaBean.cajaAbierta ? cajaBean.ventasSistemaSimuladas : 0.0}">
                                             <f:convertNumber pattern="#,##0.00" locale="en_US" />
@@ -104,7 +104,7 @@
                                 </div>
 
                                 <div class="col-md-6">
-                                    <small class="text-muted d-block fw-bold" style="font-size: 0.7rem;">TOTAL ESPERADO EN CAJA</small>
+                                    <small class="text-muted d-block fw-bold" style="font-size: 0.7rem;">#{msg['cierre.totalEsperado']}</small>
                                     <span class="fw-bold fs-5 text-primary-custom">
                                         S/ <h:outputText value="#{cajaBean.totalEsperadoActual}">
                                             <f:convertNumber pattern="#,##0.00" locale="en_US" />
@@ -115,7 +115,7 @@
 
                             <hr style="border-color: var(--border-color);" />
 
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">EFECTIVO CONTADO FÍSICAMENTE (S/)</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cierre.efectivoFisico']}</label>
                             <h:inputText id="montoFisicoCierre"
                                          value="#{cajaBean.montoFisico}"
                                          styleClass="form-control mb-3"
@@ -124,19 +124,19 @@
                                          pt:step="0.01"
                                          pt:placeholder="0.00" />
 
-                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">OBSERVACIONES (OPCIONAL)</label>
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['cierre.observaciones']}</label>
                             <h:inputTextarea id="observacionesCierre"
                                              value="#{cajaBean.observacionesCierre}"
                                              styleClass="form-control mb-4"
                                              rows="3"
-                                             pt:placeholder="Ej: faltante por vuelto mal dado..." />
+                                             pt:placeholder="#{msg['cierre.observacionesPlaceholder']}" />
 
                             <button type="submit"
                                     jsf:id="btnGuardarCierreCaja"
                                     jsf:action="#{cajaBean.cerrarCaja}"
                                     class="btn btn-primary-custom fw-bold">
                                 <p:ajax process="@form" update="@form :dlgMensajeCierre" />
-                                <i class="bi bi-lock-fill"></i> Cerrar caja
+                                <i class="bi bi-lock-fill"></i> #{msg['cierre.btnCerrar']}
                             </button>
                         </div>
                     </div>
@@ -145,11 +145,11 @@
                 <div class="col-lg-5">
                     <div class="custom-card card border-0 h-100">
                         <div class="card-body p-4">
-                            <h5 class="fw-bold mb-3 title-font">Recomendaciones</h5>
+                            <h5 class="fw-bold mb-3 title-font">#{msg['cierre.recomendaciones']}</h5>
                             <ul class="text-muted" style="font-size: 0.9rem; padding-left: 18px;">
-                                <li class="mb-2">Cuenta el efectivo dos veces antes de registrar el monto.</li>
-                                <li class="mb-2">Si hay diferencia, anótala en observaciones con el motivo.</li>
-                                <li>Al cerrar, la caja quedará bloqueada hasta la próxima apertura.</li>
+                                <li class="mb-2">#{msg['cierre.consejo1']}</li>
+                                <li class="mb-2">#{msg['cierre.consejo2']}</li>
+                                <li>#{msg['cierre.consejo3']}</li>
                             </ul>
                         </div>
                     </div>
@@ -196,7 +196,7 @@
                     <button type="button"
                             class="btn btn-primary-custom fw-bold w-100"
                             onclick="PF('dlgMensajeCierre').hide();">
-                        Aceptar
+                        #{msg['cierre.aceptar']}
                     </button>
 
                 </div>

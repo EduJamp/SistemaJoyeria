@@ -11,9 +11,9 @@
                 <i class="bi bi-person-fill"></i>
             </div>
             <div class="user-info overflow-hidden">
-                <h6 class="mb-0 text-truncate fw-bold" style="color: var(--text-color);">Usuario</h6>
+                <h6 class="mb-0 text-truncate fw-bold" style="color: var(--text-color);">#{msg['sidebarVendedor.usuario']}</h6>
                 <small class="d-block text-truncate" style="color: var(--text-color); opacity: 0.75;">@user.vendedor</small>
-                <span class="badge badge-role mt-1">VENDEDOR</span>
+                <span class="badge badge-role mt-1">#{msg['sidebarVendedor.rol']}</span>
             </div>
         </div>
 
@@ -25,11 +25,11 @@
             <div class="overflow-hidden">
 
                 <small class="d-block fw-bold text-truncate" style="font-size: 0.7rem;">
-                    SEDE CONECTADA
+                    #{msg['sidebarVendedor.sedeConectada']}
                 </small>
 
                 <span class="text-truncate d-block" style="font-size: 0.85rem;">
-                    Sede Central - Centro de Lima
+                    #{msg['sidebarVendedor.sedeCentral']}
                 </span>
 
             </div>
@@ -45,20 +45,20 @@
             <li class="menu-item">
                 <a href="#" class="menu-link view-link active" data-view="dashboard">
                     <i class="bi bi-house-door"></i>
-                    <span> Dashboard </span>
+                    <span> #{msg['sidebarVendedor.dashboard']} </span>
                 </a>
             </li>
 
             <!-- MAESTRAS -->
             <li class="menu-header mt-3">
-                MAESTRAS
+                #{msg['sidebarVendedor.maestras']}
             </li>
 
             <!-- PRODUCTOS -->
             <li class="menu-item">
                 <a href="#{request.contextPath}/view/vendedor_vista.xhtml?vistaActiva=productos" class="menu-link view-link" data-view="productos">
                     <i class="bi bi-box-seam"></i>
-                    <span> Productos </span>
+                    <span> #{msg['sidebarVendedor.productos']} </span>
                 </a>
             </li>
 
@@ -67,7 +67,7 @@
 
                 <a href="#menuVentas" data-bs-toggle="collapse" class="menu-link has-arrow text-nowrap" aria-expanded="false">
                     <i class="bi bi-bag-check"></i>
-                    <span> Ventas </span>
+                    <span> #{msg['sidebarVendedor.ventas']} </span>
                 </a>
 
                 <div class="collapse" id="menuVentas">
@@ -77,14 +77,14 @@
                         <!-- NUEVA VENTA -->
                         <li>
                             <a href="#{request.contextPath}/view/vendedor_vista.xhtml?vistaActiva=nueva-venta" class="submenu-link view-link" data-view="nueva-venta">
-                                Nueva Venta
+                                #{msg['sidebarVendedor.nuevaVenta']}
                             </a>
                         </li>
 
                         <!-- HISTORIAL DE VENTAS -->
                         <li>
                             <a href="#{request.contextPath}/view/vendedor_vista.xhtml?vistaActiva=mis-ventas" class="submenu-link view-link" data-view="mis-ventas">
-                                Mis Ventas
+                                #{msg['sidebarVendedor.misVentas']}
                             </a>
                         </li>
 
@@ -98,7 +98,7 @@
             <li class="menu-item">
                 <a href="#{request.contextPath}/view/vendedor_vista.xhtml?vistaActiva=clientes" class="menu-link view-link" data-view="clientes_view">
                     <i class="bi bi-house-door"></i>
-                    <span> Clientes </span>
+                    <span> #{msg['sidebarVendedor.clientes']} </span>
                 </a>
             </li>
 
@@ -106,7 +106,7 @@
             <li class="menu-item">
                 <a href="#{request.contextPath}/view/vendedor_vista.xhtml?vistaActiva=promociones" class="menu-link view-link" data-view="promociones">
                     <i class="bi bi-megaphone"></i>
-                    <span> Promociones </span>
+                    <span> #{msg['sidebarVendedor.promociones']} </span>
                 </a>
             </li>
 

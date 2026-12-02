@@ -83,10 +83,10 @@
 
             <div class="mb-4">
                 <h3 class="fw-bold title-font mb-1">
-                    Resultados de Conteo
+                    #{msg['auditoria.titulo']}
                 </h3>
                 <p class="text-muted">
-                    Compara el conteo físico registrado por los colaboradores contra el stock del sistema.
+                    #{msg['auditoria.subtitulo']}
                 </p>
             </div>
 
@@ -94,12 +94,12 @@
             <div class="custom-card card border-0 mb-4 p-3">
                 <div class="row g-3 align-items-end">
                     <div class="col-md-9">
-                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">BUSCAR PRODUCTO O ESTADO</label>
+                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['auditoria.buscarLabel']}</label>
                         <div class="input-group">
                             <h:inputText id="criterioAuditoria"
                                          value="#{auditoriaInventarioBean.criterio}"
                                          styleClass="form-control"
-                                         pt:placeholder="Buscar por estado o detalles..." />
+                                         pt:placeholder="#{msg['auditoria.buscarPlaceholder']}" />
                             <button type="submit"
                                     jsf:id="btnBuscarAuditoria"
                                     jsf:action="#{auditoriaInventarioBean.cargarAuditorias}"
@@ -115,7 +115,7 @@
                                 jsf:action="#{auditoriaInventarioBean.limpiarFiltro}"
                                 class="btn btn-outline-secondary w-100 fw-semibold">
                             <p:ajax process="@this" update="criterioAuditoria panelResultadosAuditoria :dlgMensajeAuditoria" />
-                            <i class="bi bi-arrow-counterclockwise"></i> Limpiar filtros
+                            <i class="bi bi-arrow-counterclockwise"></i> #{msg['auditoria.limpiarFiltros']}
                         </button>
                     </div>
                 </div>
@@ -128,7 +128,7 @@
                     <div class="col-6 col-lg-2">
                         <div class="custom-card card border-0 h-100">
                             <div class="card-body p-3">
-                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">PRODUCTOS CONTADOS</small>
+                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['auditoria.kpiContados']}</small>
                                 <span class="fw-bold fs-5">#{auditoriaInventarioBean.totalContados}</span>
                             </div>
                         </div>
@@ -137,7 +137,7 @@
                     <div class="col-6 col-lg-2">
                         <div class="custom-card card border-0 h-100">
                             <div class="card-body p-3">
-                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">COINCIDENCIAS</small>
+                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['auditoria.kpiCoincidencias']}</small>
                                 <span class="fw-bold fs-5" style="color:#22c55e;">#{auditoriaInventarioBean.coincidencias}</span>
                             </div>
                         </div>
@@ -146,7 +146,7 @@
                     <div class="col-6 col-lg-2">
                         <div class="custom-card card border-0 h-100">
                             <div class="card-body p-3">
-                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">PRODUCTOS FALTANTES</small>
+                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['auditoria.kpiProductosFaltantes']}</small>
                                 <span class="fw-bold fs-5" style="color:#ef4444;">#{auditoriaInventarioBean.productosFaltantes}</span>
                             </div>
                         </div>
@@ -155,7 +155,7 @@
                     <div class="col-6 col-lg-2">
                         <div class="custom-card card border-0 h-100">
                             <div class="card-body p-3">
-                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">UNIDADES FALTANTES</small>
+                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['auditoria.kpiUnidadesFaltantes']}</small>
                                 <span class="fw-bold fs-5" style="color:#ef4444;">#{auditoriaInventarioBean.unidadesFaltantes}</span>
                             </div>
                         </div>
@@ -164,7 +164,7 @@
                     <div class="col-6 col-lg-2">
                         <div class="custom-card card border-0 h-100">
                             <div class="card-body p-3">
-                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">UNIDADES SOBRANTES</small>
+                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['auditoria.kpiUnidadesSobrantes']}</small>
                                 <span class="fw-bold fs-5" style="color:#eab308;">#{auditoriaInventarioBean.unidadesSobrantes}</span>
                             </div>
                         </div>
@@ -174,7 +174,7 @@
                         <div class="custom-card card border-0 kpi-card position-relative overflow-hidden h-100">
                             <div class="card-body p-3">
                                 <div class="kpi-decor bg-pink-light"></div>
-                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">PÉRDIDA VALORIZADA</small>
+                                <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">#{msg['auditoria.kpiPerdidaValorizada']}</small>
                                 <span class="fw-bold fs-5 text-primary-custom">
                                     S/ <h:outputText value="#{auditoriaInventarioBean.perdidaValorizada}">
                                         <f:convertNumber pattern="#,##0.00" locale="en_US" />
@@ -189,13 +189,13 @@
                 <div class="custom-card card border-0">
                     <div class="card-body p-4">
                         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
-                            <h5 class="fw-bold title-font mb-0">Detalle comparativo</h5>
+                            <h5 class="fw-bold title-font mb-0">#{msg['auditoria.detalleComparativo']}</h5>
                             <button type="button"
                                     jsf:id="btnExportarCsvAuditoria"
                                     jsf:action="#{auditoriaInventarioBean.exportarCsv}"
                                     class="btn btn-outline-secondary btn-sm fw-semibold">
                                 <p:ajax process="@this" update=":dlgMensajeAuditoria" />
-                                <i class="bi bi-download"></i> Exportar CSV
+                                <i class="bi bi-download"></i> #{msg['auditoria.exportarCsv']}
                             </button>
                         </div>
 
@@ -203,16 +203,16 @@
                             <table id="tablaAuditoriaComparativo" class="table custom-table table-hover align-middle text-nowrap mb-0">
                                 <thead>
                                 <tr>
-                                    <th>CÓDIGO</th>
-                                    <th>PRODUCTO</th>
-                                    <th>SEDE</th>
-                                    <th>RESPONSABLE</th>
-                                    <th class="text-center">STOCK SISTEMA</th>
-                                    <th class="text-center">CONTADO</th>
-                                    <th class="text-center">DIFERENCIA</th>
-                                    <th class="text-end">IMPACTO (S/)</th>
-                                    <th>ESTADO</th>
-                                    <th>FECHA CONTEO</th>
+                                    <th>#{msg['auditoria.colCodigo']}</th>
+                                    <th>#{msg['auditoria.colProducto']}</th>
+                                    <th>#{msg['auditoria.colSede']}</th>
+                                    <th>#{msg['auditoria.colResponsable']}</th>
+                                    <th class="text-center">#{msg['auditoria.colStockSistema']}</th>
+                                    <th class="text-center">#{msg['auditoria.colContado']}</th>
+                                    <th class="text-center">#{msg['auditoria.colDiferencia']}</th>
+                                    <th class="text-end">#{msg['auditoria.colImpacto']}</th>
+                                    <th>#{msg['auditoria.colEstado']}</th>
+                                    <th>#{msg['auditoria.colFechaConteo']}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -222,13 +222,13 @@
                                             #{not empty inv.codigoBarras ? inv.codigoBarras : '-'}
                                         </td>
                                         <td class="fw-semibold">
-                                            #{not empty inv.nombreProducto ? inv.nombreProducto : 'Producto #'.concat(inv.idProducto)}
+                                            #{not empty inv.nombreProducto ? inv.nombreProducto : msg['auditoria.productoPrefijo'].concat(inv.idProducto)}
                                         </td>
                                         <td>
-                                            #{not empty inv.nombreSede ? inv.nombreSede : 'Sede Principal'}
+                                            #{not empty inv.nombreSede ? inv.nombreSede : msg['auditoria.sedeDefault']}
                                         </td>
                                         <td>
-                                            #{not empty inv.nombreEmpleado ? inv.nombreEmpleado : 'Sistema'}
+                                            #{not empty inv.nombreEmpleado ? inv.nombreEmpleado : msg['auditoria.responsableDefault']}
                                         </td>
                                         <td class="text-center">
                                             #{inv.stockSistema}
@@ -248,7 +248,7 @@
                                         <td>
                                                 <span class="badge"
                                                       style="background-color: #{(inv.stockFisico - inv.stockSistema) eq 0 ? '#22c55e' : '#ef4444'};">
-                                                    #{not empty inv.estado ? inv.estado : ((inv.stockFisico - inv.stockSistema) eq 0 ? 'CORRECTO' : 'DESVIACIÓN')}
+                                                    #{not empty inv.estado ? inv.estado : ((inv.stockFisico - inv.stockSistema) eq 0 ? msg['auditoria.estadoCorrecto'] : msg['auditoria.estadoDesviacion'])}
                                                 </span>
                                         </td>
                                         <td class="text-muted">
@@ -260,7 +260,7 @@
                                 <h:panelGroup rendered="#{empty auditoriaInventarioBean.auditoriaList}">
                                     <tr>
                                         <td colspan="10" class="text-center text-muted py-3">
-                                            No hay registros de auditoría o inventario disponibles.
+                                            #{msg['auditoria.sinRegistros']}
                                         </td>
                                     </tr>
                                 </h:panelGroup>
@@ -312,7 +312,7 @@
                     <button type="button"
                             class="btn btn-primary-custom fw-bold w-100"
                             onclick="PF('dlgMensajeAuditoria').hide();">
-                        Aceptar
+                        #{msg['auditoria.aceptar']}
                     </button>
 
                 </div>
@@ -335,7 +335,7 @@
 
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h5 class="fw-bold title-font mb-0 modal-auditoria-titulo">
-                                #{auditoriaInventarioBean.auditoriaSeleccionada.idInventario gt 0 ? 'Editar Auditoría' : 'Registrar Auditoría'}
+                                #{auditoriaInventarioBean.auditoriaSeleccionada.idInventario gt 0 ? msg['auditoria.modalEditarTitulo'] : msg['auditoria.modalRegistrarTitulo']}
                             </h5>
                             <button type="button"
                                     class="btn btn-sm btn-link text-muted p-0"
@@ -347,7 +347,7 @@
                         <div class="row g-3">
                             <div class="col-6">
                                 <label class="form-label fw-bold modal-auditoria-texto" style="font-size: 0.75rem;">
-                                    STOCK SISTEMA
+                                    #{msg['auditoria.modalStockSistema']}
                                 </label>
                                 <h:inputText id="modalStockSistema"
                                              value="#{auditoriaInventarioBean.auditoriaSeleccionada.stockSistema}"
@@ -358,7 +358,7 @@
 
                             <div class="col-6">
                                 <label class="form-label fw-bold modal-auditoria-texto" style="font-size: 0.75rem;">
-                                    STOCK FÍSICO
+                                    #{msg['auditoria.modalStockFisico']}
                                 </label>
                                 <h:inputText id="modalStockFisico"
                                              value="#{auditoriaInventarioBean.auditoriaSeleccionada.stockFisico}"
@@ -369,14 +369,14 @@
 
                             <div class="col-12">
                                 <label class="form-label fw-bold modal-auditoria-texto" style="font-size: 0.75rem;">
-                                    ESTADO
+                                    #{msg['auditoria.modalEstado']}
                                 </label>
                                 <h:selectOneMenu id="modalEstadoAuditoria"
                                                  value="#{auditoriaInventarioBean.auditoriaSeleccionada.estado}"
                                                  styleClass="form-select">
-                                    <f:selectItem itemValue="REGISTRADO" itemLabel="REGISTRADO" />
-                                    <f:selectItem itemValue="CORRECTO" itemLabel="CORRECTO" />
-                                    <f:selectItem itemValue="DESVIACIÓN" itemLabel="DESVIACIÓN" />
+                                    <f:selectItem itemValue="REGISTRADO" itemLabel="#{msg['auditoria.estadoRegistrado']}" />
+                                    <f:selectItem itemValue="CORRECTO" itemLabel="#{msg['auditoria.estadoCorrecto']}" />
+                                    <f:selectItem itemValue="DESVIACIÓN" itemLabel="#{msg['auditoria.estadoDesviacion']}" />
                                 </h:selectOneMenu>
                             </div>
                         </div>
@@ -385,14 +385,14 @@
                             <button type="button"
                                     class="btn btn-outline-secondary fw-semibold w-50"
                                     onclick="PF('dlgAuditoriaForm').hide();">
-                                Cancelar
+                                #{msg['auditoria.cancelar']}
                             </button>
                             <button type="submit"
                                     jsf:id="btnGuardarModalAuditoria"
                                     jsf:action="#{auditoriaInventarioBean.guardarAuditoria}"
                                     class="btn btn-primary-custom fw-bold w-50">
                                 <p:ajax process="@form" update=":panelResultadosAuditoria :dlgMensajeAuditoria" oncomplete="PF('dlgAuditoriaForm').hide();" />
-                                Guardar
+                                #{msg['auditoria.guardar']}
                             </button>
                         </div>
 
@@ -421,25 +421,25 @@
                         </div>
 
                         <h5 class="fw-bold title-font mb-2 modal-auditoria-titulo">
-                            Eliminar Registro
+                            #{msg['auditoria.modalEliminarTitulo']}
                         </h5>
 
                         <p class="mb-4 modal-auditoria-texto" style="font-size: 0.92rem;">
-                            ¿Estás seguro de eliminar este registro de conteo? Esta acción no se puede deshacer.
+                            #{msg['auditoria.modalEliminarTexto']}
                         </p>
 
                         <div class="d-flex gap-2">
                             <button type="button"
                                     class="btn btn-outline-secondary fw-semibold w-50"
                                     onclick="PF('dlgEliminarAuditoria').hide();">
-                                Cancelar
+                                #{msg['auditoria.cancelar']}
                             </button>
                             <button type="submit"
                                     jsf:id="btnConfirmarEliminarAuditoria"
                                     jsf:action="#{auditoriaInventarioBean.eliminarAuditoria}"
                                     class="btn btn-danger fw-bold w-50">
                                 <p:ajax process="@this" update=":panelResultadosAuditoria :dlgMensajeAuditoria" oncomplete="PF('dlgEliminarAuditoria').hide();" />
-                                Eliminar
+                                #{msg['auditoria.eliminar']}
                             </button>
                         </div>
 

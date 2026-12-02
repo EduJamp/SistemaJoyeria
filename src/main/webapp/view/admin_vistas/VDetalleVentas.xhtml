@@ -184,22 +184,22 @@
         <h:form id="formDetalleVentas" prependId="false">
 
             <div class="mb-4">
-                <h3 class="fw-bold title-font mb-1">Detalle de Ventas</h3>
-                <p class="text-muted">Consulta el detalle de todas las ventas realizadas en un rango de fechas.</p>
+                <h3 class="fw-bold title-font mb-1">#{msg['detalleVentas.titulo']}</h3>
+                <p class="text-muted">#{msg['detalleVentas.subtitulo']}</p>
             </div>
 
             <!-- FILTRO DE FECHAS -->
             <div class="custom-card card border-0 mb-4 p-3">
                 <div class="row g-3 align-items-end">
                     <div class="col-md-4">
-                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA INICIO</label>
+                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['detalleVentas.fechaInicio']}</label>
                         <h:inputText id="dvFechaInicio"
                                      value="#{ventaBean.fechaInicio}"
                                      styleClass="form-control"
                                      pt:type="date" />
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA FIN</label>
+                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">#{msg['detalleVentas.fechaFin']}</label>
                         <h:inputText id="dvFechaFin"
                                      value="#{ventaBean.fechaFin}"
                                      styleClass="form-control"
@@ -214,7 +214,7 @@
                                     process="@form"
                                     onstart="limpiarModalesDetalleVentas();"
                                     update="panelTablaDetalleVentas :panelModalesDetalleVentas :growlDetalleVentas" />
-                            BUSCAR
+                            #{msg['detalleVentas.btnBuscar']}
                         </button>
                     </div>
                     <div class="col-md-2">
@@ -226,7 +226,7 @@
                                     process="@this"
                                     onstart="limpiarModalesDetalleVentas();"
                                     update="formDetalleVentas :panelModalesDetalleVentas :growlDetalleVentas" />
-                            LIMPIAR
+                            #{msg['detalleVentas.btnLimpiar']}
                         </button>
                     </div>
                 </div>
@@ -236,12 +236,12 @@
             <div class="custom-card card border-0">
                 <div class="card-body p-4">
                     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-                        <h5 class="fw-bold title-font mb-0">Ventas del período</h5>
+                        <h5 class="fw-bold title-font mb-0">#{msg['detalleVentas.ventasPeriodo']}</h5>
                         <button type="submit"
                                 jsf:id="btnExportarCsvDetalleVentas"
                                 jsf:action="#{ventaBean.exportarCsv}"
                                 class="btn btn-outline-secondary btn-sm fw-semibold">
-                            <i class="bi bi-download"></i> Exportar CSV
+                            <i class="bi bi-download"></i> #{msg['detalleVentas.exportarCsv']}
                         </button>
                     </div>
 
@@ -249,18 +249,18 @@
                         <table class="table custom-table table-hover align-middle text-nowrap mb-0">
                             <thead>
                             <tr>
-                                <th>FECHA Y HORA</th>
-                                <th>COMPROBANTE</th>
-                                <th>CLIENTE</th>
-                                <th>EMPLEADO</th>
-                                <th>MÉTODO DE PAGO</th>
-                                <th>TOTAL</th>
+                                <th>#{msg['detalleVentas.colFechaHora']}</th>
+                                <th>#{msg['detalleVentas.colComprobante']}</th>
+                                <th>#{msg['detalleVentas.colCliente']}</th>
+                                <th>#{msg['detalleVentas.colEmpleado']}</th>
+                                <th>#{msg['detalleVentas.colMetodoPago']}</th>
+                                <th>#{msg['detalleVentas.colTotal']}</th>
                             </tr>
                             </thead>
                             <tbody>
                             <ui:repeat var="v" value="#{ventaBean.ventasList}" varStatus="loop">
                                 <tr style="cursor: pointer;"
-                                    title="Clic para ver detalle"
+                                    title="#{msg['detalleVentas.tooltipVerDetalle']}"
                                     onclick="PF('dlgDetalleVenta_#{loop.index}').show();">
                                     <td class="text-muted">#{v.fechaHora}</td>
                                     <td class="text-primary-custom fw-bold">#{v.comprobante}</td>
@@ -278,7 +278,7 @@
                             <h:panelGroup rendered="#{empty ventaBean.ventasList}">
                                 <tr>
                                     <td colspan="6" class="text-center text-muted py-4">
-                                        No hay ventas registradas en el período seleccionado.
+                                        #{msg['detalleVentas.sinRegistros']}
                                     </td>
                                 </tr>
                             </h:panelGroup>
@@ -306,46 +306,46 @@
 
                         <div class="modal-dv-header">
                             <div>
-                                <h5 class="modal-title fw-bold title-font">Detalle de Venta</h5>
+                                <h5 class="modal-title fw-bold title-font">#{msg['detalleVentas.modalTitulo']}</h5>
                                 <span class="text-primary-custom fw-bold" style="font-size: 0.9rem;">#{v.comprobante}</span>
                             </div>
                             <button type="button"
                                     class="btn-close"
-                                    aria-label="Cerrar"
+                                    aria-label="#{msg['detalleVentas.cerrar']}"
                                     onclick="PF('dlgDetalleVenta_#{loop.index}').hide();"></button>
                         </div>
 
                         <div class="modal-dv-scroll">
                             <div class="row g-4 mb-4">
                                 <div class="col-6 col-sm-4">
-                                    <span class="modal-dv-label">Comprobante</span>
+                                    <span class="modal-dv-label">#{msg['detalleVentas.modalComprobante']}</span>
                                     <span class="modal-dv-value fw-bold">#{v.comprobante}</span>
                                 </div>
 
                                 <div class="col-6 col-sm-4">
-                                    <span class="modal-dv-label">Fecha y Hora</span>
+                                    <span class="modal-dv-label">#{msg['detalleVentas.modalFechaHora']}</span>
                                     <span class="modal-dv-value">#{v.fechaHora}</span>
                                 </div>
 
                                 <div class="col-12 col-sm-4">
-                                    <span class="modal-dv-label">Método de Pago</span>
+                                    <span class="modal-dv-label">#{msg['detalleVentas.modalMetodoPago']}</span>
                                     <span class="badge bg-light text-dark border px-2 py-1">#{v.metodoPago}</span>
                                 </div>
 
                                 <div class="col-12 col-sm-6">
-                                    <span class="modal-dv-label">Cliente</span>
+                                    <span class="modal-dv-label">#{msg['detalleVentas.modalCliente']}</span>
                                     <span class="modal-dv-value">#{v.cliente}</span>
                                 </div>
 
                                 <div class="col-12 col-sm-6">
-                                    <span class="modal-dv-label">Empleado</span>
+                                    <span class="modal-dv-label">#{msg['detalleVentas.modalEmpleado']}</span>
                                     <span class="modal-dv-value">#{v.empleado}</span>
                                 </div>
                             </div>
 
                             <div class="modal-dv-total-bar">
                                 <span class="fw-bold" style="font-size: 0.85rem; color: var(--text-color); opacity: 0.85;">
-                                    TOTAL DE LA VENTA
+                                    #{msg['detalleVentas.modalTotalVenta']}
                                 </span>
                                 <span class="fw-bold fs-4 text-primary-custom">
                                     S/ <h:outputText value="#{v.total}">
@@ -359,7 +359,7 @@
                             <button type="button"
                                     class="btn btn-primary-custom fw-bold"
                                     onclick="PF('dlgDetalleVenta_#{loop.index}').hide();">
-                                Cerrar
+                                #{msg['detalleVentas.cerrar']}
                             </button>
                         </div>
 

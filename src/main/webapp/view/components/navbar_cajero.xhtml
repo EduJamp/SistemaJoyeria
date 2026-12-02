@@ -1,27 +1,137 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml"
                 xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
                 xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
                 xmlns:p="http://primefaces.org/ui">
+
+    <style type="text/css">
+        .custom-navbar {
+            min-height: var(--navbar-height, 64px);
+            z-index: 1030;
+        }
+
+        .custom-navbar .container-fluid {
+            height: 100%;
+            min-height: var(--navbar-height, 64px);
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap !important;
+            gap: 0.35rem;
+        }
+
+        .custom-navbar .navbar-brand {
+            min-width: 0;
+            flex-shrink: 1;
+            margin-right: 0.25rem;
+        }
+
+        .custom-navbar .navbar-logo {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .navbar-cajero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap !important;
+            flex-shrink: 0;
+            gap: 0.25rem;
+        }
+
+        .navbar-cajero-actions .nav-icon {
+            width: 36px;
+            height: 36px;
+            padding: 0 !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .navbar-cajero-lang-select {
+            width: 64px !important;
+            min-width: 60px !important;
+            padding-top: 0.2rem !important;
+            padding-bottom: 0.2rem !important;
+            padding-left: 0.45rem !important;
+            padding-right: 1.35rem !important;
+            font-size: 0.78rem !important;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        @media (min-width: 768px) {
+            .navbar-cajero-actions {
+                gap: 0.75rem;
+            }
+
+            .navbar-cajero-actions .nav-icon {
+                width: 38px;
+                height: 38px;
+            }
+
+            .navbar-cajero-lang-select {
+                width: 70px !important;
+                font-size: 0.8rem !important;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .custom-navbar .container-fluid {
+                padding-left: 0.5rem !important;
+                padding-right: 0.5rem !important;
+                gap: 0.15rem;
+            }
+
+            .custom-navbar .navbar-logo {
+                width: 30px;
+                height: 30px;
+            }
+
+            .navbar-cajero-actions {
+                gap: 0.1rem;
+            }
+
+            .navbar-cajero-actions .nav-icon {
+                width: 32px;
+                height: 32px;
+            }
+
+            .navbar-cajero-actions .nav-icon i {
+                font-size: 1rem !important;
+            }
+
+            .navbar-cajero-lang-select {
+                width: 56px !important;
+                min-width: 54px !important;
+                padding-left: 0.35rem !important;
+                padding-right: 1.15rem !important;
+                font-size: 0.72rem !important;
+            }
+        }
+    </style>
 
     <nav class="navbar custom-navbar fixed-top">
 
         <div class="container-fluid px-3">
 
             <!-- BOTÓN SIDEBAR -->
-            <button type="button" class="btn btn-link nav-icon me-2 me-md-3" id="sidebarToggle" title="Mostrar/Ocultar menú">
+            <button type="button" class="btn btn-link nav-icon flex-shrink-0" id="sidebarToggle" title="Mostrar/Ocultar menú">
                 <i class="bi bi-list fs-4"></i>
             </button>
 
             <!-- LOGO -->
-            <a href="#" class="navbar-brand d-flex align-items-center gap-2">
+            <a href="#" class="navbar-brand d-flex align-items-center gap-2 py-0">
                 <img src="#{request.contextPath}/assets/img/LogoLiamyImport.webp" alt="Liamy Import" class="navbar-logo" />
-                <span class="fw-bold brand-text">
+                <span class="fw-bold brand-text d-none d-md-inline text-truncate">
                     Liamy Import
                 </span>
             </a>
 
             <!-- ACCIONES NAVBAR -->
-            <div class="ms-auto d-flex align-items-center gap-2 gap-md-3">
+            <div class="ms-auto navbar-cajero-actions">
 
                 <button type="button" class="btn btn-link nav-icon" id="themeToggle" title="Cambiar tema">
                     <i class="bi bi-sun-fill icon-sun fs-5"></i>
@@ -34,12 +144,25 @@
                 </button>
 
                 <!-- USUARIO -->
-                <button type="button" class="btn btn-link nav-icon d-none d-sm-block" title="Perfil">
+                <button type="button" class="btn btn-link nav-icon d-none d-sm-inline-flex" title="Perfil">
                     <i class="bi bi-person fs-5"></i>
                 </button>
 
+                <!-- CAMBIO DE IDIOMA -->
+                <h:form id="formIdiomaNavbarCajero" prependId="false" styleClass="d-inline-flex align-items-center m-0 p-0 flex-shrink-0">
+                    <h:selectOneMenu id="selIdiomaNavbarCajero"
+                                     value="#{localeBean.idioma}"
+                                     styleClass="form-select form-select-sm navbar-cajero-lang-select">
+                        <f:selectItem itemValue="es" itemLabel="ES" />
+                        <f:selectItem itemValue="en" itemLabel="EN" />
+                        <p:ajax event="change"
+                                process="@this"
+                                listener="#{localeBean.onIdiomaChangeAjax}" />
+                    </h:selectOneMenu>
+                </h:form>
+
                 <!-- CERRAR SESIÓN -->
-                <h:form id="logoutForm" prependId="false" styleClass="d-inline m-0 p-0">
+                <h:form id="logoutForm" prependId="false" styleClass="d-inline-flex align-items-center m-0 p-0 flex-shrink-0">
                     <p:commandLink id="btnLogout"
                                    action="#{loginBean.cerrarSesion}"
                                    ajax="false"
