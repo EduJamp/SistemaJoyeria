@@ -1,0 +1,610 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        /* =========================================================
+           MODALES GESTIÓN DE EMPLEADOS - RESPONSIVOS Y TEMA
+           ========================================================= */
+        .empleado-dialog.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            margin: 0 !important;
+            width: min(780px, calc(100vw - 32px)) !important;
+            max-width: calc(100vw - 32px) !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            z-index: 1060 !important;
+        }
+
+        .empleado-dialog.empleado-dialog-sm.ui-dialog {
+            width: min(500px, calc(100vw - 32px)) !important;
+        }
+
+        .empleado-dialog .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .empleado-dialog form {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            margin: 0 !important;
+        }
+
+        .modal-emp-box {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            box-sizing: border-box !important;
+            background-color: var(--card-bg) !important;
+            color: var(--text-color) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .modal-emp-header {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: flex-start !important;
+            justify-content: space-between !important;
+            gap: 1rem !important;
+            padding: 1.25rem 1.5rem 0.5rem 1.5rem !important;
+        }
+
+        .modal-emp-scroll {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            padding: 1rem 1.5rem 1.5rem 1.5rem !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-emp-footer {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 0.5rem !important;
+            padding: 0.5rem 1.5rem 1.25rem 1.5rem !important;
+        }
+
+        [data-theme="dark"] .modal-emp-box {
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        [data-theme="dark"] .modal-emp-box .form-control,
+        [data-theme="dark"] .modal-emp-box .form-select {
+            background-color: #12121c !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        [data-theme="dark"] .modal-emp-box .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        @media (max-width: 575.98px) {
+            .modal-emp-footer {
+                flex-wrap: wrap !important;
+            }
+
+            .modal-emp-footer .btn {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+
+    <p:growl id="growlEmpleados" showDetail="true" life="3500" severity="info,error,fatal" redisplay="false" />
+
+    <section id="view-empleados"
+             class="view-section #{vistaActiva eq 'empleados' or param.vistaActiva eq 'empleados' or param.view eq 'empleados' or (empty vistaActiva and empty param.vistaActiva and empty param.view and empleadoBean.vistaActiva eq 'empleados') ? 'active' : ''}">
+
+        <!-- ENCABEZADO -->
+        <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+                <h3 class="fw-bold title-font mb-1">Empleados</h3>
+                <p class="text-muted mb-0">Administración de colaboradores</p>
+            </div>
+            <h:form id="formAbrirNuevoEmpleado" prependId="false" styleClass="m-0">
+                <button type="button"
+                        jsf:id="btnAbrirNuevoEmpleado"
+                        jsf:action="#{empleadoBean.prepararNuevo}"
+                        class="btn btn-primary-custom fw-bold">
+                    <p:ajax event="click"
+                            process="@this"
+                            update=":formNuevoEmpleado"
+                            oncomplete="PF('nuevoEmpleadoModal').show();" />
+                    <i class="bi bi-plus-lg"></i> Nuevo empleado
+                </button>
+            </h:form>
+        </div>
+
+        <!-- KPIs RÁPIDOS DINÁMICOS -->
+        <h:panelGroup id="panelKpisEmpleados" layout="block" styleClass="row g-3 mb-4">
+            <div class="col-6 col-lg-4">
+                <div class="custom-card card border-0 h-100">
+                    <div class="card-body p-3">
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">TOTAL EMPLEADOS</small>
+                        <span class="fw-bold fs-5">
+                            <h:outputText value="#{not empty empleadoBean.empleados ? empleadoBean.empleados.size() : 0}" />
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-4">
+                <div class="custom-card card border-0 h-100">
+                    <div class="card-body p-3">
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">ACTIVOS</small>
+                        <span class="fw-bold fs-5" style="color:#22c55e;">
+                            <h:outputText value="#{not empty empleadoBean.empleados ? empleadoBean.empleados.stream().filter(e -> e.fechaFin == null).count() : 0}" />
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-4">
+                <div class="custom-card card border-0 h-100">
+                    <div class="card-body p-3">
+                        <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">DESACTIVADOS</small>
+                        <span class="fw-bold fs-5" style="color:#eab308;">
+                            <h:outputText value="#{not empty empleadoBean.empleados ? empleadoBean.empleados.stream().filter(e -> e.fechaFin != null).count() : 0}" />
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </h:panelGroup>
+
+        <!-- BUSCADOR -->
+        <div class="custom-card card border-0 mb-4 p-3">
+            <h:form id="formBuscarEmpleados" prependId="false" styleClass="input-group" style="max-width: 400px;">
+                <h:inputText id="txtBuscarEmpleado"
+                             value="#{empleadoBean.criterio}"
+                             styleClass="form-control"
+                             pt:placeholder="Buscar empleado por nombre o documento...">
+                    <p:ajax event="keyup"
+                            delay="350"
+                            listener="#{empleadoBean.cargarEmpleados}"
+                            update=":panelKpisEmpleados :panelTablaEmpleados" />
+                </h:inputText>
+                <button type="button"
+                        jsf:id="btnBuscarEmpleado"
+                        jsf:action="#{empleadoBean.cargarEmpleados}"
+                        class="btn btn-primary-custom">
+                    <p:ajax event="click"
+                            process="@form"
+                            update=":panelKpisEmpleados :panelTablaEmpleados" />
+                    <i class="bi bi-search"></i>
+                </button>
+            </h:form>
+        </div>
+
+        <!-- TABLA DE EMPLEADOS -->
+        <h:panelGroup id="panelTablaEmpleados" layout="block" styleClass="custom-card card border-0">
+            <h:form id="formTablaEmpleados" prependId="false">
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table class="table custom-table table-hover align-middle mb-0 text-nowrap">
+                            <thead>
+                            <tr>
+                                <th>NOMBRE</th>
+                                <th>APELLIDO</th>
+                                <th>DOC.</th>
+                                <th>NÚMERO</th>
+                                <th>TELÉFONO</th>
+                                <th>DIRECCIÓN</th>
+                                <th>F. NACIMIENTO</th>
+                                <th>SALARIO</th>
+                                <th>INGRESO</th>
+                                <th>SALIDA</th>
+                                <th class="text-end">ACCIONES</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <ui:repeat var="emp" value="#{empleadoBean.empleados}">
+                                <tr>
+                                    <td class="fw-semibold">#{emp.nombre}</td>
+                                    <td>#{emp.apellido}</td>
+                                    <td><span class="badge bg-secondary">#{emp.tipoDocumento}</span></td>
+                                    <td class="fw-bold text-primary-custom">#{emp.numeroDocumento}</td>
+                                    <td>#{emp.telefono}</td>
+                                    <td class="text-truncate" style="max-width: 150px;" title="#{emp.direccion}">
+                                        #{not empty emp.direccion ? emp.direccion : '-'}
+                                    </td>
+                                    <td>#{not empty emp.fechaNacimiento ? emp.fechaNacimiento : '-'}</td>
+                                    <td class="fw-semibold">
+                                        S/ <h:outputText value="#{emp.salario}">
+                                        <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                    </h:outputText>
+                                    </td>
+                                    <td>#{not empty emp.fechaInicio ? emp.fechaInicio : '-'}</td>
+                                    <td>#{not empty emp.fechaFin ? emp.fechaFin : '-'}</td>
+                                    <td class="text-end">
+                                        <button type="button"
+                                                jsf:id="btnEditarEmpleado"
+                                                jsf:action="#{empleadoBean.prepararEdicion(emp)}"
+                                                class="btn btn-link text-primary-custom p-0 me-2"
+                                                title="Editar">
+                                            <p:ajax event="click"
+                                                    process="@this"
+                                                    update=":formEditarEmpleado"
+                                                    oncomplete="PF('editarEmpleadoModal').show();" />
+                                            <i class="bi bi-pencil-square fs-5"></i>
+                                        </button>
+
+                                        <button type="button"
+                                                jsf:id="btnEliminarEmpleado"
+                                                jsf:action="#{empleadoBean.prepararEdicion(emp)}"
+                                                class="btn btn-link text-danger p-0 border-0 bg-transparent"
+                                                title="Eliminar">
+                                            <p:ajax event="click"
+                                                    process="@this"
+                                                    update=":formEliminarEmpleado"
+                                                    oncomplete="PF('eliminarEmpleadoModal').show();" />
+                                            <i class="bi bi-trash fs-5"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </ui:repeat>
+
+                            <h:panelGroup rendered="#{empty empleadoBean.empleados}">
+                                <tr>
+                                    <td colspan="11" class="text-center text-muted py-4">
+                                        No hay empleados registrados todavía o no coinciden con la búsqueda.
+                                    </td>
+                                </tr>
+                            </h:panelGroup>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </h:form>
+        </h:panelGroup>
+
+        <!-- MODAL: NUEVO EMPLEADO -->
+        <p:dialog id="nuevoEmpleadoModal"
+                  widgetVar="nuevoEmpleadoModal"
+                  styleClass="empleado-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formNuevoEmpleado" prependId="false">
+                <div class="modal-content custom-card border-0 modal-emp-box">
+                    <div class="modal-emp-header">
+                        <div>
+                            <h5 class="modal-title fw-bold title-font mb-0">Nuevo empleado</h5>
+                            <small class="text-muted">Ingresa los datos del nuevo colaborador</small>
+                        </div>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('nuevoEmpleadoModal').hide();"></button>
+                    </div>
+
+                    <div class="modal-emp-scroll">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE</label>
+                                <h:inputText id="neNombre"
+                                             value="#{empleadoBean.nombre}"
+                                             styleClass="form-control"
+                                             pt:placeholder="Ej: Edu Jampier"
+                                             required="true" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">APELLIDO</label>
+                                <h:inputText id="neApellido"
+                                             value="#{empleadoBean.apellido}"
+                                             styleClass="form-control"
+                                             pt:placeholder="Ej: Caceres Ruiz"
+                                             required="true" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DE DOCUMENTO</label>
+                                <h:selectOneMenu id="neTipoDocumento"
+                                                 value="#{empleadoBean.tipoDocumento}"
+                                                 styleClass="form-select"
+                                                 required="true">
+                                    <f:selectItem itemValue="#{null}" itemLabel="Selecciona tipo..." noSelectionOption="true" />
+                                    <f:selectItem itemValue="DNI" itemLabel="DNI" />
+                                    <f:selectItem itemValue="RUC" itemLabel="RUC" />
+                                    <f:selectItem itemValue="PASAPORTE" itemLabel="Pasaporte" />
+                                </h:selectOneMenu>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NÚMERO DE DOCUMENTO</label>
+                                <h:inputText id="neNumeroDocumento"
+                                             value="#{empleadoBean.numeroDocumento}"
+                                             styleClass="form-control"
+                                             pt:placeholder="Ej: 45782301"
+                                             required="true" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                                <h:inputText id="neTelefono"
+                                             value="#{empleadoBean.telefono}"
+                                             styleClass="form-control"
+                                             pt:placeholder="Ej: 987654321"
+                                             required="true" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA DE NACIMIENTO</label>
+                                <h:inputText id="neFechaNacimiento"
+                                             value="#{empleadoBean.fechaNacimiento}"
+                                             styleClass="form-control"
+                                             pt:type="date"
+                                             required="true">
+                                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+                                </h:inputText>
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DIRECCIÓN</label>
+                                <h:inputText id="neDireccion"
+                                             value="#{empleadoBean.direccion}"
+                                             styleClass="form-control"
+                                             pt:placeholder="Av. Los Incas 123, Ica"
+                                             required="true" />
+                            </div>
+                            <hr class="my-2" style="border-color: var(--border-color);" />
+                            <div class="col-md-4">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">SALARIO (S/)</label>
+                                <h:inputText id="neSalario"
+                                             value="#{empleadoBean.salario}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:step="0.01"
+                                             pt:placeholder="1500"
+                                             required="true" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA DE INGRESO</label>
+                                <h:inputText id="neFechaInicio"
+                                             value="#{empleadoBean.fechaInicio}"
+                                             styleClass="form-control"
+                                             pt:type="date"
+                                             required="true">
+                                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+                                </h:inputText>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA DE SALIDA (OPCIONAL)</label>
+                                <h:inputText id="neFechaFin"
+                                             value="#{empleadoBean.fechaFin}"
+                                             styleClass="form-control"
+                                             pt:type="date">
+                                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+                                </h:inputText>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-emp-footer">
+                        <button type="button"
+                                class="btn btn-outline-secondary fw-semibold"
+                                onclick="PF('nuevoEmpleadoModal').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnGuardarNuevoEmpleado"
+                                jsf:action="#{empleadoBean.crearEmpleado}"
+                                class="btn btn-primary-custom fw-bold">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelKpisEmpleados :panelTablaEmpleados :formNuevoEmpleado :growlEmpleados"
+                                    oncomplete="if (!args.validationFailed) { PF('nuevoEmpleadoModal').hide(); }" />
+                            <i class="bi bi-check2-circle"></i> Guardar empleado
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL: EDITAR EMPLEADO -->
+        <p:dialog id="editarEmpleadoModal"
+                  widgetVar="editarEmpleadoModal"
+                  styleClass="empleado-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formEditarEmpleado" prependId="false">
+                <div class="modal-content custom-card border-0 modal-emp-box">
+                    <div class="modal-emp-header">
+                        <div>
+                            <h5 class="modal-title fw-bold title-font mb-0">Editar empleado</h5>
+                            <small class="text-muted">Modifica la información de: #{empleadoBean.nombre}</small>
+                        </div>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('editarEmpleadoModal').hide();"></button>
+                    </div>
+
+                    <div class="modal-emp-scroll">
+                        <h:inputHidden id="eeIdEmpleado" value="#{empleadoBean.idEmpleado}" />
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE</label>
+                                <h:inputText id="eeNombre"
+                                             value="#{empleadoBean.nombre}"
+                                             styleClass="form-control"
+                                             required="true" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">APELLIDO</label>
+                                <h:inputText id="eeApellido"
+                                             value="#{empleadoBean.apellido}"
+                                             styleClass="form-control"
+                                             required="true" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DE DOCUMENTO</label>
+                                <h:selectOneMenu id="eeTipoDocumento"
+                                                 value="#{empleadoBean.tipoDocumento}"
+                                                 styleClass="form-select"
+                                                 required="true">
+                                    <f:selectItem itemValue="DNI" itemLabel="DNI" />
+                                    <f:selectItem itemValue="RUC" itemLabel="RUC" />
+                                    <f:selectItem itemValue="PASAPORTE" itemLabel="Pasaporte" />
+                                </h:selectOneMenu>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NÚMERO DE DOCUMENTO</label>
+                                <h:inputText id="eeNumeroDocumento"
+                                             value="#{empleadoBean.numeroDocumento}"
+                                             styleClass="form-control"
+                                             required="true" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                                <h:inputText id="eeTelefono"
+                                             value="#{empleadoBean.telefono}"
+                                             styleClass="form-control"
+                                             required="true" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA DE NACIMIENTO</label>
+                                <h:inputText id="eeFechaNacimiento"
+                                             value="#{empleadoBean.fechaNacimiento}"
+                                             styleClass="form-control"
+                                             pt:type="date">
+                                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+                                </h:inputText>
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DIRECCIÓN</label>
+                                <h:inputText id="eeDireccion"
+                                             value="#{empleadoBean.direccion}"
+                                             styleClass="form-control"
+                                             required="true" />
+                            </div>
+                            <hr class="my-2" style="border-color: var(--border-color);" />
+                            <div class="col-md-4">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">SALARIO (S/)</label>
+                                <h:inputText id="eeSalario"
+                                             value="#{empleadoBean.salario}"
+                                             styleClass="form-control"
+                                             pt:type="number"
+                                             pt:step="0.01"
+                                             required="true" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA DE INGRESO</label>
+                                <h:inputText id="eeFechaInicio"
+                                             value="#{empleadoBean.fechaInicio}"
+                                             styleClass="form-control"
+                                             pt:type="date">
+                                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+                                </h:inputText>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">FECHA DE SALIDA (OPCIONAL)</label>
+                                <h:inputText id="eeFechaFin"
+                                             value="#{empleadoBean.fechaFin}"
+                                             styleClass="form-control"
+                                             pt:type="date">
+                                    <f:convertDateTime type="localDate" pattern="yyyy-MM-dd" />
+                                </h:inputText>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-emp-footer">
+                        <button type="button"
+                                class="btn btn-outline-secondary fw-semibold me-auto"
+                                onclick="PF('editarEmpleadoModal').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnActualizarEmpleado"
+                                jsf:action="#{empleadoBean.actualizarEmpleado}"
+                                class="btn btn-primary-custom fw-bold">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelKpisEmpleados :panelTablaEmpleados :growlEmpleados"
+                                    oncomplete="if (!args.validationFailed) { PF('editarEmpleadoModal').hide(); }" />
+                            <i class="bi bi-check2-circle"></i> Guardar cambios
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL: CONFIRMAR ELIMINACIÓN -->
+        <p:dialog id="eliminarEmpleadoModal"
+                  widgetVar="eliminarEmpleadoModal"
+                  styleClass="empleado-dialog empleado-dialog-sm"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formEliminarEmpleado" prependId="false">
+                <div class="modal-content custom-card border-0 modal-emp-box">
+                    <div class="modal-emp-scroll text-center p-4">
+                        <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:60px;height:60px;background:rgba(220,53,69,.1);">
+                            <i class="bi bi-trash text-danger fs-4"></i>
+                        </div>
+                        <h5 class="fw-bold title-font">¿Eliminar empleado?</h5>
+                        <p class="text-muted mb-4">
+                            Estás a punto de eliminar a <strong>#{empleadoBean.nombre} #{empleadoBean.apellido}</strong> (Doc: #{empleadoBean.numeroDocumento}).
+                            Esta operación es permanente.
+                        </p>
+                        <div class="d-flex justify-content-center gap-2">
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                    onclick="PF('eliminarEmpleadoModal').hide();">
+                                Cancelar
+                            </button>
+                            <button type="button"
+                                    jsf:id="btnConfirmarEliminarEmpleado"
+                                    jsf:action="#{empleadoBean.eliminarEmpleado}"
+                                    class="btn btn-danger">
+                                <p:ajax event="click"
+                                        process="@this"
+                                        update=":panelKpisEmpleados :panelTablaEmpleados :growlEmpleados"
+                                        oncomplete="PF('eliminarEmpleadoModal').hide();" />
+                                <i class="bi bi-trash me-1"></i> Eliminar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+    </section>
+
+</ui:composition>

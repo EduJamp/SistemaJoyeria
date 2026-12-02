@@ -1,0 +1,316 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        #dlgMensajeCierre.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            width: min(400px, calc(100vw - 32px)) !important;
+            max-width: calc(100vw - 32px) !important;
+            margin: 0 !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+        }
+
+        #dlgMensajeCierre .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+        }
+
+        #dlgMensajeCierre .modal-cierre-box {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            background-color: #ffffff !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 16px !important;
+        }
+
+        #dlgMensajeCierre .modal-cierre-titulo {
+            color: #0f172a !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+        }
+
+        #dlgMensajeCierre .modal-cierre-texto {
+            color: #475569 !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+        }
+
+        [data-theme="dark"] #dlgMensajeCierre .modal-cierre-box {
+            background-color: #181824 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        }
+
+        [data-theme="dark"] #dlgMensajeCierre .modal-cierre-titulo {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] #dlgMensajeCierre .modal-cierre-texto {
+            color: #cbd5e1 !important;
+        }
+    </style>
+
+    <section id="view-cierre-caja"
+             class="view-section #{param.vistaActiva eq 'cierre-caja' or param.view eq 'cierre-caja' ? 'active' : ''}">
+
+        <div class="mb-4">
+            <h3 class="fw-bold title-font mb-1" style="color: var(--text-color);">
+                Cierre de Caja
+            </h3>
+            <p class="mb-0" style="color: var(--text-color); opacity: 0.75;">
+                Cuadra el efectivo físico contra lo registrado en el sistema.
+            </p>
+        </div>
+
+        <h:form id="formCierreCajaCajero" prependId="false">
+
+            <h:panelGroup id="panelCierreCajaCajero" layout="block">
+
+                <!-- ALERTA SI NO HAY CAJA ABIERTA -->
+                <h:panelGroup rendered="#{not cajaBean.cajaAbierta}">
+                    <div class="alert alert-warning mb-4 shadow-sm" role="alert">
+                        <h4 class="alert-heading fw-bold">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>No hay una caja abierta
+                        </h4>
+                        <p class="mb-0">
+                            Para poder realizar el cuadre y cierre, primero debes aperturar una caja en el módulo correspondiente.
+                        </p>
+                        <hr />
+                        <a href="#{request.contextPath}/view/cajero_vista.xhtml?vistaActiva=apertura"
+                           class="btn btn-sm btn-warning fw-bold text-dark">
+                            Ir a Apertura de Caja
+                        </a>
+                    </div>
+                </h:panelGroup>
+
+                <div class="row g-4">
+
+                    <div class="col-lg-7">
+
+                        <div class="custom-card card border-0" style="background-color: var(--card-bg); color: var(--text-color);">
+
+                            <div class="card-body p-4">
+
+                                <h5 class="fw-bold mb-4 title-font" style="color: var(--text-color);">
+                                    Cuadre de caja #{cajaBean.cajaAbierta ? '('.concat(cajaBean.cajaActual.sede).concat(' - Resp: ').concat(cajaBean.cajaActual.responsable).concat(')') : ''}
+                                </h5>
+
+                                <div class="row g-3 mb-3">
+
+                                    <div class="col-md-6">
+                                        <small class="d-block fw-bold" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">
+                                            MONTO DE APERTURA
+                                        </small>
+                                        <span id="cierreApertura" class="fw-bold fs-5" style="color: var(--text-color);">
+                                            S/ <h:outputText value="#{cajaBean.cajaAbierta ? cajaBean.cajaActual.montoInicial : 0.0}">
+                                                <f:convertNumber pattern="0.00" locale="en_US" />
+                                            </h:outputText>
+                                        </span>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <small class="d-block fw-bold" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">
+                                            VENTAS DEL TURNO (SISTEMA)
+                                        </small>
+                                        <span id="cierreVentasSistema" class="fw-bold fs-5" style="color: var(--text-color);">
+                                            S/ <h:outputText value="#{cajaBean.ventasSistemaSimuladas}">
+                                                <f:convertNumber pattern="0.00" locale="en_US" />
+                                            </h:outputText>
+                                        </span>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <small class="d-block fw-bold" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">
+                                            TOTAL ESPERADO EN CAJA
+                                        </small>
+                                        <span id="cierreEsperado" class="fw-bold fs-5 text-primary-custom">
+                                            S/ <h:outputText value="#{(cajaBean.cajaAbierta ? cajaBean.cajaActual.montoInicial : 0.0) + cajaBean.ventasSistemaSimuladas}">
+                                                <f:convertNumber pattern="0.00" locale="en_US" />
+                                            </h:outputText>
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                                <hr style="border-color: var(--border-color);" />
+
+                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
+                                    EFECTIVO CONTADO FÍSICAMENTE (S/)
+                                </label>
+
+                                <h:inputText id="cierreContado"
+                                             value="#{cajaBean.montoFisico}"
+                                             styleClass="form-control mb-3"
+                                             pt:type="number"
+                                             pt:min="0"
+                                             pt:step="0.01"
+                                             pt:placeholder="0.00"
+                                             pt:oninput="calcularDiferencia(#{(cajaBean.cajaAbierta ? cajaBean.cajaActual.montoInicial : 0.0) + cajaBean.ventasSistemaSimuladas})"
+                                             disabled="#{not cajaBean.cajaAbierta}"
+                                             style="background-color: var(--card-bg); color: var(--text-color); border-color: var(--border-color);" />
+
+                                <div class="mb-4">
+                                    <small class="d-block fw-bold" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">
+                                        DIFERENCIA
+                                    </small>
+                                    <span id="cierreDiferencia" class="fw-bold fs-5" style="color: var(--text-color);">
+                                        S/ 0.00
+                                    </span>
+                                </div>
+
+                                <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
+                                    OBSERVACIONES (OPCIONAL)
+                                </label>
+
+                                <h:inputTextarea id="cierreObservaciones"
+                                                 value="#{cajaBean.observacionesCierre}"
+                                                 styleClass="form-control mb-4"
+                                                 rows="3"
+                                                 pt:placeholder="Ej: faltante por vuelto mal dado..."
+                                                 disabled="#{not cajaBean.cajaAbierta}"
+                                                 style="background-color: var(--card-bg); color: var(--text-color); border-color: var(--border-color);" />
+
+                                <button type="submit"
+                                        jsf:id="btnGuardarCierreCajaCajero"
+                                        jsf:action="#{cajaBean.cerrarCaja}"
+                                        class="btn btn-primary-custom fw-bold #{not cajaBean.cajaAbierta ? 'disabled' : ''}"
+                                        disabled="#{not cajaBean.cajaAbierta ? 'disabled' : null}">
+                                    <p:ajax process="@form"
+                                            update="panelCierreCajaCajero :dlgMensajeCierre" />
+                                    <i class="bi bi-lock-fill"></i>
+                                    Cerrar caja
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-lg-5">
+
+                        <div class="custom-card card border-0 h-100" style="background-color: var(--card-bg); color: var(--text-color);">
+
+                            <div class="card-body p-4">
+
+                                <h5 class="fw-bold mb-3 title-font" style="color: var(--text-color);">
+                                    Recomendaciones
+                                </h5>
+
+                                <ul style="font-size: 0.9rem; padding-left: 18px; color: var(--text-color); opacity: 0.8;">
+                                    <li class="mb-2">Cuenta el efectivo dos veces antes de registrar el monto.</li>
+                                    <li class="mb-2">Si hay diferencia, anótala en observaciones con el motivo.</li>
+                                    <li>Al cerrar, la caja quedará bloqueada hasta la próxima apertura.</li>
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </h:panelGroup>
+
+        </h:form>
+
+        <!-- MODAL RESPONSIVO DE NOTIFICACIÓN / VALIDACIÓN -->
+        <p:dialog id="dlgMensajeCierre"
+                  widgetVar="dlgMensajeCierre"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false"
+                  responsive="true"
+                  fitViewport="true">
+            <div class="card border-0 shadow-lg modal-cierre-box">
+                <div class="card-body p-4 text-center">
+
+                    <h:panelGroup rendered="#{cajaBean.modalTipo eq 'error'}">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; border-radius: 50%; background: rgba(239, 68, 68, 0.16);">
+                            <i class="bi bi-exclamation-triangle-fill fs-3" style="color: #f87171;"></i>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{cajaBean.modalTipo ne 'error'}">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; border-radius: 50%; background: rgba(34, 197, 94, 0.16);">
+                            <i class="bi bi-check-circle-fill fs-3" style="color: #4ade80;"></i>
+                        </div>
+                    </h:panelGroup>
+
+                    <h5 class="fw-bold title-font mb-2 modal-cierre-titulo">
+                        #{cajaBean.modalTitulo}
+                    </h5>
+
+                    <p class="mb-4 modal-cierre-texto" style="font-size: 0.92rem; line-height: 1.5;">
+                        #{cajaBean.modalMensaje}
+                    </p>
+
+                    <button type="button"
+                            class="btn btn-primary-custom fw-bold w-100"
+                            onclick="PF('dlgMensajeCierre').hide();">
+                        Aceptar
+                    </button>
+
+                </div>
+            </div>
+        </p:dialog>
+
+    </section>
+
+    <!-- calcular la diferencia en tiempo real -->
+    <script type="text/javascript">
+        //<![CDATA[
+        function calcularDiferencia(esperado) {
+            const contadoInput = document.getElementById('cierreContado');
+            const diferenciaSpan = document.getElementById('cierreDiferencia');
+
+            if (!contadoInput || !diferenciaSpan) {
+                return;
+            }
+
+            if (contadoInput.value === '' || isNaN(parseFloat(contadoInput.value))) {
+                diferenciaSpan.textContent = 'S/ 0.00';
+                diferenciaSpan.style.color = 'var(--text-color)';
+                return;
+            }
+
+            const contado = parseFloat(contadoInput.value);
+            const diferencia = contado - esperado;
+
+            diferenciaSpan.textContent = 'S/ ' + diferencia.toFixed(2);
+
+            if (diferencia < 0) {
+                diferenciaSpan.style.color = '#ef4444'; // Rojo si hay faltante
+            } else if (diferencia > 0) {
+                diferenciaSpan.style.color = '#22c55e'; // Verde si hay sobrante
+            } else {
+                diferenciaSpan.style.color = 'var(--text-color)';
+            }
+        }
+        //]]>
+    </script>
+
+</ui:composition>

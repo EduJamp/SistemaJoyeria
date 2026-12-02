@@ -1,0 +1,454 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        /* =========================================================
+           CONTRASTE Y LEGIBILIDAD - VISTA MIS VENTAS
+           ========================================================= */
+        [data-theme="dark"] #view-mis-ventas,
+        [data-theme="dark"] #view-mis-ventas .card-body,
+        [data-theme="dark"] #view-mis-ventas h3,
+        [data-theme="dark"] #view-mis-ventas h5,
+        [data-theme="dark"] #view-mis-ventas p,
+        [data-theme="dark"] #view-mis-ventas small,
+        [data-theme="dark"] #view-mis-ventas span:not(.badge),
+        [data-theme="dark"] #view-mis-ventas table,
+        [data-theme="dark"] #view-mis-ventas thead th,
+        [data-theme="dark"] #view-mis-ventas tbody td {
+            color: #f8fafc !important;
+        }
+
+        [data-theme="dark"] #view-mis-ventas .text-primary-custom {
+            color: var(--primary-custom, #ec4899) !important;
+        }
+
+        [data-theme="dark"] #view-mis-ventas p,
+        [data-theme="dark"] #view-mis-ventas small {
+            color: #cbd5e1 !important;
+            opacity: 1 !important;
+        }
+
+        [data-theme="dark"] #view-mis-ventas .form-control {
+            background-color: #12121c !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.16) !important;
+        }
+
+        [data-theme="dark"] #view-mis-ventas .form-control::placeholder {
+            color: #94a3b8 !important;
+            opacity: 1 !important;
+        }
+
+        [data-theme="dark"] #view-mis-ventas .btn-outline-secondary {
+            color: #f8fafc !important;
+            border-color: rgba(255, 255, 255, 0.22) !important;
+        }
+
+        [data-theme="dark"] #view-mis-ventas .btn-outline-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+            color: #ffffff !important;
+        }
+
+        /* =========================================================
+           MODALES MIS VENTAS - RESPONSIVOS Y ADAPTADOS AL TEMA
+           ========================================================= */
+        .mis-ventas-dialog.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            margin: 0 !important;
+            width: min(640px, calc(100vw - 32px)) !important;
+            max-width: calc(100vw - 32px) !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            z-index: 1060 !important;
+        }
+
+        .mis-ventas-dialog .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .modal-mv-box {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            box-sizing: border-box !important;
+            background-color: var(--card-bg) !important;
+            color: var(--text-color) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 18px !important;
+            overflow: hidden !important;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .modal-mv-header {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: flex-start !important;
+            justify-content: space-between !important;
+            gap: 1rem !important;
+            padding: 1.35rem 1.75rem 1rem 1.75rem !important;
+            border-bottom: 1px solid var(--border-color) !important;
+        }
+
+        .modal-mv-header .modal-title {
+            margin: 0 !important;
+            font-size: 1.2rem !important;
+            line-height: 1.3 !important;
+            color: var(--text-color) !important;
+        }
+
+        .modal-mv-header .btn-close {
+            margin: 0.15rem 0 0 0 !important;
+            padding: 0.5rem !important;
+            box-shadow: none !important;
+            opacity: 0.8;
+        }
+
+        .modal-mv-scroll {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            padding: 1.5rem 1.75rem !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-mv-label {
+            display: block !important;
+            font-size: 0.72rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.04em !important;
+            text-transform: uppercase !important;
+            color: var(--text-color) !important;
+            opacity: 0.68 !important;
+            margin-bottom: 0.3rem !important;
+        }
+
+        .modal-mv-value {
+            display: block !important;
+            font-size: 0.96rem !important;
+            font-weight: 600 !important;
+            color: var(--text-color) !important;
+            word-break: break-word !important;
+        }
+
+        .modal-mv-summary-box {
+            padding: 1rem 1.25rem !important;
+            border-radius: 12px !important;
+            background-color: rgba(255, 255, 255, 0.04) !important;
+            border: 1px solid var(--border-color) !important;
+        }
+
+        .modal-mv-footer {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 0.75rem !important;
+            padding: 1rem 1.75rem 1.35rem 1.75rem !important;
+            border-top: 1px solid var(--border-color) !important;
+        }
+
+        .modal-mv-footer .btn {
+            margin: 0 !important;
+            padding: 0.55rem 1.4rem !important;
+            border-radius: 10px !important;
+        }
+
+        [data-theme="dark"] .modal-mv-box {
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        [data-theme="dark"] .modal-mv-box .modal-title,
+        [data-theme="dark"] .modal-mv-box .modal-mv-value,
+        [data-theme="dark"] .modal-mv-box .modal-mv-label,
+        [data-theme="dark"] .modal-mv-box .modal-mv-summary-box span:not(.text-primary-custom) {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .modal-mv-box .modal-mv-label {
+            opacity: 0.78 !important;
+        }
+
+        [data-theme="dark"] .modal-mv-box .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        @media (max-width: 575.98px) {
+            .modal-mv-header {
+                padding: 1.1rem 1.25rem 0.9rem 1.25rem !important;
+            }
+
+            .modal-mv-scroll {
+                padding: 1.2rem 1.25rem !important;
+            }
+
+            .modal-mv-footer {
+                padding: 0.9rem 1.25rem 1.15rem 1.25rem !important;
+                flex-wrap: wrap !important;
+            }
+
+            .modal-mv-footer .btn {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <p:growl id="growlMisVentas" showDetail="true" life="3500" severity="info,error,fatal" redisplay="false" />
+
+    <section id="view-mis-ventas"
+             class="view-section #{vistaActiva eq 'mis-ventas' or param.vistaActiva eq 'mis-ventas' or param.view eq 'mis-ventas' or (empty vistaActiva and empty param.vistaActiva and empty param.view and ventaBean.vistaActiva eq 'mis-ventas') ? 'active' : ''}">
+
+        <h:form id="formMisVentas" prependId="false">
+
+            <div class="mb-4">
+                <h3 class="fw-bold title-font mb-1" style="color: var(--text-color);">Mis Ventas</h3>
+                <p class="mb-0" style="color: var(--text-color); opacity: 0.75;">Historial de ventas realizadas por ti.</p>
+            </div>
+
+            <!-- RESUMEN DEL DÍA -->
+            <div class="custom-card card border-0 mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <h5 class="fw-bold title-font mb-0" style="color: var(--text-color);">Resumen del día</h5>
+                        <span id="misVentasFechaHoy" class="badge bg-pink-light text-primary-custom fw-semibold">
+                            #{ventaBean.fechaHoyStr}
+                        </span>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <small class="fw-bold d-block mb-1" style="font-size: 0.65rem; color: var(--text-color); opacity: 0.7;">TOTAL DEL DÍA</small>
+                            <span id="misVentasTotalHoy" class="fw-bold fs-5 text-primary-custom">
+                                S/ <h:outputText value="#{ventaBean.totalDia}"><f:convertNumber pattern="0.00" locale="en_US" /></h:outputText>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="custom-card card border-0">
+                <div class="card-body p-4">
+
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                        <div class="input-group search-wrapper" style="max-width: 400px;">
+                            <h:inputText id="buscadorMisVentas"
+                                         value="#{ventaBean.criterioMisVentas}"
+                                         styleClass="form-control"
+                                         pt:placeholder="Buscar por cliente o comprobante..."
+                                         onkeypress="if (event.keyCode === 13) { document.getElementById('btnBuscarMisVentas').click(); return false; }">
+                                <p:ajax event="keyup"
+                                        delay="300"
+                                        listener="#{ventaBean.filtrarMisVentas}"
+                                        onstart="limpiarModalesMisVentas();"
+                                        update="panelTablaMisVentas :panelModalesMisVentas" />
+                            </h:inputText>
+                            <button type="button"
+                                    jsf:id="btnBuscarMisVentas"
+                                    jsf:action="#{ventaBean.filtrarMisVentas}"
+                                    class="btn btn-primary-custom">
+                                <p:ajax event="click"
+                                        process="@this buscadorMisVentas"
+                                        onstart="limpiarModalesMisVentas();"
+                                        update="panelTablaMisVentas :panelModalesMisVentas" />
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+
+                        <button type="submit"
+                                jsf:id="btnExportarCsvMisVentas"
+                                jsf:action="#{ventaBean.exportarCsvMisVentas}"
+                                class="btn btn-outline-secondary btn-sm fw-semibold">
+                            <i class="bi bi-download"></i> Exportar CSV
+                        </button>
+                    </div>
+
+                    <!-- TABLA DE VENTAS DINÁMICA -->
+                    <h:panelGroup id="panelTablaMisVentas" layout="block" styleClass="table-responsive">
+                        <table class="table custom-table table-hover align-middle text-nowrap mb-0">
+                            <thead>
+                            <tr>
+                                <th>FECHA Y HORA</th>
+                                <th>COMPROBANTE</th>
+                                <th>CLIENTE</th>
+                                <th>SEDE</th>
+                                <th>TOTAL</th>
+                                <th>ESTADO</th>
+                                <th class="text-end">ACCIÓN</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <ui:repeat var="v" value="#{ventaBean.misVentasList}" varStatus="loop">
+                                <tr>
+                                    <td>#{not empty v.fechaHora ? v.fechaHora : '-'}</td>
+                                    <td class="text-primary-custom fw-bold">#{v.comprobante}</td>
+                                    <td>#{not empty v.cliente ? v.cliente : 'Cliente General'}</td>
+                                    <td>#{not empty v.sede ? v.sede : '-'}</td>
+                                    <td class="fw-bold">
+                                        S/ <h:outputText value="#{v.total}"><f:convertNumber pattern="0.00" locale="en_US" /></h:outputText>
+                                    </td>
+                                    <td>
+                                        <span class="badge"
+                                              style="background-color: #{'Pagado'.equalsIgnoreCase(v.estado) ? '#22c55e' : '#eab308'}; color: #ffffff !important;">
+                                            #{not empty v.estado ? v.estado : 'PAGADO'}
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <button type="button"
+                                                class="btn btn-link text-primary-custom p-0"
+                                                title="Ver detalle"
+                                                onclick="PF('verVentaModal_#{loop.index}').show();">
+                                            <i class="bi bi-eye fs-5"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </ui:repeat>
+
+                            <h:panelGroup rendered="#{empty ventaBean.misVentasList}">
+                                <tr>
+                                    <td colspan="7" class="text-center py-4" style="color: var(--text-color); opacity: 0.75;">
+                                        No se encontraron ventas registradas.
+                                    </td>
+                                </tr>
+                            </h:panelGroup>
+                            </tbody>
+                        </table>
+                    </h:panelGroup>
+
+                </div>
+            </div>
+
+        </h:form>
+
+        <!-- MODALES DE DETALLE DE VENTA RESPONSIVOS -->
+        <h:panelGroup id="panelModalesMisVentas" layout="block">
+            <ui:repeat var="v" value="#{ventaBean.misVentasList}" varStatus="loop">
+                <p:dialog id="verVentaModal"
+                          widgetVar="verVentaModal_#{loop.index}"
+                          styleClass="mis-ventas-dialog mis-ventas-item-dialog"
+                          appendTo="@(body)"
+                          modal="true"
+                          showHeader="false"
+                          closable="false"
+                          resizable="false"
+                          draggable="false">
+                    <div class="modal-content custom-card modal-mv-box">
+
+                        <div class="modal-mv-header">
+                            <div>
+                                <h5 class="modal-title fw-bold title-font">Detalle de Venta</h5>
+                                <span class="text-primary-custom fw-bold" style="font-size: 0.9rem;">#{v.comprobante}</span>
+                            </div>
+                            <button type="button"
+                                    class="btn-close"
+                                    aria-label="Cerrar"
+                                    onclick="PF('verVentaModal_#{loop.index}').hide();"></button>
+                        </div>
+
+                        <div class="modal-mv-scroll">
+                            <div class="row g-4 mb-4">
+                                <div class="col-6 col-sm-4">
+                                    <span class="modal-mv-label">Comprobante</span>
+                                    <span class="modal-mv-value fw-bold">#{v.comprobante}</span>
+                                </div>
+
+                                <div class="col-6 col-sm-4">
+                                    <span class="modal-mv-label">Fecha y Hora</span>
+                                    <span class="modal-mv-value">#{not empty v.fechaHora ? v.fechaHora : '-'}</span>
+                                </div>
+
+                                <div class="col-12 col-sm-4">
+                                    <span class="modal-mv-label">Estado</span>
+                                    <span class="badge px-2 py-1"
+                                          style="background-color: #{'Pagado'.equalsIgnoreCase(v.estado) ? '#22c55e' : '#eab308'}; color: #ffffff !important;">
+                                        #{not empty v.estado ? v.estado : 'PAGADO'}
+                                    </span>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <span class="modal-mv-label">Cliente</span>
+                                    <span class="modal-mv-value">#{not empty v.cliente ? v.cliente : 'Cliente General'}</span>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <span class="modal-mv-label">Sede</span>
+                                    <span class="modal-mv-value">#{not empty v.sede ? v.sede : '-'}</span>
+                                </div>
+                            </div>
+
+                            <div class="modal-mv-summary-box">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span style="font-size: 0.9rem; opacity: 0.85;">Subtotal:</span>
+                                    <span class="fw-semibold">
+                                        S/ <h:outputText value="#{v.subtotal}"><f:convertNumber pattern="0.00" locale="en_US" /></h:outputText>
+                                    </span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center pb-3 mb-3"
+                                     style="border-bottom: 1px solid var(--border-color);">
+                                    <span style="font-size: 0.9rem; opacity: 0.85;">Descuento / Ahorro:</span>
+                                    <span class="fw-semibold">
+                                        S/ <h:outputText value="#{v.ahorro}"><f:convertNumber pattern="0.00" locale="en_US" /></h:outputText>
+                                    </span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold" style="font-size: 0.85rem;">
+                                        TOTAL PAGADO
+                                    </span>
+                                    <span class="fw-bold fs-4 text-primary-custom">
+                                        S/ <h:outputText value="#{v.total}"><f:convertNumber pattern="0.00" locale="en_US" /></h:outputText>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="modal-mv-footer">
+                            <button type="button"
+                                    class="btn btn-primary-custom fw-bold"
+                                    onclick="PF('verVentaModal_#{loop.index}').hide();">
+                                Cerrar
+                            </button>
+                        </div>
+
+                    </div>
+                </p:dialog>
+            </ui:repeat>
+        </h:panelGroup>
+
+    </section>
+
+    <script type="text/javascript">
+        //<![CDATA[
+        function limpiarModalesMisVentas() {
+            document.querySelectorAll("body > .mis-ventas-item-dialog").forEach(function (el) {
+                el.remove();
+            });
+        }
+        //]]>
+    </script>
+
+</ui:composition>

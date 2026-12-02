@@ -1,0 +1,316 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        /* =========================================================
+           MODAL DETALLE PRODUCTO - RESPONSIVO Y TEMA
+           ========================================================= */
+        .detalle-prod-dialog.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            margin: 0 !important;
+            width: min(820px, calc(100vw - 32px)) !important;
+            max-width: calc(100vw - 32px) !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            z-index: 1060 !important;
+        }
+
+        .detalle-prod-dialog .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .detalle-prod-dialog form {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            margin: 0 !important;
+        }
+
+        .modal-det-prod-box {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            box-sizing: border-box !important;
+            background-color: var(--card-bg) !important;
+            color: var(--text-color) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .modal-det-prod-header {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: flex-start !important;
+            justify-content: space-between !important;
+            gap: 1rem !important;
+            padding: 1.25rem 1.5rem 0.5rem 1.5rem !important;
+        }
+
+        .modal-det-prod-scroll {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            padding: 1rem 1.5rem 1.5rem 1.5rem !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-det-prod-footer {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 0.5rem !important;
+            padding: 0.5rem 1.5rem 1.25rem 1.5rem !important;
+        }
+
+        [data-theme="dark"] .modal-det-prod-box {
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        [data-theme="dark"] .modal-det-prod-box .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+    </style>
+
+    <p:growl id="growlCatalogoProd" showDetail="true" life="3500" severity="info,error,fatal" redisplay="false" />
+
+    <section id="view-productos"
+             class="view-section #{vistaActiva eq 'productos' or param.vistaActiva eq 'productos' or param.view eq 'productos' or (empty vistaActiva and empty param.vistaActiva and empty param.view and productoBean.vistaActiva eq 'productos') ? 'active' : ''}">
+
+        <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+            <div>
+                <h3 class="fw-bold title-font mb-1" style="color: var(--text-color);">
+                    Productos
+                </h3>
+                <p class="mb-0" style="color: var(--text-color); opacity: 0.75;">
+                    Consulta el catálogo de bijouterie y su disponibilidad en almacén.
+                </p>
+            </div>
+        </div>
+
+        <!-- FILTROS Y BUSCADOR -->
+        <div class="custom-card card border-0 mb-4 p-3">
+            <h:form id="formBuscarCatalogoProd" styleClass="row g-3 align-items-end">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
+                        BUSCAR PRODUCTO
+                    </label>
+                    <div class="input-group">
+                        <h:inputText id="txtBuscarCatalogoProd"
+                                     value="#{productoBean.criterio}"
+                                     styleClass="form-control"
+                                     pt:placeholder="Nombre o código de barras...">
+                            <p:ajax event="keyup"
+                                    delay="350"
+                                    listener="#{productoBean.cargarProductos}"
+                                    update=":panelGridProductos" />
+                        </h:inputText>
+                        <button type="button"
+                                jsf:id="btnBuscarCatalogoProd"
+                                jsf:action="#{productoBean.cargarProductos}"
+                                class="btn btn-primary-custom">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelGridProductos" />
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
+                        LÍNEA
+                    </label>
+                    <select class="form-select">
+                        <option>Todas</option>
+                        <option>Dama</option>
+                        <option>Caballero</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label fw-bold" style="font-size: 0.75rem; color: var(--text-color); opacity: 0.8;">
+                        DISPONIBILIDAD
+                    </label>
+                    <select class="form-select">
+                        <option>Todos</option>
+                        <option>Con stock</option>
+                        <option>Stock bajo</option>
+                        <option>Agotado</option>
+                    </select>
+                </div>
+            </h:form>
+        </div>
+
+        <!-- GRID DE PRODUCTOS -->
+        <h:panelGroup id="panelGridProductos" layout="block" styleClass="row g-4">
+            <h:form id="formGridProductos">
+                <div class="row g-4 m-0 w-100" id="gridProductosContainer">
+                    <ui:repeat var="p" value="#{productoBean.productos}">
+                        <ui:param name="stockColor" value="#{p.cantidad gt 5 ? '#22c55e' : '#eab308'}" />
+                        <ui:param name="nombreCategoria"
+                                  value="#{not empty p.categoria and not empty p.categoria.nombre ? p.categoria.nombre : ('Categoría ID: ' += (not empty p.categoria ? p.categoria.id : ''))}" />
+
+                        <div class="col-sm-6 col-lg-4 col-xl-3">
+                            <div class="custom-card card border-0 h-100">
+                                <div class="d-flex align-items-center justify-content-center" style="height: 160px; background-color: var(--bg-primary); border-radius: 16px 16px 0 0;">
+                                    <i class="bi bi-gem" style="font-size: 2.5rem; color: var(--text-color); opacity: 0.5;"></i>
+                                </div>
+                                <div class="card-body p-3">
+                                    <span class="badge bg-pink-light text-primary-custom mb-2" style="font-size: 0.65rem;">
+                                        #{nombreCategoria}
+                                    </span>
+                                    <h6 class="fw-bold mb-1" style="color: var(--text-color);">
+                                        #{p.nombre}
+                                    </h6>
+                                    <small class="d-block mb-2" style="color: var(--text-color); opacity: 0.7;">
+                                        Cód. barras: #{p.codigoBarras}
+                                    </small>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="fw-bold text-primary-custom fs-6">
+                                            S/ <h:outputText value="#{p.precioUnidad}">
+                                                <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                            </h:outputText>
+                                        </span>
+                                        <span class="badge" style="background-color: #{stockColor}; color: #000;">
+                                            #{p.cantidad} en stock
+                                        </span>
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="button"
+                                                jsf:action="#{productoBean.prepararEdicion(p)}"
+                                                class="btn btn-outline-secondary w-100 fw-semibold">
+                                            <p:ajax event="click"
+                                                    process="@this"
+                                                    update=":formDetalleProducto"
+                                                    oncomplete="PF('detalleProductoModal').show();" />
+                                            <i class="bi bi-eye"></i> Ver detalle
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ui:repeat>
+
+                    <h:panelGroup rendered="#{empty productoBean.productos}">
+                        <div class="col-12 text-center py-5">
+                            <p style="color: var(--text-color); opacity: 0.7;">No hay productos registrados todavía o no coinciden con la búsqueda.</p>
+                        </div>
+                    </h:panelGroup>
+                </div>
+            </h:form>
+        </h:panelGroup>
+
+        <!-- MODAL DE DETALLE -->
+        <p:dialog id="detalleProductoModal"
+                  widgetVar="detalleProductoModal"
+                  styleClass="detalle-prod-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formDetalleProducto">
+                <div class="modal-content custom-card border-0 modal-det-prod-box">
+                    <div class="modal-det-prod-header">
+                        <h5 class="modal-title fw-bold title-font mb-0" style="color: var(--text-color);">Detalle del producto</h5>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('detalleProductoModal').hide();"></button>
+                    </div>
+                    <div class="modal-det-prod-scroll">
+                        <div class="row g-4">
+                            <div class="col-md-5">
+                                <div class="d-flex align-items-center justify-content-center" style="height: 220px; background-color: var(--bg-primary); border-radius: 16px;">
+                                    <i class="bi bi-gem" style="font-size: 3.5rem; color: var(--text-color); opacity: 0.5;"></i>
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <span class="badge bg-pink-light text-primary-custom mb-2">
+                                    <h:outputText value="#{not empty productoBean.idCategoria ? 'Categoría ID: ' += productoBean.idCategoria : 'General'}" />
+                                </span>
+                                <h4 class="fw-bold title-font mb-2" style="color: var(--text-color);">#{productoBean.nombre}</h4>
+                                <p class="mb-3" style="font-size: 0.9rem; color: var(--text-color); opacity: 0.8;">
+                                    <h:outputText value="#{not empty productoBean.descripcion ? productoBean.descripcion : 'Sin descripción disponible para este producto.'}" />
+                                </p>
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">PRECIO UNIDAD</small>
+                                        <span class="fw-bold fs-5 text-primary-custom">
+                                            S/ <h:outputText value="#{productoBean.precioUnidad}">
+                                                <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                            </h:outputText>
+                                        </span>
+                                    </div>
+                                    <div class="col-6">
+                                        <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">STOCK DISPONIBLE</small>
+                                        <span class="fw-bold fs-5" style="color: var(--text-color);">#{productoBean.cantidad} unidades</span>
+                                    </div>
+                                    <div class="col-6">
+                                        <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">ESTADO</small>
+                                        <span class="fw-semibold" style="color: var(--text-color);">
+                                            <h:outputText value="#{not empty productoBean.estado ? productoBean.estado : 'N/A'}" />
+                                        </span>
+                                    </div>
+                                    <div class="col-6">
+                                        <small class="fw-bold d-block" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">PRECIO PAQUETE</small>
+                                        <span class="fw-semibold" style="color: var(--text-color);">
+                                            S/ <h:outputText value="#{productoBean.precioPaquete}">
+                                                <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                            </h:outputText>
+                                        </span>
+                                    </div>
+                                </div>
+                                <hr style="border-color: var(--border-color);" />
+                                <small class="fw-bold d-block mb-2" style="font-size: 0.7rem; color: var(--text-color); opacity: 0.7;">CÓDIGO DE BARRAS</small>
+                                <div class="d-inline-block px-3 py-2" style="background:var(--bg-primary); border-radius:10px;">
+                                    <span class="fw-bold" style="color: var(--text-color);">#{productoBean.codigoBarras}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-det-prod-footer">
+                        <button type="button"
+                                class="btn btn-primary-custom fw-bold"
+                                onclick="PF('detalleProductoModal').hide();">Cerrar</button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+    </section>
+
+</ui:composition>

@@ -1,0 +1,501 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        /* =========================================================
+           MODALES GESTIÓN DE SEDES - RESPONSIVOS Y TEMA
+           ========================================================= */
+        .sede-dialog.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            margin: 0 !important;
+            width: min(520px, calc(100vw - 32px)) !important;
+            max-width: calc(100vw - 32px) !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            z-index: 1060 !important;
+        }
+
+        .sede-dialog .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .sede-dialog form {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            margin: 0 !important;
+        }
+
+        .modal-sede-box {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            box-sizing: border-box !important;
+            background-color: var(--card-bg) !important;
+            color: var(--text-color) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        .modal-sede-header {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: flex-start !important;
+            justify-content: space-between !important;
+            gap: 1rem !important;
+            padding: 1.25rem 1.5rem 0.5rem 1.5rem !important;
+        }
+
+        .modal-sede-scroll {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            padding: 1rem 1.5rem 1.5rem 1.5rem !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-sede-footer {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 0.5rem !important;
+            padding: 0.5rem 1.5rem 1.25rem 1.5rem !important;
+        }
+
+        .modal-sede-footer-center {
+            justify-content: center !important;
+            padding-bottom: 1.5rem !important;
+        }
+
+        [data-theme="dark"] .modal-sede-box {
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72) !important;
+        }
+
+        [data-theme="dark"] .modal-sede-box .form-control,
+        [data-theme="dark"] .modal-sede-box .form-select {
+            background-color: #12121c !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        [data-theme="dark"] .modal-sede-box .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        @media (max-width: 575.98px) {
+            .modal-sede-footer {
+                flex-wrap: wrap !important;
+            }
+
+            .modal-sede-footer .btn {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+
+    <p:growl id="growlSedes" showDetail="true" life="4500" severity="info,error,fatal" redisplay="false" />
+
+    <section id="view-sedes"
+             class="view-section #{vistaActiva eq 'sedes' or param.vistaActiva eq 'sedes' or param.view eq 'sedes' or (empty vistaActiva and empty param.vistaActiva and empty param.view and sedeBean.vistaActiva eq 'sedes') ? 'active' : ''}">
+
+        <div class="mb-4">
+            <h3 class="fw-bold title-font mb-1">
+                Sedes
+            </h3>
+            <p class="text-muted">
+                Administración de las sedes de Liamy Import.
+            </p>
+        </div>
+
+        <div class="custom-card card border-0">
+            <div class="card-body p-4">
+
+                <!-- CABECERA: Barra de Búsqueda + Botón Nuevo -->
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+
+                    <h:form id="formBuscarSedes" prependId="false" styleClass="input-group search-wrapper" style="max-width: 400px;">
+                        <h:inputText id="txtBuscarSede"
+                                     value="#{sedeBean.criterio}"
+                                     styleClass="form-control"
+                                     pt:placeholder="Buscar sedes...">
+                            <p:ajax event="keyup"
+                                    delay="350"
+                                    listener="#{sedeBean.cargarSedes}"
+                                    update=":panelTablaSedes" />
+                        </h:inputText>
+                        <button type="button"
+                                jsf:id="btnBuscarSede"
+                                jsf:action="#{sedeBean.cargarSedes}"
+                                class="btn btn-primary-custom px-3">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelTablaSedes" />
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </h:form>
+
+                    <h:form id="formAbrirNuevaSede" prependId="false" styleClass="m-0">
+                        <button type="button"
+                                jsf:id="btnAbrirNuevaSede"
+                                jsf:action="#{sedeBean.prepararNuevo}"
+                                class="btn btn-primary-custom fw-semibold">
+                            <p:ajax event="click"
+                                    process="@this"
+                                    update=":formNuevaSede"
+                                    oncomplete="PF('nuevaSedeModal').show();" />
+                            <i class="bi bi-plus-lg me-1"></i>
+                            Nuevo
+                        </button>
+                    </h:form>
+                </div>
+
+                <!-- TABLA -->
+                <h:panelGroup id="panelTablaSedes" layout="block" styleClass="table-responsive">
+                    <h:form id="formTablaSedes" prependId="false">
+                        <table class="table custom-table table-hover align-middle text-nowrap mb-0">
+                            <thead>
+                            <tr>
+                                <th>Principal</th>
+                                <th>Nombre <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th>Dirección <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th>Ciudad <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th>Teléfono <i class="bi bi-arrow-down-up ms-1 text-muted"></i></th>
+                                <th>Estado</th>
+                                <th class="text-end">Acciones</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <ui:repeat var="s" value="#{sedeBean.sedesList}">
+                                <ui:param name="nombreEstado" value="#{s.estado != null ? s.estado.name() : 'inactivo'}" />
+                                <ui:param name="isActivo" value="#{nombreEstado eq 'ACTIVO' or nombreEstado eq 'activo' or nombreEstado eq 'Activo'}" />
+                                <ui:param name="colorBadge" value="#{isActivo ? '#22c55e' : '#ef4444'}" />
+
+                                <tr>
+                                    <td>
+                                        <h:panelGroup rendered="#{s.esPrincipal}">
+                                            <span class="badge bg-pink-light text-primary-custom">Sí</span>
+                                        </h:panelGroup>
+                                        <h:panelGroup rendered="#{not s.esPrincipal}">
+                                            <span class="text-muted">No</span>
+                                        </h:panelGroup>
+                                    </td>
+                                    <td class="fw-semibold">#{s.nombre}</td>
+                                    <td class="text-muted">#{s.direccion}</td>
+                                    <td>#{s.ciudad}</td>
+                                    <td>#{empty s.telefono ? '-' : s.telefono}</td>
+                                    <td>
+                                        <span class="badge" style="background-color: #{colorBadge};">
+                                            #{nombreEstado}
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <!-- Botón Editar -->
+                                        <button type="button"
+                                                jsf:id="btnEditarSede"
+                                                jsf:action="#{sedeBean.prepararEdicion(s)}"
+                                                class="btn btn-link text-primary-custom p-0 me-2"
+                                                title="Editar">
+                                            <p:ajax event="click"
+                                                    process="@this"
+                                                    update=":formEditarSede"
+                                                    oncomplete="PF('modalEditarSede').show();" />
+                                            <i class="bi bi-pencil-square fs-5"></i>
+                                        </button>
+
+                                        <!-- Botón Eliminar -->
+                                        <button type="button"
+                                                jsf:id="btnEliminarSede"
+                                                jsf:action="#{sedeBean.prepararEdicion(s)}"
+                                                class="btn btn-link text-danger p-0 border-0 bg-transparent"
+                                                title="Eliminar">
+                                            <p:ajax event="click"
+                                                    process="@this"
+                                                    update=":formEliminarSede"
+                                                    oncomplete="PF('modalEliminarSede').show();" />
+                                            <i class="bi bi-trash fs-5"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </ui:repeat>
+
+                            <h:panelGroup rendered="#{empty sedeBean.sedesList}">
+                                <tr>
+                                    <td colspan="7" class="text-center py-5">
+                                        <div class="d-flex flex-column align-items-center justify-content-center text-muted">
+                                            <i class="bi bi-inbox fs-1 mb-2"></i>
+                                            <h6 class="fw-semibold mb-0">No hay registros disponibles</h6>
+                                            <small>No se encontraron datos para mostrar en esta tabla.</small>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </h:panelGroup>
+                            </tbody>
+                        </table>
+                    </h:form>
+                </h:panelGroup>
+
+            </div>
+        </div>
+
+        <!-- MODAL: NUEVA SEDE -->
+        <p:dialog id="nuevaSedeModal"
+                  widgetVar="nuevaSedeModal"
+                  styleClass="sede-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formNuevaSede" prependId="false">
+                <div class="modal-content custom-card border-0 modal-sede-box">
+                    <div class="modal-sede-header">
+                        <h5 class="modal-title fw-bold title-font mb-0">Nueva Sede</h5>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('nuevaSedeModal').hide();"></button>
+                    </div>
+
+                    <div class="modal-sede-scroll">
+                        <div class="mb-3">
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE</label>
+                            <h:inputText id="nsNombre"
+                                         value="#{sedeBean.nombre}"
+                                         styleClass="form-control"
+                                         pt:placeholder="Ej: Sede Norte"
+                                         required="true" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DIRECCIÓN</label>
+                            <h:inputText id="nsDireccion"
+                                         value="#{sedeBean.direccion}"
+                                         styleClass="form-control"
+                                         pt:placeholder="Ej: Av. Los Pinos 123"
+                                         required="true" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CIUDAD</label>
+                            <h:inputText id="nsCiudad"
+                                         value="#{sedeBean.ciudad}"
+                                         styleClass="form-control"
+                                         pt:placeholder="Ej: Chimbote"
+                                         required="true" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                            <h:inputText id="nsTelefono"
+                                         value="#{sedeBean.telefono}"
+                                         styleClass="form-control"
+                                         pt:placeholder="Ej: 987654321" />
+                        </div>
+                        <div class="mb-3 form-check">
+                            <h:selectBooleanCheckbox id="checkPrincipal"
+                                                     value="#{sedeBean.esPrincipal}"
+                                                     styleClass="form-check-input" />
+                            <label class="form-check-label fw-semibold" for="checkPrincipal" style="font-size: 0.85rem;">¿Es sede principal?</label>
+                        </div>
+                        <div class="mb-0">
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                            <h:selectOneMenu id="nsEstado"
+                                             value="#{sedeBean.estado}"
+                                             styleClass="form-select"
+                                             required="true">
+                                <f:selectItem itemValue="activo" itemLabel="Activo" />
+                                <f:selectItem itemValue="inactivo" itemLabel="Inactivo" />
+                            </h:selectOneMenu>
+                        </div>
+                    </div>
+
+                    <div class="modal-sede-footer">
+                        <button type="button"
+                                class="btn btn-outline-secondary fw-semibold"
+                                onclick="PF('nuevaSedeModal').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnGuardarNuevaSede"
+                                jsf:action="#{sedeBean.crearSede}"
+                                class="btn btn-primary-custom fw-bold">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelTablaSedes :formNuevaSede :growlSedes"
+                                    oncomplete="if (!args.validationFailed) { PF('nuevaSedeModal').hide(); }" />
+                            <i class="bi bi-check2-circle"></i> Guardar sede
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL: EDITAR SEDE -->
+        <p:dialog id="modalEditarSede"
+                  widgetVar="modalEditarSede"
+                  styleClass="sede-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formEditarSede" prependId="false">
+                <div class="modal-content custom-card border-0 modal-sede-box">
+                    <div class="modal-sede-header">
+                        <h5 class="modal-title fw-bold title-font mb-0">Editar Sede</h5>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('modalEditarSede').hide();"></button>
+                    </div>
+
+                    <div class="modal-sede-scroll">
+                        <h:inputHidden id="esId" value="#{sedeBean.id}" />
+                        <div class="mb-3">
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRE</label>
+                            <h:inputText id="esNombre"
+                                         value="#{sedeBean.nombre}"
+                                         styleClass="form-control"
+                                         required="true" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DIRECCIÓN</label>
+                            <h:inputText id="esDireccion"
+                                         value="#{sedeBean.direccion}"
+                                         styleClass="form-control"
+                                         required="true" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CIUDAD</label>
+                            <h:inputText id="esCiudad"
+                                         value="#{sedeBean.ciudad}"
+                                         styleClass="form-control"
+                                         required="true" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                            <h:inputText id="esTelefono"
+                                         value="#{sedeBean.telefono}"
+                                         styleClass="form-control" />
+                        </div>
+                        <div class="mb-3 form-check">
+                            <h:selectBooleanCheckbox id="checkPrincipalEdit"
+                                                     value="#{sedeBean.esPrincipal}"
+                                                     styleClass="form-check-input" />
+                            <label class="form-check-label fw-semibold" for="checkPrincipalEdit" style="font-size: 0.85rem;">¿Es sede principal?</label>
+                        </div>
+                        <div class="mb-0">
+                            <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                            <h:selectOneMenu id="esEstado"
+                                             value="#{sedeBean.estado}"
+                                             styleClass="form-select"
+                                             required="true">
+                                <f:selectItem itemValue="activo" itemLabel="Activo" />
+                                <f:selectItem itemValue="inactivo" itemLabel="Inactivo" />
+                            </h:selectOneMenu>
+                        </div>
+                    </div>
+
+                    <div class="modal-sede-footer">
+                        <button type="button"
+                                class="btn btn-outline-secondary fw-semibold"
+                                onclick="PF('modalEditarSede').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnActualizarSede"
+                                jsf:action="#{sedeBean.actualizarSede}"
+                                class="btn btn-primary-custom fw-bold">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelTablaSedes :growlSedes"
+                                    oncomplete="if (!args.validationFailed) { PF('modalEditarSede').hide(); }" />
+                            <i class="bi bi-check2-circle"></i> Guardar cambios
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL: CONFIRMAR ELIMINACIÓN -->
+        <p:dialog id="modalEliminarSede"
+                  widgetVar="modalEliminarSede"
+                  styleClass="sede-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formEliminarSede" prependId="false">
+                <div class="modal-content custom-card border-0 text-center modal-sede-box">
+                    <div class="modal-sede-header pb-0 justify-content-end">
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('modalEliminarSede').hide();"></button>
+                    </div>
+
+                    <div class="modal-sede-scroll pt-2">
+                        <i class="bi bi-exclamation-circle text-danger mb-3" style="font-size: 3.5rem;"></i>
+                        <h4 class="fw-bold mb-2">¿Eliminar sede?</h4>
+                        <p class="text-muted mb-0">
+                            Estás a punto de eliminar <strong>#{sedeBean.nombre}</strong>. Esta acción es permanente y no se puede deshacer.
+                        </p>
+                    </div>
+
+                    <div class="modal-sede-footer modal-sede-footer-center pt-0">
+                        <button type="button"
+                                class="btn btn-outline-secondary fw-semibold px-4"
+                                onclick="PF('modalEliminarSede').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnConfirmarEliminarSede"
+                                jsf:action="#{sedeBean.eliminarSede}"
+                                class="btn btn-danger fw-bold px-4"
+                                style="background-color: #ef4444; border-color: #ef4444;">
+                            <p:ajax event="click"
+                                    process="@this"
+                                    update=":panelTablaSedes :growlSedes"
+                                    oncomplete="PF('modalEliminarSede').hide();" />
+                            <i class="bi bi-trash"></i> Sí, eliminar
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+    </section>
+
+</ui:composition>

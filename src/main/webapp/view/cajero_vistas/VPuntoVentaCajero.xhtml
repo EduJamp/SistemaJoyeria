@@ -1,0 +1,650 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        #dlgConfirmarCobroCajero.ui-dialog,
+        #dlgBuscarVentaCajero.ui-dialog,
+        #dlgMensajePosCajero.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            max-width: calc(100vw - 32px) !important;
+            margin: 0 !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+        }
+
+        #dlgConfirmarCobroCajero.ui-dialog {
+            width: min(460px, calc(100vw - 32px)) !important;
+        }
+
+        #dlgBuscarVentaCajero.ui-dialog {
+            width: min(680px, calc(100vw - 32px)) !important;
+        }
+
+        #dlgMensajePosCajero.ui-dialog {
+            width: min(400px, calc(100vw - 32px)) !important;
+        }
+
+        #dlgConfirmarCobroCajero .ui-dialog-content,
+        #dlgBuscarVentaCajero .ui-dialog-content,
+        #dlgMensajePosCajero .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+        }
+
+        .modal-pos-cajero-box {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 16px !important;
+            overflow: hidden !important;
+        }
+
+        .modal-pos-cajero-scroll {
+            max-height: calc(100vh - 180px) !important;
+            overflow-y: auto !important;
+        }
+
+        .modal-pos-cajero-titulo {
+            color: #0f172a !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+        }
+
+        .modal-pos-cajero-texto {
+            color: #475569 !important;
+            white-space: normal !important;
+            word-break: break-word !important;
+        }
+
+        [data-theme="dark"] .modal-pos-cajero-box {
+            background-color: #181824 !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        }
+
+        [data-theme="dark"] .modal-pos-cajero-titulo {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .modal-pos-cajero-texto {
+            color: #cbd5e1 !important;
+        }
+
+        [data-theme="dark"] .modal-pos-cajero-box .border,
+        [data-theme="dark"] .modal-pos-cajero-box .border-top,
+        [data-theme="dark"] .modal-pos-cajero-box .border-bottom {
+            border-color: rgba(255, 255, 255, 0.12) !important;
+        }
+
+        [data-theme="dark"] .modal-pos-cajero-box .form-control,
+        [data-theme="dark"] .modal-pos-cajero-box .input-group-text {
+            background-color: #12121c !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.14) !important;
+        }
+
+        [data-theme="dark"] .modal-pos-cajero-box .list-group-item {
+            background-color: #12121c !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+        }
+
+        [data-theme="dark"] .modal-pos-cajero-box .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+    </style>
+
+    <section id="view-pos"
+             class="view-section #{param.vistaActiva eq 'pos' or param.vistaActiva eq 'punto-venta' or param.view eq 'pos' or param.view eq 'punto-venta' ? 'active' : ''}">
+
+        <h:form id="formPosCajero" prependId="false">
+
+            <h:panelGroup id="panelContenidoPosCajero" layout="block">
+
+                <!-- Encabezado -->
+                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <h2 class="title-font fw-bold mb-0" style="color: var(--text-color);">Punto de Venta</h2>
+                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3">
+                                Caja
+                            </span>
+                        </div>
+
+                        <p class="mb-0" style="color: var(--text-color); opacity: 0.75;">
+                            Gestiona pedidos pendientes, aplica promociones y procesa los pagos.
+                        </p>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <!-- Badge de estado dinámico según la Caja -->
+                        <span class="badge px-3 py-2 rounded-pill text-white"
+                              style="background-color: #{cajaBean.cajaAbierta ? '#22c55e' : '#ef4444'};">
+                            <i class="bi bi-circle-fill me-1" style="font-size:7px;"></i>
+                            #{cajaBean.cajaAbierta ? 'Caja abierta ('.concat(cajaBean.cajaActual.sede).concat(')') : 'Caja cerrada'}
+                        </span>
+
+                        <button type="button"
+                                class="btn btn-primary-custom"
+                                onclick="PF('dlgBuscarVentaCajero').show();">
+                            <i class="bi bi-search me-2"></i>
+                            Buscar venta
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- ALERTA SI LA CAJA ESTÁ CERRADA -->
+                <h:panelGroup rendered="#{not cajaBean.cajaAbierta}">
+                    <div class="alert alert-danger mb-4 shadow-sm" role="alert">
+                        <h4 class="alert-heading fw-bold">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>¡Atención! La caja se encuentra cerrada
+                        </h4>
+                        <p class="mb-0">
+                            Para procesar pagos y emitir comprobantes en el Punto de Venta, primero debes realizar la <strong>Apertura de Caja</strong>.
+                        </p>
+                        <hr />
+                        <a href="#{request.contextPath}/view/cajero_vista.xhtml?vistaActiva=apertura"
+                           class="btn btn-sm btn-danger fw-bold">
+                            Ir a Apertura de Caja
+                        </a>
+                    </div>
+                </h:panelGroup>
+
+                <!-- RESUMEN DE CAJA -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="custom-card h-100 p-3" style="background-color: var(--card-bg); color: var(--text-color);">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <span class="small" style="color: var(--text-color); opacity: 0.7;">Pedidos pendientes</span>
+                                    <h3 class="fw-bold mt-2 mb-0" style="color: var(--text-color);">
+                                        <h:outputText value="#{cajaBean.pedidosPendientesCajero}">
+                                            <f:convertNumber pattern="00" />
+                                        </h:outputText>
+                                    </h3>
+                                </div>
+
+                                <div class="rounded-3 p-2 bg-warning-subtle text-warning">
+                                    <i class="bi bi-receipt-cutoff fs-5"></i>
+                                </div>
+                            </div>
+
+                            <small class="d-block mt-2" style="color: var(--text-color); opacity: 0.7;">
+                                Esperando ser cobrados
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="custom-card h-100 p-3" style="background-color: var(--card-bg); color: var(--text-color);">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <span class="small" style="color: var(--text-color); opacity: 0.7;">Ventas cobradas</span>
+                                    <h3 class="fw-bold mt-2 mb-0" style="color: var(--text-color);">
+                                        <h:outputText value="#{cajaBean.ventasCobradasCajero}">
+                                            <f:convertNumber pattern="00" />
+                                        </h:outputText>
+                                    </h3>
+                                </div>
+
+                                <div class="rounded-3 p-2 bg-success-subtle text-success">
+                                    <i class="bi bi-check-circle fs-5"></i>
+                                </div>
+                            </div>
+
+                            <small class="d-block mt-2" style="color: var(--text-color); opacity: 0.7;">
+                                Durante la jornada
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="custom-card h-100 p-3" style="background-color: var(--card-bg); color: var(--text-color);">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <span class="small" style="color: var(--text-color); opacity: 0.7;">Recaudado hoy</span>
+                                    <h3 class="fw-bold mt-2 mb-0" style="color: var(--text-color);">
+                                        S/ <h:outputText value="#{cajaBean.cajaAbierta ? cajaBean.cajaActual.montoInicial : 0.0}">
+                                        <f:convertNumber pattern="0.00" locale="en_US" />
+                                    </h:outputText>
+                                    </h3>
+                                </div>
+
+                                <div class="rounded-3 p-2 bg-primary-subtle text-primary">
+                                    <i class="bi bi-cash-stack fs-5"></i>
+                                </div>
+                            </div>
+
+                            <small class="text-success d-block mt-2">
+                                <i class="bi bi-arrow-up-short"></i>
+                                Monto inicial registrado
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="custom-card h-100 p-3" style="background-color: var(--card-bg); color: var(--text-color);">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <span class="small" style="color: var(--text-color); opacity: 0.7;">Responsable de caja</span>
+                                    <h6 class="fw-bold mt-2 mb-0 text-truncate"
+                                        style="color: var(--text-color);"
+                                        title="#{cajaBean.cajaAbierta ? cajaBean.cajaActual.responsable : 'Ninguno'}">
+                                        #{cajaBean.cajaAbierta ? cajaBean.cajaActual.responsable : 'N/D'}
+                                    </h6>
+                                </div>
+
+                                <div class="rounded-3 p-2 bg-info-subtle text-info">
+                                    <i class="bi bi-person-badge fs-5"></i>
+                                </div>
+                            </div>
+
+                            <small class="d-block mt-2" style="color: var(--text-color); opacity: 0.7;">
+                                Turno actual activo
+                            </small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CONTENIDO PRINCIPAL -->
+                <div class="row g-4">
+
+                    <!-- LISTA DE PEDIDOS -->
+                    <div class="col-12 col-xl-7">
+
+                        <div class="custom-card h-100" style="background-color: var(--card-bg); color: var(--text-color);">
+
+                            <div class="p-4 border-bottom" style="border-color: var(--border-color) !important;">
+
+                                <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+
+                                    <div>
+                                        <h5 class="title-font fw-bold mb-1" style="color: var(--text-color);">
+                                            Pedidos por cobrar
+                                        </h5>
+
+                                        <p class="small mb-0" style="color: var(--text-color); opacity: 0.75;">
+                                            Selecciona un pedido para revisar y procesar su pago.
+                                        </p>
+                                    </div>
+
+                                    <div class="input-group" style="max-width:280px;">
+                                        <span class="input-group-text bg-transparent border-end-0"
+                                              style="border-color: var(--border-color); color: var(--text-color);">
+                                            <i class="bi bi-search"></i>
+                                        </span>
+
+                                        <h:inputText id="txtBuscarPedidoCajero"
+                                                     value="#{cajaBean.criterioPosCajero}"
+                                                     styleClass="form-control border-start-0"
+                                                     pt:placeholder="Buscar pedido o cliente..."
+                                                     style="background-color: transparent; color: var(--text-color); border-color: var(--border-color);">
+                                            <p:ajax event="keyup" delay="250" update="panelListaPedidosCajero" />
+                                        </h:inputText>
+                                    </div>
+
+                                </div>
+
+                                <!-- FILTROS -->
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                    <button type="button"
+                                            jsf:id="btnFiltroTodosCajero"
+                                            jsf:action="#{cajaBean.setFiltroEstadoPosCajero('TODOS')}"
+                                            class="btn btn-sm #{cajaBean.filtroEstadoPosCajero eq 'TODOS' ? 'btn-primary-custom' : 'btn-outline-secondary'}">
+                                        <p:ajax event="click" process="@this" update="panelContenidoPosCajero" />
+                                        Todos <span class="badge #{cajaBean.filtroEstadoPosCajero eq 'TODOS' ? 'bg-white text-primary' : 'bg-light text-dark'} ms-1">8</span>
+                                    </button>
+                                    <button type="button"
+                                            jsf:id="btnFiltroPendientesCajero"
+                                            jsf:action="#{cajaBean.setFiltroEstadoPosCajero('PENDIENTE')}"
+                                            class="btn btn-sm #{cajaBean.filtroEstadoPosCajero eq 'PENDIENTE' ? 'btn-primary-custom' : 'btn-outline-secondary'}">
+                                        <p:ajax event="click" process="@this" update="panelContenidoPosCajero" />
+                                        Pendientes <span class="badge #{cajaBean.filtroEstadoPosCajero eq 'PENDIENTE' ? 'bg-white text-primary' : 'bg-light text-dark'} ms-1">5</span>
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            <h:panelGroup id="panelListaPedidosCajero" layout="block">
+
+                                <!-- PEDIDO 1 -->
+                                <h:panelGroup layout="block"
+                                              rendered="#{cajaBean.coincidePedidoCajero('PED-00481', 'Carlos Mendoza')}"
+                                              styleClass="p-4 border-bottom"
+                                              style="border-color: var(--border-color) !important;">
+                                    <div class="d-flex gap-3">
+                                        <div class="rounded-3 bg-primary-subtle text-primary d-flex align-items-center justify-content-center flex-shrink-0"
+                                             style="width:48px;height:48px;">
+                                            <i class="bi bi-receipt fs-5"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="d-flex flex-column flex-md-row justify-content-between gap-2">
+                                                <div>
+                                                    <div class="d-flex align-items-center gap-2">
+                                                        <h6 class="fw-bold mb-0" style="color: var(--text-color);">Pedido #PED-00481</h6>
+                                                        <span class="badge bg-warning-subtle text-warning">Pendiente</span>
+                                                    </div>
+                                                    <small style="color: var(--text-color); opacity: 0.7;">Carlos Mendoza · Hace 4 min</small>
+                                                </div>
+                                                <div class="text-md-end">
+                                                    <strong class="fs-5" style="color: var(--text-color);">S/ 2,244.50</strong>
+                                                    <div class="small" style="color: var(--text-color); opacity: 0.7;">3 productos</div>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex justify-content-end mt-3">
+                                                <button type="button"
+                                                        jsf:id="btnSeleccionarPed481"
+                                                        jsf:action="#{cajaBean.seleccionarPedidoCajero('PED-00481', 'Carlos Mendoza', 2440.00, 2244.50)}"
+                                                        class="btn btn-sm btn-primary-custom #{not cajaBean.cajaAbierta ? 'disabled' : ''}"
+                                                        disabled="#{not cajaBean.cajaAbierta ? 'disabled' : null}">
+                                                    <p:ajax event="click" process="@this" update="panelCobroCajero :formConfirmarCobroCajero" />
+                                                    Cobrar pedido
+                                                    <i class="bi bi-arrow-right ms-1"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </h:panelGroup>
+
+                            </h:panelGroup>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PANEL DE COBRO -->
+                    <div class="col-12 col-xl-5">
+
+                        <h:panelGroup id="panelCobroCajero" layout="block"
+                                      styleClass="custom-card sticky-xl-top"
+                                      style="top:80px; background-color: var(--card-bg); color: var(--text-color);">
+
+                            <!-- CABECERA -->
+                            <div class="p-4 border-bottom" style="border-color: var(--border-color) !important;">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <span class="small" style="color: var(--text-color); opacity: 0.7;">Pedido seleccionado</span>
+                                        <h4 class="title-font fw-bold mb-1" style="color: var(--text-color);">
+                                            ##{cajaBean.pedidoSeleccionadoCodigo}
+                                        </h4>
+                                        <span style="color: var(--text-color); opacity: 0.8;">
+                                            #{cajaBean.pedidoSeleccionadoCliente}
+                                        </span>
+                                    </div>
+                                    <button type="button"
+                                            class="btn btn-sm btn-light border"
+                                            title="Cambiar pedido"
+                                            onclick="PF('dlgBuscarVentaCajero').show();">
+                                        <i class="bi bi-arrow-left-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- TOTAL Y BOTÓN DE CONFIRMACIÓN CONECTADO A LA CAJA -->
+                            <div class="p-4">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span style="color: var(--text-color); opacity: 0.7;">Subtotal</span>
+                                    <span style="color: var(--text-color);">
+                                        S/ <h:outputText value="#{cajaBean.pedidoSeleccionadoSubtotal}">
+                                            <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                        </h:outputText>
+                                    </span>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center pt-3 border-top"
+                                     style="border-color: var(--border-color) !important;">
+                                    <span class="fw-bold" style="color: var(--text-color);">TOTAL</span>
+                                    <span class="fs-3 fw-bold text-primary">
+                                        S/ <h:outputText value="#{cajaBean.pedidoSeleccionadoTotal}">
+                                            <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                        </h:outputText>
+                                    </span>
+                                </div>
+
+                                <!-- Botón deshabilitado si la caja está cerrada -->
+                                <button type="button"
+                                        class="btn btn-primary-custom w-100 py-3 mt-3 fw-semibold #{not cajaBean.cajaAbierta ? 'disabled' : ''}"
+                                        disabled="#{not cajaBean.cajaAbierta ? 'disabled' : null}"
+                                        onclick="PF('dlgConfirmarCobroCajero').show();">
+                                    <i class="bi bi-check2-circle me-2"></i>
+                                    Confirmar y cobrar S/ <h:outputText value="#{cajaBean.pedidoSeleccionadoTotal}">
+                                    <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                </h:outputText>
+                                </button>
+
+                                <h:panelGroup rendered="#{not cajaBean.cajaAbierta}">
+                                    <small class="text-danger d-block text-center mt-2">
+                                        Debes abrir caja para confirmar pagos.
+                                    </small>
+                                </h:panelGroup>
+                            </div>
+
+                        </h:panelGroup>
+
+                    </div>
+
+                </div>
+
+            </h:panelGroup>
+
+        </h:form>
+
+        <!-- MODAL: CONFIRMAR COBRO -->
+        <p:dialog id="dlgConfirmarCobroCajero"
+                  widgetVar="dlgConfirmarCobroCajero"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false"
+                  responsive="true"
+                  fitViewport="true">
+            <h:form id="formConfirmarCobroCajero" prependId="false">
+                <div class="modal-content modal-pos-cajero-box shadow-lg">
+                    <div class="modal-header border-0 p-4 pb-0 d-flex justify-content-between align-items-center">
+                        <h5 class="modal-title title-font fw-bold mb-0 modal-pos-cajero-titulo">Confirmar cobro</h5>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('dlgConfirmarCobroCajero').hide();"></button>
+                    </div>
+
+                    <div class="modal-body text-center p-4">
+                        <div class="rounded-circle bg-success-subtle text-success d-flex align-items-center justify-content-center mx-auto mb-3"
+                             style="width:70px;height:70px;">
+                            <i class="bi bi-check2-circle fs-1"></i>
+                        </div>
+                        <h5 class="fw-bold modal-pos-cajero-titulo">¿Confirmar el pago?</h5>
+                        <p class="small mb-3 modal-pos-cajero-texto">
+                            Se registrará el ingreso a nombre de:
+                            <strong>#{cajaBean.cajaAbierta ? cajaBean.cajaActual.responsable : 'N/D'}</strong>
+                        </p>
+                    </div>
+
+                    <div class="modal-footer border-0 p-4 pt-0 d-flex justify-content-end gap-2 flex-wrap">
+                        <button type="button"
+                                class="btn btn-outline-secondary"
+                                onclick="PF('dlgConfirmarCobroCajero').hide();">
+                            Revisar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnConfirmarPagoCajero"
+                                jsf:action="#{cajaBean.confirmarCobroCajero}"
+                                class="btn btn-primary-custom">
+                            <p:ajax event="click"
+                                    process="@this"
+                                    update=":panelContenidoPosCajero :dlgMensajePosCajero"
+                                    oncomplete="PF('dlgConfirmarCobroCajero').hide();" />
+                            <i class="bi bi-check-lg me-1"></i> Confirmar pago
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL: BUSCAR VENTA / PEDIDO CAJERO -->
+        <p:dialog id="dlgBuscarVentaCajero"
+                  widgetVar="dlgBuscarVentaCajero"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false"
+                  responsive="true"
+                  fitViewport="true">
+            <h:form id="formBuscarVentaCajeroModal" prependId="false">
+                <div class="modal-content modal-pos-cajero-box shadow-lg">
+                    <div class="modal-header p-4 border-bottom d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="modal-title title-font fw-bold mb-0 modal-pos-cajero-titulo">
+                                Buscar venta o pedido
+                            </h5>
+                            <small class="text-muted">
+                                Consulta pedidos pendientes o comprobantes emitidos en el turno.
+                            </small>
+                        </div>
+
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('dlgBuscarVentaCajero').hide();">
+                        </button>
+                    </div>
+
+                    <div class="modal-body p-4 modal-pos-cajero-scroll">
+                        <div class="input-group mb-4">
+                            <span class="input-group-text">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <h:inputText value="#{cajaBean.criterioBuscarVentaCajero}"
+                                         styleClass="form-control"
+                                         pt:placeholder="N.º de pedido, venta, cliente o DNI..." />
+                            <button type="button"
+                                    jsf:id="btnBuscarVentaModalCajero"
+                                    class="btn btn-primary-custom">
+                                <p:ajax event="click" process="@form" update="listaResultadosVentaCajero" />
+                                Buscar
+                            </button>
+                        </div>
+
+                        <h:panelGroup id="listaResultadosVentaCajero" layout="block" styleClass="list-group">
+                            <h:panelGroup rendered="#{cajaBean.coincideBusquedaCajeroModal('#PED-00481', 'Carlos Mendoza')}">
+                                <button type="button"
+                                        jsf:id="btnSelCajeroPed481"
+                                        jsf:action="#{cajaBean.seleccionarPedidoCajero('PED-00481', 'Carlos Mendoza', 2440.00, 2244.50)}"
+                                        class="list-group-item list-group-item-action">
+                                    <p:ajax event="click"
+                                            process="@this"
+                                            update=":panelCobroCajero"
+                                            oncomplete="PF('dlgBuscarVentaCajero').hide();" />
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="fw-bold">#PED-00481</div>
+                                            <small class="text-muted">Carlos Mendoza · 3 productos</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <strong>S/ 2,244.50</strong>
+                                            <div>
+                                                <span class="badge bg-warning-subtle text-warning">Pendiente</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </button>
+                            </h:panelGroup>
+
+                            <h:panelGroup rendered="#{cajaBean.coincideBusquedaCajeroModal('#VTA-01092', 'María Torres')}">
+                                <button type="button"
+                                        class="list-group-item list-group-item-action"
+                                        onclick="PF('dlgBuscarVentaCajero').hide();">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="fw-bold">#VTA-01092</div>
+                                            <small class="text-muted">María Torres · Boleta · Yape</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <strong>S/ 428.00</strong>
+                                            <div>
+                                                <span class="badge bg-success-subtle text-success">Pagada</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </button>
+                            </h:panelGroup>
+                        </h:panelGroup>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL RESPONSIVO DE NOTIFICACIÓN / VALIDACIÓN -->
+        <p:dialog id="dlgMensajePosCajero"
+                  widgetVar="dlgMensajePosCajero"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false"
+                  responsive="true"
+                  fitViewport="true">
+            <div class="card border-0 shadow-lg modal-pos-cajero-box">
+                <div class="card-body p-4 text-center">
+
+                    <h:panelGroup rendered="#{cajaBean.modalTipo eq 'error'}">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; border-radius: 50%; background: rgba(239, 68, 68, 0.16);">
+                            <i class="bi bi-exclamation-triangle-fill fs-3" style="color: #f87171;"></i>
+                        </div>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{cajaBean.modalTipo ne 'error'}">
+                        <div class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                             style="width: 56px; height: 56px; border-radius: 50%; background: rgba(34, 197, 94, 0.16);">
+                            <i class="bi bi-check-circle-fill fs-3" style="color: #4ade80;"></i>
+                        </div>
+                    </h:panelGroup>
+
+                    <h5 class="fw-bold title-font mb-2 modal-pos-cajero-titulo">
+                        #{cajaBean.modalTitulo}
+                    </h5>
+
+                    <p class="mb-4 modal-pos-cajero-texto" style="font-size: 0.92rem; line-height: 1.5;">
+                        #{cajaBean.modalMensaje}
+                    </p>
+
+                    <button type="button"
+                            class="btn btn-primary-custom fw-bold w-100"
+                            onclick="PF('dlgMensajePosCajero').hide();">
+                        Aceptar
+                    </button>
+
+                </div>
+            </div>
+        </p:dialog>
+
+    </section>
+
+</ui:composition>

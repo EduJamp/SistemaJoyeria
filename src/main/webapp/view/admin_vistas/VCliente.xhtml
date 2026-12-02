@@ -1,0 +1,1041 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
+                xmlns:jsf="http://xmlns.jcp.org/jsf">
+
+    <style type="text/css">
+        /* =========================================================
+           MODALES CLIENTES - RESPONSIVOS, ESPACIADOS Y MODO OSCURO
+           ========================================================= */
+        .clientes-dialog.ui-dialog {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            margin: 0 !important;
+            width: min(760px, calc(100vw - 32px)) !important;
+            max-width: calc(100vw - 32px) !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            z-index: 1060 !important;
+        }
+
+        .clientes-dialog .ui-dialog-content {
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            overflow: visible !important;
+            box-sizing: border-box !important;
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .clientes-dialog form {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            margin: 0 !important;
+        }
+
+        .modal-clientes-box {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            max-height: calc(100dvh - 32px) !important;
+            box-sizing: border-box !important;
+            background-color: #ffffff !important;
+            color: #1e293b !important;
+            border: 1px solid rgba(15, 23, 42, 0.08) !important;
+            border-radius: 18px !important;
+            overflow: hidden !important;
+            box-shadow: 0 22px 50px rgba(15, 23, 42, 0.2) !important;
+        }
+
+        .modal-clientes-header {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding: 1.25rem 1.75rem !important;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+        }
+
+        .modal-clientes-header .modal-title {
+            margin: 0 !important;
+            font-size: 1.15rem !important;
+            line-height: 1.3 !important;
+        }
+
+        .modal-clientes-header .btn-close {
+            margin: 0 !important;
+            padding: 0.5rem !important;
+            box-shadow: none !important;
+            opacity: 0.7;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal-clientes-header .btn-close:hover {
+            opacity: 1;
+        }
+
+        .modal-clientes-scroll {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            padding: 1.5rem 1.75rem !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .modal-clientes-scroll .form-label {
+            margin-bottom: 0.4rem !important;
+            letter-spacing: 0.03em;
+        }
+
+        .modal-clientes-scroll .form-control,
+        .modal-clientes-scroll .form-select {
+            padding: 0.6rem 0.85rem !important;
+            border-radius: 10px !important;
+            font-size: 0.92rem !important;
+        }
+
+        .modal-clientes-footer {
+            flex-shrink: 0 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 0.75rem !important;
+            padding: 1.1rem 1.75rem 1.25rem 1.75rem !important;
+            border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+        }
+
+        .modal-clientes-footer .btn {
+            margin: 0 !important;
+            padding: 0.55rem 1.25rem !important;
+            border-radius: 10px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 0.45rem !important;
+        }
+
+        [data-theme="dark"] .modal-clientes-box {
+            background-color: #181824 !important;
+            color: #f1f5f9 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65) !important;
+        }
+
+        [data-theme="dark"] .modal-clientes-header {
+            border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        [data-theme="dark"] .modal-clientes-footer {
+            border-top-color: rgba(255, 255, 255, 0.1) !important;
+        }
+
+        [data-theme="dark"] .modal-clientes-box .modal-title,
+        [data-theme="dark"] .modal-clientes-box h4,
+        [data-theme="dark"] .modal-clientes-box h5 {
+            color: #ffffff !important;
+        }
+
+        [data-theme="dark"] .modal-clientes-box .text-muted {
+            color: #94a3b8 !important;
+        }
+
+        [data-theme="dark"] .modal-clientes-box .form-control,
+        [data-theme="dark"] .modal-clientes-box .form-select {
+            background-color: #12121c !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        [data-theme="dark"] .modal-clientes-box .form-select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23cbd5e1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+        }
+
+        [data-theme="dark"] .modal-clientes-box .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        @media (max-width: 575.98px) {
+            .modal-clientes-header {
+                padding: 1rem 1.25rem !important;
+            }
+
+            .modal-clientes-scroll {
+                padding: 1.15rem 1.25rem !important;
+            }
+
+            .modal-clientes-footer {
+                padding: 0.9rem 1.25rem 1.1rem 1.25rem !important;
+                flex-wrap: wrap !important;
+                gap: 0.6rem !important;
+            }
+
+            .modal-clientes-footer .btn {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+
+    <p:growl id="growlClientes" showDetail="true" life="3500" severity="info,error,fatal" redisplay="false" />
+
+    <section id="view-clientes"
+             class="view-section #{param.vistaActiva eq 'clientes' or param.view eq 'clientes' or (empty param.vistaActiva and empty param.view and clienteBean.vistaActiva eq 'clientes') ? 'active' : ''}">
+
+        <h:form id="formClientes" prependId="false">
+
+            <div class="mb-4 d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h3 class="fw-bold title-font mb-1">Clientes</h3>
+                    <p class="text-muted mb-0">Administra la base de clientes del negocio.</p>
+                </div>
+                <button type="button"
+                        jsf:id="btnNuevoClienteModal"
+                        jsf:action="#{clienteBean.prepararNuevo}"
+                        class="btn btn-primary-custom fw-bold">
+                    <p:ajax event="click"
+                            process="@this"
+                            update=":formNuevoCliente"
+                            resetValues="true"
+                            oncomplete="limpiarModalNuevoCliente(); PF('dlgNuevoCliente').show();" />
+                    <i class="bi bi-plus-lg"></i> Nuevo cliente
+                </button>
+            </div>
+
+            <!-- KPIs RÁPIDOS -->
+            <h:panelGroup id="panelKpisClientes" layout="block" styleClass="row g-3 mb-4">
+                <div class="col-6 col-lg-3">
+                    <div class="custom-card card border-0 h-100">
+                        <div class="card-body p-3">
+                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">TOTAL CLIENTES</small>
+                            <span id="kpiTotalClientes" class="fw-bold fs-5">
+                                #{not empty clienteBean.clientes ? clienteBean.clientes.size() : 0}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="custom-card card border-0 h-100">
+                        <div class="card-body p-3">
+                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">CLIENTES ACTIVOS</small>
+                            <span id="kpiClientesActivos" class="fw-bold fs-5" style="color:#22c55e;">
+                                #{not empty clienteBean.clientes ? clienteBean.clientes.size() : 0}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="custom-card card border-0 h-100">
+                        <div class="card-body p-3">
+                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">EMPRESAS (RUC)</small>
+                            <span class="fw-bold fs-5">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="custom-card card border-0 kpi-card position-relative overflow-hidden h-100">
+                        <div class="card-body p-3">
+                            <div class="kpi-decor bg-pink-light"></div>
+                            <small class="text-muted fw-bold d-block mb-1" style="font-size: 0.65rem;">FACTURADO TOTAL</small>
+                            <span class="fw-bold fs-5 text-primary-custom">S/ 8,915.50</span>
+                        </div>
+                    </div>
+                </div>
+            </h:panelGroup>
+
+            <!-- FILTROS -->
+            <div class="custom-card card border-0 mb-4 p-3">
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-4">
+                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">BUSCAR</label>
+                        <div class="input-group">
+                            <h:inputText id="clientesBuscador"
+                                         value="#{clienteBean.criterio}"
+                                         styleClass="form-control"
+                                         pt:placeholder="Nombre, DNI/RUC...">
+                                <p:ajax event="keyup"
+                                        delay="300"
+                                        listener="#{clienteBean.cargarClientes}"
+                                        update="panelTablaClientes panelKpisClientes" />
+                            </h:inputText>
+                            <button type="button"
+                                    jsf:id="btnBuscarCliente"
+                                    jsf:action="#{clienteBean.cargarClientes}"
+                                    class="btn btn-primary-custom">
+                                <p:ajax event="click"
+                                        process="@this clientesBuscador"
+                                        update="panelTablaClientes panelKpisClientes" />
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DE CLIENTE</label>
+                        <select class="form-select">
+                            <option value="">Todos</option>
+                            <option value="natural">Persona natural</option>
+                            <option value="empresa">Empresa</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">SEDE</label>
+                        <select class="form-select">
+                            <option value="">Todas</option>
+                            <option>Sede Central</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2">
+                        <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                        <select class="form-select">
+                            <option value="">Todos</option>
+                            <option>Activo</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TABLA DE CLIENTES -->
+            <div class="custom-card card border-0">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold title-font mb-0">Listado de clientes</h5>
+                        <button type="button"
+                                id="btnExportarCsvClientes"
+                                onclick="exportarClientesCsv();"
+                                class="btn btn-outline-secondary btn-sm fw-semibold">
+                            <i class="bi bi-download"></i> Exportar CSV
+                        </button>
+                    </div>
+
+                    <h:panelGroup id="panelTablaClientes" layout="block" styleClass="table-responsive">
+                        <table class="table custom-table table-hover align-middle text-nowrap mb-0" id="tablaClientes">
+                            <thead>
+                            <tr>
+                                <th>CLIENTE</th>
+                                <th>DOC.</th>
+                                <th>TELÉFONO</th>
+                                <th>CORREO</th>
+                                <th class="text-center">N° COMPRAS</th>
+                                <th>TOTAL COMPRADO</th>
+                                <th>ÚLTIMA COMPRA</th>
+                                <th>ESTADO</th>
+                                <th class="text-end">ACCIONES</th>
+                            </tr>
+                            </thead>
+                            <tbody id="clientesBody">
+
+                            <ui:repeat var="c" value="#{clienteBean.clientes}">
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="avatar" style="width:32px; height:32px; min-width:32px; font-size:0.8rem;">
+                                                #{not empty c.nombre and c.nombre.length() gt 0 ? c.nombre.substring(0, 1).toUpperCase() : ''}#{not empty c.apellido and c.apellido.length() gt 0 ? c.apellido.substring(0, 1).toUpperCase() : ''}
+                                            </span>
+                                            <span class="fw-semibold">
+                                                #{c.nombre}#{not empty c.apellido ? ' '.concat(c.apellido) : ''}
+                                            </span>
+                                        </div>
+                                    </td>
+                                    <td>#{c.tipoDocumento} #{c.numeroDocumento}</td>
+                                    <td>#{empty c.telefono or c.telefono eq '0' ? '-' : c.telefono}</td>
+                                    <td>#{empty c.email ? 'Sin correo' : c.email}</td>
+                                    <td class="text-center fw-bold">#{c.numeroCompras}</td>
+
+                                    <td class="fw-bold text-primary-custom">
+                                        S/ <h:outputText value="#{c.totalComprado}">
+                                        <f:convertNumber pattern="#,##0.00" locale="en_US" />
+                                    </h:outputText>
+                                    </td>
+
+                                    <td>#{not empty c.ultimaCompra ? c.ultimaCompra : '--/--/----'}</td>
+                                    <td>
+                                        <span class="badge"
+                                              style="background-color:#{c.estado != null and (c.estado.name() eq 'ACTIVO' or c.estado.name() eq 'activo' or c.estado.name() eq 'Activo') ? '#22c55e' : '#ef4444'};">
+                                            #{c.estado != null ? c.estado.name() : 'ACTIVO'}
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <button type="button"
+                                                jsf:id="btnVerDetalleCliente"
+                                                jsf:action="#{clienteBean.prepararEdicion(c)}"
+                                                class="btn btn-link text-primary-custom p-0 me-2"
+                                                title="Ver detalle">
+                                            <p:ajax event="click"
+                                                    process="@this"
+                                                    update=":formDetalleCliente"
+                                                    oncomplete="PF('dlgDetalleCliente').show();" />
+                                            <i class="bi bi-eye fs-5"></i>
+                                        </button>
+
+                                        <button type="button"
+                                                jsf:id="btnEditarCliente"
+                                                jsf:action="#{clienteBean.prepararEdicion(c)}"
+                                                class="btn btn-link text-muted p-0"
+                                                title="Editar">
+                                            <p:ajax event="click"
+                                                    process="@this"
+                                                    update=":formEditarCliente"
+                                                    oncomplete="PF('dlgEditarCliente').show();" />
+                                            <i class="bi bi-pencil fs-5"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </ui:repeat>
+
+                            <h:panelGroup rendered="#{empty clienteBean.clientes}">
+                                <tr>
+                                    <td colspan="9" class="text-center py-5">
+                                        <div class="d-flex flex-column align-items-center justify-content-center text-muted">
+                                            <i class="bi bi-inbox fs-1 mb-2"></i>
+                                            <h6 class="fw-semibold mb-0">No hay clientes registrados</h6>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </h:panelGroup>
+
+                            </tbody>
+                        </table>
+                    </h:panelGroup>
+                </div>
+            </div>
+
+        </h:form>
+
+        <!-- MODAL: NUEVO CLIENTE -->
+        <p:dialog id="dlgNuevoCliente"
+                  widgetVar="dlgNuevoCliente"
+                  styleClass="clientes-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formNuevoCliente" prependId="false">
+                <div class="modal-content custom-card modal-clientes-box">
+                    <h:inputHidden id="crearNombre" value="#{clienteBean.nombre}" />
+                    <h:inputHidden id="crearApellido" value="#{clienteBean.apellido}" />
+
+                    <p:remoteCommand name="rcConsultarDocumentoApi"
+                                     action="#{clienteBean.consultarDocumentoApi}"
+                                     process="@this crearTipoDocumento crearNumeroDocumento"
+                                     update=":growlClientes"
+                                     oncomplete="manejarRespuestaApiCliente(xhr, status, args);" />
+
+                    <div class="modal-header modal-clientes-header">
+                        <h5 class="modal-title fw-bold title-font">Nuevo cliente</h5>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('dlgNuevoCliente').hide();"></button>
+                    </div>
+
+                    <div class="modal-body modal-clientes-scroll">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DE CLIENTE</label>
+                                <h:selectOneMenu id="crearTipoCliente"
+                                                 value="#{clienteBean.tipoCliente}"
+                                                 styleClass="form-select">
+                                    <f:selectItem itemValue="natural" itemLabel="Persona natural" />
+                                    <f:selectItem itemValue="empresa" itemLabel="Empresa" />
+                                </h:selectOneMenu>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DE DOCUMENTO</label>
+                                <h:selectOneMenu id="crearTipoDocumento"
+                                                 value="#{clienteBean.tipoDocumento}"
+                                                 styleClass="form-select">
+                                    <f:selectItem itemValue="DNI" itemLabel="DNI" />
+                                    <f:selectItem itemValue="RUC" itemLabel="RUC" />
+                                    <f:selectItem itemValue="CE" itemLabel="Carné de extranjería" />
+                                </h:selectOneMenu>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">N° DE DOCUMENTO</label>
+                                <h:inputText id="crearNumeroDocumento"
+                                             value="#{clienteBean.numeroDocumento}"
+                                             styleClass="form-control"
+                                             pt:inputmode="numeric"
+                                             pt:maxlength="8"
+                                             pt:placeholder="Ej: 75849635"
+                                             pt:required="required" />
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRES COMPLETOS / RAZÓN SOCIAL</label>
+                                <input type="text"
+                                       id="crearNombreCompleto"
+                                       class="form-control"
+                                       placeholder="Ej: Rosa Fernández / Importadora Vega SAC"
+                                       required="required" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                                <h:inputText id="crearTelefono"
+                                             value="#{clienteBean.telefono}"
+                                             styleClass="form-control"
+                                             pt:inputmode="numeric"
+                                             pt:maxlength="15"
+                                             pt:placeholder="987654321"
+                                             pt:required="required" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CORREO</label>
+                                <h:inputText id="crearCorreo"
+                                             value="#{clienteBean.correo}"
+                                             styleClass="form-control"
+                                             pt:type="email"
+                                             pt:placeholder="cliente@correo.com"
+                                             pt:required="required" />
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DIRECCIÓN</label>
+                                <h:inputText id="crearDireccion"
+                                             value="#{clienteBean.direccion}"
+                                             styleClass="form-control"
+                                             pt:placeholder="Av. Ejemplo 123, distrito" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">SEDE</label>
+                                <select name="sede" class="form-select">
+                                    <option>Sede Central</option>
+                                    <option>Miraflores</option>
+                                    <option>San Isidro</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-clientes-footer">
+                        <button type="button"
+                                class="btn btn-outline-secondary fw-semibold"
+                                onclick="PF('dlgNuevoCliente').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnGuardarNuevoCliente"
+                                jsf:action="#{clienteBean.crearCliente}"
+                                onclick="if (!prepararEnvioNuevoCliente()) return false;"
+                                class="btn btn-primary-custom fw-bold">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelTablaClientes :panelKpisClientes :growlClientes"
+                                    oncomplete="if (!args || !args.validationFailed) { PF('dlgNuevoCliente').hide(); limpiarModalNuevoCliente(); }" />
+                            <i class="bi bi-check2-circle"></i> Guardar cliente
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL 1: DETALLE DEL CLIENTE -->
+        <p:dialog id="dlgDetalleCliente"
+                  widgetVar="dlgDetalleCliente"
+                  styleClass="clientes-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formDetalleCliente" prependId="false">
+                <div class="modal-content custom-card modal-clientes-box">
+                    <div class="modal-header modal-clientes-header">
+                        <h5 class="modal-title fw-bold title-font">Detalle del cliente</h5>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('dlgDetalleCliente').hide();"></button>
+                    </div>
+
+                    <div class="modal-body modal-clientes-scroll">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="avatar" style="width:56px; height:56px; min-width:56px; font-size:1.3rem;">
+                                    #{not empty clienteBean.nombre and clienteBean.nombre.length() gt 0 ? clienteBean.nombre.substring(0, 1).toUpperCase() : ''}#{not empty clienteBean.apellido and clienteBean.apellido.length() gt 0 ? clienteBean.apellido.substring(0, 1).toUpperCase() : ''}
+                                </span>
+                                <div>
+                                    <h4 class="fw-bold title-font mb-0">
+                                        #{clienteBean.nombre}#{not empty clienteBean.apellido ? ' '.concat(clienteBean.apellido) : ''}
+                                    </h4>
+                                    <small class="text-muted">Cliente registrado recientemente</small>
+                                </div>
+                            </div>
+                            <span class="badge"
+                                  style="background-color:#{clienteBean.estado eq 'ACTIVO' ? '#22c55e' : '#ef4444'};">
+                                #{clienteBean.estado}
+                            </span>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-3">
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">#{clienteBean.tipoDocumento}</small>
+                                <span class="fw-semibold">#{clienteBean.numeroDocumento}</span>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">TELÉFONO</small>
+                                <span class="fw-semibold">#{empty clienteBean.telefono or clienteBean.telefono eq '0' ? '-' : clienteBean.telefono}</span>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">CORREO</small>
+                                <span class="fw-semibold">#{empty clienteBean.correo ? 'Sin correo' : clienteBean.correo}</span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">DIRECCIÓN</small>
+                                <span class="fw-semibold">#{empty clienteBean.direccion ? 'Sin dirección registrada' : clienteBean.direccion}</span>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">TIPO</small>
+                                <span class="fw-semibold">#{clienteBean.tipoCliente eq 'empresa' ? 'Empresa' : 'Persona natural'}</span>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-2">
+                            <div class="col-md-4">
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">TOTAL COMPRADO</small>
+                                <span class="fw-bold fs-5 text-primary-custom">
+                                    S/ 0.00
+                                </span>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">N° DE COMPRAS</small>
+                                <span class="fw-bold fs-5">0</span>
+                            </div>
+                            <div class="col-md-4">
+                                <small class="text-muted fw-bold d-block" style="font-size: 0.7rem;">TICKET PROMEDIO</small>
+                                <span class="fw-bold fs-5">S/ 0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-clientes-footer">
+                        <button type="button"
+                                jsf:id="btnDesactivarClienteModal"
+                                jsf:action="#{clienteBean.eliminarCliente}"
+                                onclick="if (!confirm('¿Estás seguro de desactivar/eliminar a este cliente?')) return false;"
+                                class="btn btn-outline-danger fw-semibold me-auto">
+                            <p:ajax event="click"
+                                    process="@this"
+                                    update=":panelTablaClientes :panelKpisClientes :growlClientes"
+                                    oncomplete="PF('dlgDetalleCliente').hide();" />
+                            <i class="bi bi-slash-circle"></i> Desactivar cliente
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-primary-custom fw-bold"
+                                onclick="PF('dlgDetalleCliente').hide();">
+                            Cerrar
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+        <!-- MODAL 2: EDITAR CLIENTE -->
+        <p:dialog id="dlgEditarCliente"
+                  widgetVar="dlgEditarCliente"
+                  styleClass="clientes-dialog"
+                  appendTo="@(body)"
+                  modal="true"
+                  showHeader="false"
+                  closable="false"
+                  resizable="false"
+                  draggable="false">
+            <h:form id="formEditarCliente" prependId="false">
+                <div class="modal-content custom-card modal-clientes-box">
+                    <h:inputHidden id="editarNombre" value="#{clienteBean.nombre}" />
+                    <h:inputHidden id="editarApellido" value="#{clienteBean.apellido}" />
+
+                    <div class="modal-header modal-clientes-header">
+                        <h5 class="modal-title fw-bold title-font">Editar cliente</h5>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Cerrar"
+                                onclick="PF('dlgEditarCliente').hide();"></button>
+                    </div>
+
+                    <div class="modal-body modal-clientes-scroll">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DE CLIENTE</label>
+                                <h:selectOneMenu id="editarTipoCliente"
+                                                 value="#{clienteBean.tipoCliente}"
+                                                 styleClass="form-select">
+                                    <f:selectItem itemValue="natural" itemLabel="Persona natural" />
+                                    <f:selectItem itemValue="empresa" itemLabel="Empresa" />
+                                </h:selectOneMenu>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TIPO DOC.</label>
+                                <h:selectOneMenu id="editarTipoDocumento"
+                                                 value="#{clienteBean.tipoDocumento}"
+                                                 styleClass="form-select">
+                                    <f:selectItem itemValue="DNI" itemLabel="DNI" />
+                                    <f:selectItem itemValue="RUC" itemLabel="RUC" />
+                                    <f:selectItem itemValue="CE" itemLabel="Carné de extranjería" />
+                                </h:selectOneMenu>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">N° DE DOCUMENTO</label>
+                                <h:inputText id="editarNumeroDocumento"
+                                             value="#{clienteBean.numeroDocumento}"
+                                             styleClass="form-control"
+                                             pt:inputmode="numeric"
+                                             pt:required="required" />
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">NOMBRES COMPLETOS / RAZÓN SOCIAL</label>
+                                <input type="text"
+                                       id="editarNombreCompleto"
+                                       class="form-control"
+                                       value="#{clienteBean.nombre}#{not empty clienteBean.apellido ? ' '.concat(clienteBean.apellido) : ''}"
+                                       required="required" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">TELÉFONO</label>
+                                <h:inputText id="editarTelefono"
+                                             value="#{clienteBean.telefono}"
+                                             styleClass="form-control"
+                                             pt:inputmode="numeric"
+                                             pt:required="required" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">CORREO</label>
+                                <h:inputText id="editarCorreo"
+                                             value="#{clienteBean.correo}"
+                                             styleClass="form-control"
+                                             pt:type="email"
+                                             pt:required="required" />
+                            </div>
+                            <div class="col-md-9">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">DIRECCIÓN</label>
+                                <h:inputText id="editarDireccion"
+                                             value="#{clienteBean.direccion}"
+                                             styleClass="form-control" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label text-muted fw-bold" style="font-size: 0.75rem;">ESTADO</label>
+                                <h:selectOneMenu id="editarEstado"
+                                                 value="#{clienteBean.estado}"
+                                                 styleClass="form-select">
+                                    <f:selectItem itemValue="ACTIVO" itemLabel="Activo" />
+                                    <f:selectItem itemValue="INACTIVO" itemLabel="Inactivo" />
+                                </h:selectOneMenu>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-clientes-footer">
+                        <button type="button"
+                                class="btn btn-outline-secondary fw-semibold"
+                                onclick="PF('dlgEditarCliente').hide();">
+                            Cancelar
+                        </button>
+                        <button type="button"
+                                jsf:id="btnGuardarEdicionCliente"
+                                jsf:action="#{clienteBean.actualizarCliente}"
+                                onclick="if (!prepararEnvioEditarCliente()) return false;"
+                                class="btn btn-primary-custom fw-bold">
+                            <p:ajax event="click"
+                                    process="@form"
+                                    update=":panelTablaClientes :panelKpisClientes :growlClientes"
+                                    oncomplete="if (!args || !args.validationFailed) { PF('dlgEditarCliente').hide(); }" />
+                            <i class="bi bi-check2-circle"></i> Guardar cambios
+                        </button>
+                    </div>
+                </div>
+            </h:form>
+        </p:dialog>
+
+    </section>
+
+    <script type="text/javascript">
+        //<![CDATA[
+        let ultimoDocumentoConsultado = "";
+
+        function actualizarReglasDocumentoCliente() {
+            const selectTipoDoc = document.getElementById("crearTipoDocumento");
+            const inputNumeroDoc = document.getElementById("crearNumeroDocumento");
+            if (!selectTipoDoc || !inputNumeroDoc) return;
+
+            const tipoDoc = selectTipoDoc.value;
+            inputNumeroDoc.classList.remove("is-valid", "is-invalid");
+
+            if (tipoDoc === "DNI") {
+                inputNumeroDoc.placeholder = "Ej: 75849635";
+                inputNumeroDoc.maxLength = 8;
+            } else if (tipoDoc === "RUC") {
+                inputNumeroDoc.placeholder = "Ej: 20514680401";
+                inputNumeroDoc.maxLength = 11;
+            } else {
+                inputNumeroDoc.placeholder = "Ej: 001234567";
+                inputNumeroDoc.maxLength = 20;
+            }
+        }
+
+        function limpiarModalNuevoCliente() {
+            const inputNumeroDoc = document.getElementById("crearNumeroDocumento");
+            const inputNombreCompleto = document.getElementById("crearNombreCompleto");
+            const inputNombreHidden = document.getElementById("crearNombre");
+            const inputApellidoHidden = document.getElementById("crearApellido");
+            const inputDireccion = document.getElementById("crearDireccion");
+            const inputTelefono = document.getElementById("crearTelefono");
+            const inputCorreo = document.getElementById("crearCorreo");
+
+            ultimoDocumentoConsultado = "";
+            if (inputNumeroDoc) {
+                inputNumeroDoc.value = "";
+                inputNumeroDoc.classList.remove("is-valid", "is-invalid");
+            }
+            if (inputNombreCompleto) inputNombreCompleto.value = "";
+            if (inputNombreHidden) inputNombreHidden.value = "";
+            if (inputApellidoHidden) inputApellidoHidden.value = "";
+            if (inputDireccion) inputDireccion.value = "";
+            if (inputTelefono) inputTelefono.value = "";
+            if (inputCorreo) inputCorreo.value = "";
+
+            actualizarReglasDocumentoCliente();
+        }
+
+        function sincronizarNombreCompletoAHidden(tipoSelectorId, visibleInputId, hiddenNombreId, hiddenApellidoId) {
+            const selectTipo = document.getElementById(tipoSelectorId);
+            const inputVisible = document.getElementById(visibleInputId);
+            const inputNombre = document.getElementById(hiddenNombreId);
+            const inputApellido = document.getElementById(hiddenApellidoId);
+
+            if (!inputVisible || !inputNombre || !inputApellido) return;
+
+            const texto = inputVisible.value.trim();
+            const esEmpresa = selectTipo && selectTipo.value === "empresa";
+
+            if (esEmpresa) {
+                inputNombre.value = texto;
+                inputApellido.value = "";
+            } else {
+                const partes = texto.split(/\s+/);
+                if (partes.length >= 3) {
+                    inputApellido.value = partes.slice(-2).join(" ");
+                    inputNombre.value = partes.slice(0, -2).join(" ");
+                } else if (partes.length === 2) {
+                    inputNombre.value = partes[0];
+                    inputApellido.value = partes[1];
+                } else {
+                    inputNombre.value = texto;
+                    inputApellido.value = "";
+                }
+            }
+        }
+
+        function manejarRespuestaApiCliente(xhr, status, args) {
+            const inputNumeroDoc = document.getElementById("crearNumeroDocumento");
+            const inputNombreCompleto = document.getElementById("crearNombreCompleto");
+            const inputNombreHidden = document.getElementById("crearNombre");
+            const inputApellidoHidden = document.getElementById("crearApellido");
+            const inputTelefono = document.getElementById("crearTelefono");
+            const inputDireccion = document.getElementById("crearDireccion");
+
+            if (args && args.clienteJson) {
+                try {
+                    const data = typeof args.clienteJson === "string"
+                        ? JSON.parse(args.clienteJson)
+                        : args.clienteJson;
+
+                    if (data && data.exito) {
+                        inputNumeroDoc.classList.remove("is-invalid");
+                        inputNumeroDoc.classList.add("is-valid");
+
+                        inputNombreCompleto.value = data.nombreCompleto || "";
+                        inputNombreHidden.value = data.nombre || "";
+                        inputApellidoHidden.value = data.apellido || "";
+
+                        if (data.direccion) {
+                            inputDireccion.value = data.direccion;
+                        }
+                        if (data.telefono) {
+                            inputTelefono.value = data.telefono;
+                        }
+                    } else {
+                        inputNumeroDoc.classList.remove("is-valid");
+                        inputNumeroDoc.classList.add("is-invalid");
+                        if (data && data.mensaje) {
+                            console.warn(data.mensaje);
+                        }
+                    }
+                } catch (e) {
+                    inputNumeroDoc.classList.remove("is-valid");
+                    inputNumeroDoc.classList.add("is-invalid");
+                    console.error("Error procesando JSON de API:", e);
+                }
+            } else if (inputNumeroDoc) {
+                inputNumeroDoc.classList.remove("is-valid");
+                inputNumeroDoc.classList.add("is-invalid");
+            }
+        }
+
+        function prepararEnvioNuevoCliente() {
+            const form = document.getElementById("formNuevoCliente");
+            if (form && !form.reportValidity()) {
+                return false;
+            }
+            const inputNombreHidden = document.getElementById("crearNombre");
+            if (inputNombreHidden && !inputNombreHidden.value.trim()) {
+                sincronizarNombreCompletoAHidden("crearTipoCliente", "crearNombreCompleto", "crearNombre", "crearApellido");
+            }
+            return true;
+        }
+
+        function prepararEnvioEditarCliente() {
+            const form = document.getElementById("formEditarCliente");
+            if (form && !form.reportValidity()) {
+                return false;
+            }
+            sincronizarNombreCompletoAHidden("editarTipoCliente", "editarNombreCompleto", "editarNombre", "editarApellido");
+            return true;
+        }
+
+        document.addEventListener("change", function (e) {
+            if (!e.target) return;
+
+            if (e.target.id === "crearTipoCliente") {
+                const selectTipoDoc = document.getElementById("crearTipoDocumento");
+                const inputNumeroDoc = document.getElementById("crearNumeroDocumento");
+                const inputTelefono = document.getElementById("crearTelefono");
+
+                ultimoDocumentoConsultado = "";
+                if (inputNumeroDoc) inputNumeroDoc.value = "";
+                if (inputTelefono) inputTelefono.value = "";
+                limpiarModalNuevoCliente();
+
+                if (selectTipoDoc) {
+                    selectTipoDoc.value = (e.target.value === "empresa") ? "RUC" : "DNI";
+                }
+                actualizarReglasDocumentoCliente();
+            } else if (e.target.id === "crearTipoDocumento") {
+                limpiarModalNuevoCliente();
+                actualizarReglasDocumentoCliente();
+            }
+        });
+
+        document.addEventListener("input", function (e) {
+            if (!e.target) return;
+
+            if (e.target.id === "crearNumeroDocumento") {
+                const selectTipoDoc = document.getElementById("crearTipoDocumento");
+                const inputNumeroDoc = e.target;
+                const tipoDoc = selectTipoDoc ? selectTipoDoc.value : "DNI";
+
+                if (tipoDoc === "DNI" || tipoDoc === "RUC") {
+                    inputNumeroDoc.value = inputNumeroDoc.value.replace(/\D/g, "");
+                }
+
+                const numero = inputNumeroDoc.value.trim();
+                const longitudRequerida = tipoDoc === "DNI" ? 8 : (tipoDoc === "RUC" ? 11 : -1);
+
+                if (longitudRequerida === -1 || numero.length !== longitudRequerida) {
+                    ultimoDocumentoConsultado = "";
+                    inputNumeroDoc.classList.remove("is-valid", "is-invalid");
+                    return;
+                }
+
+                if (numero === ultimoDocumentoConsultado) return;
+                ultimoDocumentoConsultado = numero;
+
+                if (typeof rcConsultarDocumentoApi === "function") {
+                    rcConsultarDocumentoApi();
+                }
+            } else if (e.target.id === "crearNombreCompleto") {
+                sincronizarNombreCompletoAHidden("crearTipoCliente", "crearNombreCompleto", "crearNombre", "crearApellido");
+            } else if (e.target.id === "editarNombreCompleto") {
+                sincronizarNombreCompletoAHidden("editarTipoCliente", "editarNombreCompleto", "editarNombre", "editarApellido");
+            }
+        });
+
+        function escaparCeldaCsv(valor) {
+            const texto = String(valor ?? "").replace(/\s+/g, " ").trim();
+            return '"' + texto.replace(/"/g, '""') + '"';
+        }
+
+        function exportarClientesCsv() {
+            const tabla = document.getElementById("tablaClientes");
+            const tbody = document.getElementById("clientesBody");
+            if (!tabla || !tbody) return;
+
+            const filas = Array.from(tbody.querySelectorAll("tr")).filter(function (tr) {
+                return !tr.querySelector("td[colspan]") && tr.style.display !== "none";
+            });
+
+            if (filas.length === 0) {
+                if (typeof PF === "function" && PF("growlClientes")) {
+                    PF("growlClientes").renderMessage({
+                        summary: "Sin datos",
+                        detail: "No hay clientes en la tabla para exportar.",
+                        severity: "warn"
+                    });
+                } else {
+                    alert("No hay clientes en la tabla para exportar.");
+                }
+                return;
+            }
+
+            const ths = Array.from(tabla.querySelectorAll("thead th"));
+            const encabezados = ths.slice(0, -1).map(function (th) {
+                return escaparCeldaCsv(th.textContent);
+            });
+
+            const lineasCsv = [encabezados.join(",")];
+
+            filas.forEach(function (tr) {
+                const celdas = Array.from(tr.querySelectorAll("td")).slice(0, -1);
+                const valores = celdas.map(function (td, index) {
+                    if (index === 0) {
+                        const spanNombre = td.querySelector(".fw-semibold");
+                        return escaparCeldaCsv(spanNombre ? spanNombre.textContent : td.textContent);
+                    }
+                    return escaparCeldaCsv(td.textContent);
+                });
+                lineasCsv.push(valores.join(","));
+            });
+
+            const contenidoCsv = "\uFEFF" + lineasCsv.join("\r\n");
+            const blob = new Blob([contenidoCsv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+
+            const fechaHoy = new Date().toISOString().slice(0, 10);
+            const enlace = document.createElement("a");
+            enlace.href = url;
+            enlace.download = "clientes_" + fechaHoy + ".csv";
+            document.body.appendChild(enlace);
+            enlace.click();
+            document.body.removeChild(enlace);
+            URL.revokeObjectURL(url);
+        }
+
+        document.addEventListener("DOMContentLoaded", actualizarReglasDocumentoCliente);
+        //]]>
+    </script>
+
+</ui:composition>
